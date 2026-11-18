@@ -93,9 +93,9 @@ export async function refreshSheets() {
   const { reps } = postProcess(active, now, established);
   await pg.saveDerived(active);
   const profiles = buildProfiles(tables, reps);
-  await publishBackend({ rows: active, profiles, gaz });
+  const pub = await publishBackend({ rows: active, profiles, gaz });
   const result = await rescoreFinder({ force: true, now, cache: { gaz, profiles, listings: reps } });
-  return { active: active.length, newIn24h: active.filter(a => a.is_new_24h).length, topAreas: result.areas.map(a => a.district) };
+  return { active: active.length, uniqueFlats: pub.listings, duplicatesRemoved: pub.duplicatesRemoved, newIn24h: active.filter(a => a.is_new_24h).length, topAreas: result.areas.map(a => a.district) };
 }
 
 /** Finder "Recalculate" link. */
