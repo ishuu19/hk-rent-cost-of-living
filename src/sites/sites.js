@@ -23,8 +23,8 @@ export const SITES = [
   },
   {
     key: 'ricacorp', name: 'Ricacorp', origin: 'https://www.ricacorp.com', mode: 'html', verified: true,  // probed from Vercel 18 Nov 2026: 10 cards/page
-    maxPages: 40, cleanTitle: t => String(t).split(/\d\s*Rooms?|\d\s*Living|Live Chat| (?:Very High|High|Medium|Low) Floor/)[0].trim(),
-    listUrl: p => `https://www.ricacorp.com/en-hk/property/list/rent?page=${p}`,              // TO VERIFY with probe
+    maxPages: 1, cleanTitle: t => String(t).split(/\d\s*Rooms?|\d\s*Living|Live Chat| (?:Very High|High|Medium|Low) Floor/)[0].trim(),
+    listUrl: p => (p === 1 ? 'https://www.ricacorp.com/en-hk/property/list/rent' : null),  // later pages load only via /property/api/ (robots-disallowed): newest 10 a day
     detailRe: /\/property\/detail\//, idFrom: url => (url.match(/-([a-z]{2}\d{6,})-\d-en/i) || [])[1]?.toUpperCase(),
     sortedNewest: false,
   },
