@@ -65,3 +65,30 @@ function doPost(e) {
 function out(obj) {
   return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
 }
+
+// ---------------- Auto-recalculate the Finder when an input changes ----------------
+// Run installAutoRecalc() ONCE from the Apps Script editor (Run button, then allow access).
+// After that, editing any yellow input cell (Finder!B5:B18) recalculates the Finder by itself.
+const RESCORE_URL = 'https://hk-home-finder-ishuu19s-projects.vercel.app/api/rescore?key=PASTE_RESCORE_KEY';
+const VERCEL_BYPASS = 'PASTE_VERCEL_BYPASS';
+
+function installAutoRecalc() {
+  ScriptApp.getProjectTriggers().filter(t => t.getHandlerFunction() === 'autoRecalc').forEach(t => ScriptApp.deleteTrigger(t));
+  ScriptApp.newTrigger('autoRecalc').forSpreadsheet(SpreadsheetApp.getActive()).onEdit().create();
+  SpreadsheetApp.getActive().toast('Auto-recalculate is on. Change any yellow cell on Finder.');
+}
+
+function autoRecalc(e) {
+  const r = e && e.range;
+  if (!r || r.getSheet().getName() !== 'Finder') return;
+  if (r.getColumn() > 2 || r.getLastColumn() < 2 || r.getLastRow() < 5 || r.getRow() > 18) return; // inputs only
+  const lock = LockService.getDocumentLock();
+  if (!lock.tryLock(90000)) return;
+  try {
+    const status = r.getSheet().getRange('C19');
+    status.setValue('Calculating…');
+    SpreadsheetApp.flush();
+    const res = UrlFetchApp.fetch(RESCORE_URL, { headers: { 'x-vercel-protection-bypass': VERCEL_BYPASS }, muteHttpExceptions: true });
+    if (res.getResponseCode() !== 200) status.setValue('Update failed (' + res.getResponseCode() + ')');
+  } finally { lock.releaseLock(); }
+}

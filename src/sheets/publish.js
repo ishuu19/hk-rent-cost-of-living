@@ -1,3 +1,4 @@
+import { pickRepresentatives } from '../clean/dedupe.js';
 // Write the derived Backend tabs. Column orders here = the tab layouts documented in README §8.
 import { writeTable, toGrid } from './client.js';
 import { CROSSWALK, SCHOOLS, WORK_HUBS } from '../reference/static.js';
@@ -16,11 +17,19 @@ export const PROFILE_COLS = ['district', 'rvd_region', 'food_region', 'police_re
 
 export async function publishBackend({ rows, profiles, gaz, runLog }) {
   const active = rows.filter(r => r.is_active !== 0);
-  await writeTable('Listings_Clean', toGrid(active, LISTING_COLS));
-  await writeTable('Listings_New24h', toGrid(active.filter(r => r.is_new_24h), LISTING_COLS));
+  // One row per real flat: duplicates (same flat on several sites, or reposted on one site) are folded into the
+  // most complete copy; the others are listed in also_listed_at.
+  const groups = new Map();
+  for (const r of active) { const k = r.canonical_id || r.uid; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(r); }
+  const unique = pickRepresentatives(active).map(rep => {
+    const others = (groups.get(rep.canonical_id || rep.uid) || []).filter(o => o.uid !== rep.uid);
+    return { ...rep, duplicates_removed: others.length, also_listed_at: others.map(o => o.url || o.uid).join(' ') };
+  });
+  await writeTable('Listings_Clean', toGrid(unique, [...LISTING_COLS, 'duplicates_removed', 'also_listed_at']));
+  await writeTable('Listings_New24h', toGrid(unique.filter(r => r.is_new_24h), [...LISTING_COLS, 'duplicates_removed', 'also_listed_at']));
   await writeTable('District_Profile', toGrid(profiles, PROFILE_COLS));
   if (runLog) await writeTable('Run_Log', runLog);
-  return { listings: active.length };
+  return { listings: unique.length, duplicatesRemoved: active.length - unique.length };
 }
 
 /** Static reference tabs: only need writing once (or when edited in code). */

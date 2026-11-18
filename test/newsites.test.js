@@ -44,3 +44,14 @@ test('offices and shops never reach the Finder', () => {
   assert.equal(hasBlocking({ url: 'https://www.28hse.com/en/rent/office/property-4103815', quality_flags: '' }), true);
   assert.equal(hasBlocking({ url: 'https://www.28hse.com/en/rent/apartment/property-4070912', quality_flags: '' }), false);
 });
+
+import { assignCanonical } from '../src/clean/dedupe.js';
+test('same-site repost without size is merged', () => {
+  const rows = [
+    { uid: 'A', source: '28hse', district: 'Kwun Tong', estate: 'hoi chu mansion', title: 'Hoi Chu Mansion suite', rent_hkd: 3800, area_sqft_est: null, bedrooms: 1, first_seen_at: '1' },
+    { uid: 'B', source: '28hse', district: 'Kwun Tong', estate: 'hoi chu mansion', title: 'Hoi Chu Mansion suite', rent_hkd: 3800, area_sqft_est: null, bedrooms: 1, first_seen_at: '2' },
+  ];
+  rows.forEach(r => { r.canonical_id = r.uid; });
+  assert.equal(assignCanonical(rows), 1);
+  assert.equal(rows[1].canonical_id, 'A');
+});

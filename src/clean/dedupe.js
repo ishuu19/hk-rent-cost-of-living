@@ -25,8 +25,9 @@ export function assignCanonical(rows) {
         const b = group[j];
         if (b.canonical_id !== b.uid) continue;
         const bedsOk = a.bedrooms == null || b.bedrooms == null || a.bedrooms === b.bedrooms;
+        const noArea = a.area_sqft_est == null && b.area_sqft_est == null;
         const same = a.source === b.source
-          ? (within(a.area_sqft_est, b.area_sqft_est, 0.02) && a.rent_hkd === b.rent_hkd && bedsOk)
+          ? ((within(a.area_sqft_est, b.area_sqft_est, 0.02) || (noArea && a.title === b.title)) && a.rent_hkd === b.rent_hkd && bedsOk)
           : (within(a.area_sqft_est, b.area_sqft_est, 0.05) && within(a.rent_hkd, b.rent_hkd, 0.03) && bedsOk);
         if (same) {
           b.canonical_id = a.canonical_id;
