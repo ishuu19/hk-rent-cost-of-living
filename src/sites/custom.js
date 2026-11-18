@@ -152,24 +152,12 @@ export function parseUhomesCards(html) {
   }
   return out;
 }
-export async function scrapeUhomes({ deadline }) {
-  // The city page server-renders its first page only (later pages load by script), so also read each
-  // university page under /hk/hongkong/<school>; each shows its own nearby properties.
-  const cards = [], seen = new Set();
-  const first = await politeGet(UHOMES_LIST, { delayMs: 1500 });
-  if (first.status !== 200) return { cards, pages: 1, complete: false, error: `HTTP ${first.status}` };
-  const add = html => { for (const c of parseUhomesCards(html)) if (!seen.has(c.uid)) { seen.add(c.uid); cards.push(c); } };
-  add(first.text);
-  const schools = [...new Set([...first.text.matchAll(/href="(\/hk\/hongkong\/[a-z0-9-]+)"/g)].map(m => m[1])
-    .filter(h => !/detail-|short-term/.test(h)))];
-  let pages = 1;
-  for (const path of schools) {
-    if (Date.now() > deadline) return { cards, pages, complete: false, error: `time budget reached after ${pages} pages` };
-    const r = await politeGet(`https://en.uhomes.com${path}`, { delayMs: 1500, allowStatus: [404] });
-    pages++;
-    if (r.status === 200) add(r.text);
-  }
-  return { cards, pages, complete: false, error: cards.length ? null : 'no uhomes cards found' };
+export async function scrapeUhomes() {
+  // Only the first page is server-rendered (later pages and the university pages load by script), so: newest page each day.
+  const r = await politeGet(UHOMES_LIST, { delayMs: 1500 });
+  if (r.status !== 200) return { cards: [], pages: 1, complete: false, error: `HTTP ${r.status}` };
+  const cards = parseUhomesCards(r.text);
+  return { cards, pages: 1, complete: false, error: cards.length ? null : 'no uhomes cards found' };
 }
 
 // ---------- YouHouse (co-living agency; its home page lists its current rooms as <article class="listing-card">) ----------
