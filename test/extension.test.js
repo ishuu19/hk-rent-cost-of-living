@@ -25,7 +25,7 @@ test('extension falls back to listing links + HK$ when the card class changes', 
 });
 
 const detectSrc = fs.readFileSync('extension/detect.js', 'utf8');
-const D = new Function(`${detectSrc}; return { hkhfDetectTables, hkhfFindNext, hkhfFindTableAgain };`)();
+const D = new Function(`${detectSrc}; return { hkhfDetectTables, hkhfFindNext, hkhfFindTableAgain, hkhfSelectorFor, hkhfClickNext };`)();
 
 test('table detection finds the 24 listing cards on a real saved Centaline page', () => {
   const { document } = parseHTML(fs.readFileSync('test/fixtures/centaline/list-page.html', 'utf8'));
@@ -48,4 +48,19 @@ test('generic list + next link', () => {
   assert.deepEqual(t.columns.slice(0, 3), ['a link', 'a', 'price']);
   assert.equal(t.rows[2][0], 'https://example.com/p/2');
   assert.equal(D.hkhfFindNext(document, new URL('https://example.com/list')).href, 'https://example.com/list?page=2');
+});
+
+test('selected Next button is found again and clicked', () => {
+  const { document } = parseHTML('<html><body><div class="pager"><button class="pg-btn">1</button><button class="pg-btn next-btn">Next</button></div></body></html>');
+  globalThis.document = document;
+  const btn = document.querySelector('.next-btn');
+  const sel = D.hkhfSelectorFor(btn);
+  assert.equal(sel.css, 'div.pager > button.pg-btn.next-btn');
+  assert.equal(sel.text, 'Next');
+  let clicked = 0; btn.click = () => { clicked++; };
+  assert.equal(D.hkhfClickNext(document, new URL('https://example.com/'), sel), true);
+  assert.equal(clicked, 1);
+  btn.setAttribute('disabled', ''); btn.disabled = true;
+  assert.equal(D.hkhfClickNext(document, new URL('https://example.com/'), sel), false);   // last page: disabled Next
+  delete globalThis.document;
 });

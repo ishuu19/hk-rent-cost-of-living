@@ -111,3 +111,57 @@ function hkhfGoNext(doc, loc) {
   if (el) { el.click(); return true; }
   return false;
 }
+
+/** Point-and-click picker: highlights elements under the mouse; the next click selects one (the click is NOT passed to the page). */
+function hkhfPickElement() {
+  return new Promise(resolve => {
+    const box = document.createElement('div');
+    box.style.cssText = 'position:fixed;pointer-events:none;z-index:2147483647;border:2px solid #1f5fbf;background:rgba(31,95,191,.12);border-radius:3px;transition:all .05s';
+    const tip = document.createElement('div');
+    tip.textContent = 'Click the "Next" button (Esc to cancel)';
+    tip.style.cssText = 'position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:2147483647;background:#1f5fbf;color:#fff;padding:6px 12px;border-radius:6px;font:13px Arial';
+    document.documentElement.append(box, tip);
+    let cur = null;
+    const move = e => {
+      cur = e.target.closest('a, button, [role="button"], li, span, div') || e.target;
+      const r = cur.getBoundingClientRect();
+      Object.assign(box.style, { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px' });
+    };
+    const done = sel => { removeEventListener('mousemove', move, true); removeEventListener('click', click, true); removeEventListener('keydown', key, true); box.remove(); tip.remove(); resolve(sel); };
+    const click = e => { e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation(); done(cur ? hkhfSelectorFor(cur) : null); };
+    const key = e => { if (e.key === 'Escape') done(null); };
+    addEventListener('mousemove', move, true); addEventListener('click', click, true); addEventListener('keydown', key, true);
+  });
+}
+
+/** A selector that finds the same control on the next page (prefers stable attributes and text). */
+function hkhfSelectorFor(el) {
+  const text = (el.innerText || el.textContent || '').trim().slice(0, 40);
+  const esc = v => (typeof CSS !== 'undefined' && CSS.escape ? CSS.escape(v) : v);
+  let css = el.tagName.toLowerCase();
+  if (el.id && !/\d{3,}/.test(el.id)) css = `#${esc(el.id)}`;
+  else {
+    const cls = [...el.classList].filter(c => !/\d{3,}|active|disabled|hover/i.test(c)).slice(0, 3);
+    if (cls.length) css += '.' + cls.map(esc).join('.');
+    for (const a of ['rel', 'aria-label', 'title', 'data-page', 'data-testid']) if (el.getAttribute(a) && a !== 'data-page') { css += `[${a}="${el.getAttribute(a).replace(/"/g, '\\"')}"]`; break; }
+    const parent = el.parentElement;
+    if (parent && parent !== document.body) {
+      const pc = [...parent.classList].filter(c => !/\d{3,}/.test(c)).slice(0, 2);
+      if (pc.length) css = `${parent.tagName.toLowerCase()}.${pc.map(esc).join('.')} > ${css}`;
+    }
+  }
+  return { css, text };
+}
+
+/** Click the chosen control once (selector from the picker), or fall back to the detected next link. */
+function hkhfClickNext(doc, loc, picked) {
+  if (picked && picked.css) {
+    const els = [...doc.querySelectorAll(picked.css)].filter(e => !e.disabled && e.getAttribute('aria-disabled') !== 'true' && !/disabled/.test(e.className));
+    const el = els.find(e => (e.innerText || e.textContent || '').trim().slice(0, 40) === picked.text) || (els.length === 1 ? els[0] : null);
+    if (!el) return false;
+    const href = el.tagName === 'A' && el.getAttribute('href');
+    if (href && !href.startsWith('javascript') && !href.startsWith('#')) location.assign(new URL(href, loc.href).href); else el.click();
+    return true;
+  }
+  return hkhfGoNext(doc, loc);
+}
