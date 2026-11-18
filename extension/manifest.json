@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "HK Home Finder Collector",
+  "version": "1.0.0",
+  "description": "Sends the rental listings on the 28Hse, Squarefoot or Spacious page you are viewing to your HK Home Finder.",
+  "permissions": ["storage"],
+  "host_permissions": [
+    "https://hk-home-finder-ishuu19s-projects.vercel.app/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["https://www.28hse.com/*", "https://www.squarefoot.com.hk/*", "https://www.spacious.hk/*"],
+      "js": ["collect.js", "content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_title": "HK Home Finder", "default_popup": "popup.html" },
+  "icons": { "128": "icon128.png" }
+}

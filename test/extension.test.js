@@ -1,0 +1,25 @@
+// Extension card reader: same pages as the bookmark, plus the fallback for unknown 28Hse layouts.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { parseHTML } from 'linkedom';
+// collect.js is a plain browser script (not a module); load it the way Chrome does.
+const hkhfCollect = new Function(`${fs.readFileSync('extension/collect.js', 'utf8')}; return hkhfCollect;`)();
+
+test('extension reads 28Hse cards with the known layout', () => {
+  const { document } = parseHTML(`<div class="property_item"><div class="district_area"><a>Mong Kok</a></div>
+    <a class="detail_page" href="/en/rent/apartment/property-123">Studio near MTR</a><span>HK$ 7,200</span><span>180 ft²</span><span>2 hours ago</span></div>`);
+  const p = hkhfCollect(document, new URL('https://www.28hse.com/en/rent/a2'));
+  assert.equal(p.cards.length, 1);
+  assert.equal(p.cards[0].siteId, '123');
+  assert.equal(p.cards[0].neighbourhood, 'Mong Kok');
+});
+
+test('extension falls back to listing links + HK$ when the card class changes', () => {
+  const { document } = parseHTML(`<main><section class="new-card"><a href="/en/rent/apartment/property-555">Tai Koo flat</a>
+    <p>HK$ 18,000</p><p>Saleable Area: 450 ft</p><p>2 Bedrooms</p><p>5 hours ago</p></section>
+    <section class="new-card"><a href="/en/rent/apartment/property-556">Shek Tong Tsui room</a><p>HK$ 6,000</p></section></main>`);
+  const p = hkhfCollect(document, new URL('https://www.28hse.com/en/rent/a1'));
+  assert.equal(p.cards.length, 2);
+  assert.deepEqual([p.cards[0].siteId, p.cards[0].rent, p.cards[0].saleable, p.cards[0].bedrooms, p.cards[0].posted], ['555', 'HK$ 18,000', '450', '2', '5 hours ago']);
+});
