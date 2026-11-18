@@ -34,7 +34,8 @@ On the free Hobby plan, cron jobs run **once a day** (**TO VERIFY**: sources dis
 
    | Name | Value |
    |---|---|
-   | `GOOGLE_SERVICE_ACCOUNT_JSON` | the whole service-account key JSON (share the sheet with its `client_email` as Editor) |
+   | `SHEETS_RELAY_URL` + `SHEETS_RELAY_KEY` | **Easiest:** the Apps Script relay (`apps-script/Relay.gs`) installed in the sheet. No Google Cloud needed. See "Sheet access" below. |
+   | `GOOGLE_SERVICE_ACCOUNT_JSON` | Alternative to the relay: the whole service-account key JSON (share the sheet with its `client_email` as Editor) |
    | `SHEET_ID` | `1HaD1TKymcWaBkZpvP46HO8Ay1DHqHIKWZc_0euifz0I` |
    | `CRON_SECRET` | any long random string. Vercel sends it with each cron call |
    | `ADMIN_KEY` | another long random string, for the admin links below |
@@ -54,3 +55,9 @@ On the free Hobby plan, cron jobs run **once a day** (**TO VERIFY**: sources dis
 - Sites marked `mode: 'browser'` (Midland, uhomes and Flatio are guesses) need a headless browser, and this setup doesn't run one. They're skipped with an info alert. If the probe shows they work as plain HTML, switch them to `mode: 'html'`.
 - Vercel runs from datacenter IP addresses, which some property sites block. Those sites show up as ⛔ alerts. Running the local version from your own machine is the fallback (see `SETUP.md`).
 - Anyone with access to the sheet can see the Recalculate key. It can only trigger a re-score.
+
+## Sheet access without Google Cloud (relay)
+"Anyone with the link can edit" doesn't let a server write. Google's API needs sign-in for every write. The relay is a small script inside the sheet that writes for the app, and only when it gets the secret key.
+1. Open the sheet → **Extensions → Apps Script**. Delete the sample code and paste `Relay.gs` (the copy Claude sent you, with `RELAY_KEY` filled in).
+2. **Deploy → New deployment → Select type: Web app**. Execute as: **Me**. Who has access: **Anyone**. Click **Deploy**, then approve the permissions.
+3. Copy the **Web app URL** (ends in `/exec`) into Vercel as `SHEETS_RELAY_URL`, then redeploy.

@@ -22,9 +22,27 @@ async function api() {
   return _sheets;
 }
 
+// Apps Script relay (apps-script/Relay.gs): used when SHEETS_RELAY_URL is set, so no Google Cloud service account is needed.
+async function relay(op, body) {
+  const url = process.env.SHEETS_RELAY_URL, key = process.env.SHEETS_RELAY_KEY;
+  const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ key, op, ...body }),
+    redirect: 'follow', signal: AbortSignal.timeout(120000) });
+  const text = await r.text();
+  let j;
+  try { j = JSON.parse(text); } catch { throw new Error(`Sheets relay returned non-JSON (HTTP ${r.status}): ${text.slice(0, 120)}`); }
+  if (j.error) throw new Error(`Sheets relay: ${j.error}`);
+  return j;
+}
+const useRelay = () => !!process.env.SHEETS_RELAY_URL && !_fake;
+const tabOf = range => range.replace(/^'?([^'!]+)'?(!.*)?$/, '$1');
+
 /** Read a whole tab as array of objects (header row = keys). source: 'sheet' | 'local' */
 export async function readTable(tab, { source = process.env.TABLE_SOURCE || 'sheet' } = {}) {
   if (_fake && source !== 'local') return _fake.readTable(tab);
+  if (source !== 'local' && useRelay()) {
+    const [header = [], ...rows] = (await relay('readTable', { tab })).values;
+    return rows.map(r => Object.fromEntries(header.map((h, i) => [h, r[i] ?? ''])));
+  }
   if (source === 'local') {
     const f = path.join(ROOT, 'data', 'raw_sheets', `${tab}.csv`);
     return parse(fs.readFileSync(f, 'utf8'), { columns: true, skip_empty_lines: true, relax_column_count: true });
@@ -37,6 +55,7 @@ export async function readTable(tab, { source = process.env.TABLE_SOURCE || 'she
 
 export async function readRange(range) {
   if (_fake) return _fake.readRange(range);
+  if (useRelay()) return (await relay('readRange', { range: range.replace(/'/g, '') })).values;
   const s = await api();
   const res = await s.spreadsheets.values.get({ spreadsheetId: CONFIG.spreadsheetId, range, valueRenderOption: 'UNFORMATTED_VALUE' });
   return res.data.values || [];
@@ -45,6 +64,10 @@ export async function readRange(range) {
 /** Replace a tab's contents (creates the tab if missing). rows = 2D array incl. header. */
 export async function writeTable(tab, rows) {
   if (_fake) return _fake.writeTable(tab, rows);
+  if (useRelay()) {
+    const clean = rows.map(r => r.map(v => (v == null ? '' : v)));
+    return relay('writeTable', { tab, rows: clean });
+  }
   const s = await api();
   const meta = await s.spreadsheets.get({ spreadsheetId: CONFIG.spreadsheetId, fields: 'sheets.properties' });
   let sheet = meta.data.sheets.find(x => x.properties.title === tab);
@@ -71,12 +94,14 @@ export async function writeTable(tab, rows) {
 
 export async function writeRange(range, values, raw = true) {
   if (_fake) return _fake.writeRange(range, values);
+  if (useRelay()) return relay('writeRange', { range: range.replace(/'/g, ''), values: values.map(r => r.map(v => (v == null ? '' : v))) });
   const s = await api();
   await s.spreadsheets.values.update({ spreadsheetId: CONFIG.spreadsheetId, range, valueInputOption: raw ? 'RAW' : 'USER_ENTERED', requestBody: { values } });
 }
 
 export async function appendRows(tab, values) {
   if (_fake) return _fake.appendRows(tab, values);
+  if (useRelay()) return relay('appendRows', { tab, values: values.map(r => r.map(v => (v == null ? '' : v))) });
   const s = await api();
   await s.spreadsheets.values.append({ spreadsheetId: CONFIG.spreadsheetId, range: `'${tab}'!A1`, valueInputOption: 'RAW', insertDataOption: 'INSERT_ROWS', requestBody: { values } });
 }
