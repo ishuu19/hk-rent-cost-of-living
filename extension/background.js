@@ -24,3 +24,8 @@ chrome.runtime.onMessage.addListener((msg, sender, reply) => {
   if (msg.type === 'hkhf-send') { send(msg.payload).then(r => reply({ ok: true, r })).catch(e => reply({ ok: false, error: e.message })); return true; }
   if (msg.type === 'hkhf-settings') { settings().then(reply); return true; }
 });
+
+// Toolbar click: open the scraper window for the current tab (like Instant Data Scraper).
+chrome.action.onClicked.addListener(tab => {
+  chrome.windows.create({ url: chrome.runtime.getURL(`scraper.html?tabId=${tab.id}`), type: 'popup', width: 980, height: 640 });
+});

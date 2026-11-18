@@ -23,3 +23,29 @@ test('extension falls back to listing links + HK$ when the card class changes', 
   assert.equal(p.cards.length, 2);
   assert.deepEqual([p.cards[0].siteId, p.cards[0].rent, p.cards[0].saleable, p.cards[0].bedrooms, p.cards[0].posted], ['555', 'HK$ 18,000', '450', '2', '5 hours ago']);
 });
+
+const detectSrc = fs.readFileSync('extension/detect.js', 'utf8');
+const D = new Function(`${detectSrc}; return { hkhfDetectTables, hkhfFindNext, hkhfFindTableAgain };`)();
+
+test('table detection finds the 24 listing cards on a real saved Centaline page', () => {
+  const { document } = parseHTML(fs.readFileSync('test/fixtures/centaline/list-page.html', 'utf8'));
+  const loc = new URL('https://hk.centanet.com/findproperty/en/list/rent');
+  const tables = D.hkhfDetectTables(document, loc);
+  assert.ok(tables.length >= 1);
+  const best = tables.find(t => t.rows.length >= 20 && t.rows.length <= 30);
+  assert.ok(best, `a ~24-row table among: ${tables.map(t => t.rows.length).join(',')}`);
+  assert.ok(best.columns.length >= 3);
+  assert.ok(best.columns.some(c => /link/.test(c)), 'has a link column');
+  const again = D.hkhfFindTableAgain(document, loc, best.selector, best.rowSig);
+  assert.equal(again.rows.length, best.rows.length);
+});
+
+test('generic list + next link', () => {
+  const items = Array.from({ length: 6 }, (_, i) => `<li class="item"><a href="/p/${i}">Item ${i}</a><span class="price">$${i}00</span></li>`).join('');
+  const { document } = parseHTML(`<html><body><nav><a href="/">Home</a><a href="/a">A</a></nav><ul class="results">${items}</ul><a class="page" href="?page=2">Next ›</a></body></html>`);
+  const t = D.hkhfDetectTables(document, new URL('https://example.com/list'))[0];
+  assert.equal(t.rows.length, 6);
+  assert.deepEqual(t.columns.slice(0, 3), ['a link', 'a', 'price']);
+  assert.equal(t.rows[2][0], 'https://example.com/p/2');
+  assert.equal(D.hkhfFindNext(document).href, 'https://example.com/list?page=2');
+});
