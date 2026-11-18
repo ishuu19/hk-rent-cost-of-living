@@ -153,17 +153,21 @@ export function parseUhomesCards(html) {
   return out;
 }
 export async function scrapeUhomes({ deadline }) {
+  // The city page server-renders its first page only (later pages load by script), so also read each
+  // university page under /hk/hongkong/<school>; each shows its own nearby properties.
   const cards = [], seen = new Set();
-  let pages = 0;
-  for (let p = 1; p <= 30; p++) {
+  const first = await politeGet(UHOMES_LIST, { delayMs: 1500 });
+  if (first.status !== 200) return { cards, pages: 1, complete: false, error: `HTTP ${first.status}` };
+  const add = html => { for (const c of parseUhomesCards(html)) if (!seen.has(c.uid)) { seen.add(c.uid); cards.push(c); } };
+  add(first.text);
+  const schools = [...new Set([...first.text.matchAll(/href="(\/hk\/hongkong\/[a-z0-9-]+)"/g)].map(m => m[1])
+    .filter(h => !/detail-|short-term/.test(h)))];
+  let pages = 1;
+  for (const path of schools) {
     if (Date.now() > deadline) return { cards, pages, complete: false, error: `time budget reached after ${pages} pages` };
-    const r = await politeGet(p === 1 ? UHOMES_LIST : `${UHOMES_LIST}?page=${p}`, { delayMs: 1500, allowStatus: [404] });
+    const r = await politeGet(`https://en.uhomes.com${path}`, { delayMs: 1500, allowStatus: [404] });
     pages++;
-    if (r.status !== 200) break;
-    const got = parseUhomesCards(r.text).filter(c => !seen.has(c.uid));
-    if (!got.length) break; // past the last page (or ?page ignored and page 1 repeated)
-    got.forEach(c => seen.add(c.uid));
-    cards.push(...got);
+    if (r.status === 200) add(r.text);
   }
   return { cards, pages, complete: false, error: cards.length ? null : 'no uhomes cards found' };
 }
