@@ -26,6 +26,7 @@ export function normalize(raw, gaz, scrapeTime = new Date()) {
   const title = scrubText(raw.title);
   const url = raw.url ? String(raw.url).replace(/[?&](utm_[^&]+|ref=[^&]+)/g, '') : null;
   if (!url) flags.push('NO_URL');
+  if (url && NON_RESIDENTIAL_URL.test(url)) flags.push('NON_RESIDENTIAL');
 
   const r = parseRent(raw.rent);
   flags.push(...r.flags);
@@ -92,11 +93,14 @@ function hash(s) {
 }
 
 /** Flags that remove a row from scoring entirely. */
-export const BLOCKING_FLAGS = ['FOREIGN_CURRENCY', 'SHORT_STAY', 'NO_RENT', 'NO_DISTRICT', 'NO_URL', 'OUTLIER_RENT_LOW', 'OUTLIER_RENT_HIGH', 'OUTLIER_AREA', 'OUTLIER_PSF', 'TINY_OR_ERROR', 'NO_AREA'];
+export const BLOCKING_FLAGS = ['NON_RESIDENTIAL', 'FOREIGN_CURRENCY', 'SHORT_STAY', 'NO_RENT', 'NO_DISTRICT', 'NO_URL', 'OUTLIER_RENT_LOW', 'OUTLIER_RENT_HIGH', 'OUTLIER_AREA', 'OUTLIER_PSF', 'TINY_OR_ERROR', 'NO_AREA'];
 /** Flags that keep a row but lower its completeness score. */
 export const SOFT_FLAGS = ['BEDS_ESTIMATED', 'GROSS_AREA', 'NO_POSTED_DATE', 'RENT_RANGE', 'MULTI_UNIT_SPLIT', 'CONVERTED_PERIOD', 'NO_BEDS'];
 
+// Offices, shops, industrial units and parking spaces are not homes (28Hse/Squarefoot put them under /rent/office etc.).
+export const NON_RESIDENTIAL_URL = /\/rent\/(?:office|shop|shops|industrial|carpark|car-park|parking|commercial|retail)\b|\/(?:office|shop|industrial|carpark)-for-rent\b/i;
 export function hasBlocking(row) {
   const f = (row.quality_flags || '').split('|');
+  if (row.url && NON_RESIDENTIAL_URL.test(row.url)) return true;
   return BLOCKING_FLAGS.some(b => f.includes(b));
 }

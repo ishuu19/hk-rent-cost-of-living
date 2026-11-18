@@ -38,3 +38,9 @@ test('YouHouse card parser', () => {
   assert.equal(b.district, null);
   assert.equal(b.neighbourhood, 'Wan Chai');
 });
+
+import { hasBlocking } from '../src/clean/normalize.js';
+test('offices and shops never reach the Finder', () => {
+  assert.equal(hasBlocking({ url: 'https://www.28hse.com/en/rent/office/property-4103815', quality_flags: '' }), true);
+  assert.equal(hasBlocking({ url: 'https://www.28hse.com/en/rent/apartment/property-4070912', quality_flags: '' }), false);
+});
