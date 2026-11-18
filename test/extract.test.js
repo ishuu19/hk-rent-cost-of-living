@@ -37,3 +37,16 @@ test('robots parsing', () => {
   assert.equal(isAllowed(r, '/centanetapi/api/Post/Search'), false);
   assert.equal(r.crawlDelay, 2);
 });
+
+test('Nuxt devalue payloads are unflattened before searching for listings', async () => {
+  const { unflattenDevalue } = await import('../src/sites/extract.js');
+  // {data: ['Reactive', {list: [ {id, name, rentPrice, saleableArea, url} ]}]}
+  const flat = [{ data: 1 }, ['Reactive', 2], { list: 3 }, [4], { id: 5, name: 6, rentPrice: 7, saleableArea: 8, url: 9 }, 'CM1', 'TAI HING BUILDING', 6500, 654, '/en-hk/property/detail/x-cm91234567-5-en'];
+  const obj = unflattenDevalue(flat);
+  assert.equal(obj.data.list[0].rentPrice, 6500);
+  const html = `<script type="application/json" id="__NUXT_DATA__">${JSON.stringify(flat)}</script>`;
+  const cards = extractCards(html, { origin: 'https://www.ricacorp.com', source: 'Ricacorp', detailRe: /\/property\/detail\// });
+  assert.equal(cards.length, 1);
+  assert.equal(cards[0].rent, 6500);
+  assert.equal(cards[0].url, 'https://www.ricacorp.com/en-hk/property/detail/x-cm91234567-5-en');
+});

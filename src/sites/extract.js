@@ -34,7 +34,8 @@ export function* walkListings(node, depth = 0) {
   const rent = pickDeep(node, RENT_KEYS);
   const hasId = pick(node, ID_KEYS) != null || pick(node, URL_KEYS) != null;
   const hasShape = pickDeep(node, AREA_S) != null || pickDeep(node, BED_KEYS) != null || pickDeep(node, TITLE_KEYS) != null;
-  if (rent != null && hasId && hasShape && /\d/.test(String(rent))) { yield node; return; }
+  const rentNum = Number(String(rent ?? '').replace(/[^\d.]/g, ''));
+  if (rent != null && hasId && hasShape && rentNum >= 1500 && rentNum <= 1e6) { yield node; return; }
   for (const v of Object.values(node)) if (v && typeof v === 'object') yield* walkListings(v, depth + 1);
 }
 
@@ -51,12 +52,52 @@ export function jsonToCard(o, { origin, source }) {
   };
 }
 
+/**
+ * Nuxt 3 / SvelteKit "devalue" payloads (script#__NUXT_DATA__) are a flat array where objects and arrays hold
+ * indexes into that array. Rebuild the real object graph so listings can be found in it.
+ */
+export function unflattenDevalue(arr) {
+  if (!Array.isArray(arr) || !arr.length) return arr;
+  const memo = new Map();
+  const WRAP = new Set(['Reactive', 'ShallowReactive', 'Ref', 'ShallowRef', 'EmptyRef', 'EmptyShallowRef', 'NuxtError']);
+  const get = (i, depth = 0) => {
+    if (typeof i !== 'number' || i < 0 || i >= arr.length) return i === -1 ? undefined : null;
+    if (memo.has(i)) return memo.get(i);
+    if (depth > 60) return null;
+    const v = arr[i];
+    if (v === null || typeof v !== 'object') { memo.set(i, v); return v; }
+    if (Array.isArray(v)) {
+      if (typeof v[0] === 'string' && v.length >= 1 && (WRAP.has(v[0]) || ['Date', 'Set', 'Map', 'BigInt', 'RegExp', 'null'].includes(v[0]))) {
+        const tag = v[0];
+        if (WRAP.has(tag)) { const r = get(v[1], depth + 1); memo.set(i, r); return r; }
+        if (tag === 'Date') { memo.set(i, v[1]); return v[1]; }
+        if (tag === 'Set') { const r = v.slice(1).map(x => get(x, depth + 1)); memo.set(i, r); return r; }
+        if (tag === 'Map') { const r = {}; memo.set(i, r); for (let k = 1; k < v.length; k += 2) r[String(get(v[k], depth + 1))] = get(v[k + 1], depth + 1); return r; }
+        if (tag === 'null') { const r = {}; memo.set(i, r); for (let k = 1; k < v.length; k += 2) r[v[k]] = get(v[k + 1], depth + 1); return r; }
+        memo.set(i, v[1]); return v[1];
+      }
+      const r = []; memo.set(i, r);
+      for (const x of v) r.push(get(x, depth + 1));
+      return r;
+    }
+    const r = {}; memo.set(i, r);
+    for (const [k, x] of Object.entries(v)) r[k] = get(x, depth + 1);
+    return r;
+  };
+  return get(0);
+}
+
+const looksDevalue = j => Array.isArray(j) && j.length > 5 && j.slice(0, 50).some(x => x && typeof x === 'object' && !Array.isArray(x) && Object.values(x).every(v => typeof v === 'number'));
+
 /** Embedded JSON blobs in an HTML page. */
 export function embeddedJson(html) {
   const $ = cheerio.load(html);
   const blobs = [];
-  $('script#__NEXT_DATA__, script[type="application/json"], script[type="application/ld+json"]').each((_, el) => {
-    try { blobs.push(JSON.parse($(el).text())); } catch { /* ignore */ }
+  $('script#__NEXT_DATA__, script#__NUXT_DATA__, script[type="application/json"], script[type="application/ld+json"]').each((_, el) => {
+    try {
+      const j = JSON.parse($(el).text());
+      blobs.push(looksDevalue(j) ? unflattenDevalue(j) : j);
+    } catch { /* ignore */ }
   });
   $('script:not([src])').each((_, el) => {
     const t = $(el).text();
