@@ -8,7 +8,7 @@ export default async function handler(req, res) {
   if (!hasKey(req, 'ADMIN_KEY')) return send(res, 401, { error: 'unauthorized' });
   const s = SITES.find(x => x.key === param(req, 'site'));
   if (!s) return send(res, 400, { error: 'site=?', sites: SITES.map(x => x.key) });
-  if (s.custom) {   // Midland / Centaline: run the real scraper on a small slice
+  if (s.custom && !param(req, 'url')) {   // Midland / Centaline: run the real scraper on a small slice
     const t0 = Date.now();
     try {
       const r = await s.custom({ shard: { k: 1, n: s.key === 'midland' ? 30 : 50 }, deadline: Date.now() + 120000 });
