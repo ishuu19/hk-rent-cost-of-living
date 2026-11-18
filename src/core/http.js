@@ -7,9 +7,9 @@ const robotsCache = new Map();
 
 export class BlockedError extends Error {}
 
-async function wait(host) {
+async function wait(host, minMs = 0) {
   const prev = lastHit.get(host) || 0;
-  const gap = CONFIG.minDelayMs + Math.random() * 600;
+  const gap = Math.max(CONFIG.minDelayMs, minMs) + Math.random() * (CONFIG.minDelayMs ? 600 : 0);
   const delta = Date.now() - prev;
   if (delta < gap) await new Promise(r => setTimeout(r, gap - delta));
   lastHit.set(host, Date.now());
@@ -65,21 +65,22 @@ export function isAllowed(rules, pathAndQuery) {
 }
 
 /** GET with robots + rate limit. Returns { status, text, url }. Throws BlockedError when the site refuses us. */
-export async function politeGet(url, { accept = 'text/html,application/json', retries = 2 } = {}) {
+export async function politeGet(url, { accept = 'text/html,application/json', retries = 2, headers = {}, delayMs = 0, allowStatus = [] } = {}) {
   const u = new URL(url);
   const robots = await getRobots(u.origin);
   if (!isAllowed(robots, u.pathname + u.search)) throw new BlockedError(`robots.txt disallows ${u.pathname}`);
   if (robots.crawlDelay && robots.crawlDelay * 1000 > CONFIG.minDelayMs) CONFIG.minDelayMs = Math.min(robots.crawlDelay * 1000, 15000);
   for (let attempt = 0; ; attempt++) {
-    await wait(u.host);
+    await wait(u.host, delayMs);
     let r;
     try {
-      r = await fetch(url, { headers: { 'User-Agent': CONFIG.userAgent, Accept: accept, 'Accept-Language': 'en-HK,en;q=0.9,zh-HK;q=0.6' }, redirect: 'follow', signal: AbortSignal.timeout(30000) });
+      r = await fetch(url, { headers: { 'User-Agent': CONFIG.userAgent, Accept: accept, 'Accept-Language': 'en-HK,en;q=0.9,zh-HK;q=0.6', ...headers }, redirect: 'follow', signal: AbortSignal.timeout(30000) });
     } catch (e) {
       if (attempt < retries) { await new Promise(res => setTimeout(res, 3000 * (attempt + 1))); continue; }
       throw e;
     }
     const text = await r.text();
+    if (allowStatus.includes(r.status)) return { status: r.status, text, url: r.url };
     if (r.status === 403 || r.status === 429 || isChallengePage(text)) {
       throw new BlockedError(`blocked (${r.status}) at ${url}`);
     }

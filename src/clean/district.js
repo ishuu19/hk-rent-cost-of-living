@@ -20,7 +20,8 @@ export class Gazetteer {
   constructor(rows) {
     this.hoods = rows
       .filter(r => r.neighbourhood && r.district)
-      .map(r => ({ name: r.neighbourhood.trim(), key: key(r.neighbourhood), district: r.district.trim(), lat: Number(r.latitude), lon: Number(r.longitude) }));
+      .map(r => ({ id: String(r.neighbourhood_id || ''), name: r.neighbourhood.trim(), key: key(r.neighbourhood), district: r.district.trim(), lat: Number(r.latitude), lon: Number(r.longitude) }));
+    this.byId = new Map(this.hoods.filter(h => h.id).map(h => [h.id, h]));
     this.byKey = new Map();
     for (const h of this.hoods) {
       this.byKey.set(h.key, h);
@@ -56,7 +57,7 @@ export class Gazetteer {
     return best ? { ...best, km: bd } : null;
   }
   /** Order: lat/lon -> neighbourhood text -> district text -> slug text. */
-  resolve({ lat, lon, neighbourhood, district, text }) {
+  resolve({ lat, lon, neighbourhood, district, text, hoodId }) {
     if (Number.isFinite(lat) && Number.isFinite(lon)) {
       const n = this.nearest(lat, lon);
       if (n && n.km < 3) return { district: n.district, neighbourhood: n.name, method: 'latlon' };
@@ -64,6 +65,9 @@ export class Gazetteer {
     const h = this.findHood(neighbourhood);
     const d = this.normDistrict(district);
     if (h && (!d || d === h.district)) return { district: h.district, neighbourhood: h.name, method: 'neighbourhood' };
+    // the site's own area id (Midland / Centaline maps), used when the card's area name is not in the gazetteer
+    const byId = hoodId ? this.byId.get(String(hoodId)) : null;
+    if (byId && !d) return { district: byId.district, neighbourhood: neighbourhood || byId.name, method: 'area_id' };
     if (d) return { district: d, neighbourhood: h?.name ?? (neighbourhood || null), method: 'district' };
     const h2 = this.findHood(text);
     if (h2) return { district: h2.district, neighbourhood: h2.name, method: 'text' };

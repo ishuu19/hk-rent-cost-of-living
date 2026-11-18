@@ -14,9 +14,15 @@ import { rescoreFinder } from './rescore.js';
 const today = (d = new Date()) => toHKTString(d).slice(0, 10); // run_id = HK date
 
 /** Scrape ONE site (called by a per-site cron). Alerts on block / failure / suspicious drop. */
-export async function scrapeOne(key, { force = false } = {}) {
+export async function scrapeOne(keyIn, { force = false } = {}) {
+  // "midland-1of2" -> site midland, shard 1 of 2
+  const m = String(keyIn).match(/^(.+?)-(\d+)of(\d+)$/);
+  const key = m ? m[1] : keyIn;
+  const shard = m ? { k: Number(m[2]), n: Number(m[3]) } : null;
   const site = SITES.find(s => s.key === key);
-  if (!site) throw new Error(`unknown site ${key}`);
+  if (!site) throw new Error(`unknown site ${keyIn}`);
+  const runName = shard ? `${site.name} ${shard.k}/${shard.n}` : site.name;
+  if (site.blocked && !force) return { site: site.name, skipped: `blocked: ${site.blocked}` };
   if (!site.verified && !force && process.env.INCLUDE_UNVERIFIED !== '1') {
     return { site: site.name, skipped: 'unverified adapter: run /api/admin/probe for this site, then set verified: true' };
   }
@@ -27,12 +33,13 @@ export async function scrapeOne(key, { force = false } = {}) {
   await pg.migrate();
   const now = new Date(), runId = today(now), started = toHKTString(now);
   const { gaz } = await loadReference('sheet');
-  const res = await runSite(site, { now, maxPages: Number(process.env.MAX_PAGES || 25) });
+  const res = await runSite(site, { now, shard, maxPages: Number(process.env.MAX_PAGES || 25) });
   const rows = normalizeAll(res.cards, gaz, now);
   const stats = rows.length ? await pg.upsertListings(rows) : { inserted: 0, updated: 0 };
-  const deactivated = res.complete && rows.length > 0 ? await pg.markMissing(rows[0].source, rows.map(r => r.uid)) : 0;
+  // Sharded or partial crawls never mark rows missing (another shard holds them); retireStale handles old rows.
+  const deactivated = !shard && res.complete && rows.length > 0 ? await pg.markMissing(rows[0].source, rows.map(r => r.uid)) : 0;
   const status = res.error ? (rows.length ? 'partial' : 'failed') : (rows.length ? 'ok' : 'empty');
-  await pg.logRun({ run_id: runId, site: site.name, started_at: started, finished_at: toHKTString(new Date()), status, pages: res.pages, cards: res.cards.length, errors: res.error });
+  await pg.logRun({ run_id: runId, site: runName, started_at: started, finished_at: toHKTString(new Date()), status, pages: res.pages, cards: res.cards.length, errors: res.error });
 
   // ---- alerts
   const listUrl = site.listUrl(1);
@@ -40,15 +47,16 @@ export async function scrapeOne(key, { force = false } = {}) {
     await notify(`⛔ <b>${esc(site.name)}</b> blocked the scraper today (${esc(res.error.replace('BLOCKED: ', ''))}).\n` +
       `It was skipped; the scraper does not attempt CAPTCHAs. You can browse it yourself: ${esc(listUrl)}\n` +
       `If this repeats, consider dropping the site or asking the site for permission/API access.`);
-  } else if (res.error) {
+  } else if (res.error && !rows.length) {
     await notify(`❌ <b>${esc(site.name)}</b> scrape failed: ${esc(res.error).slice(0, 300)}\nCheck: ${esc(listUrl)}`);
   } else if (!rows.length) {
     await notify(`⚠️ <b>${esc(site.name)}</b> returned 0 listings. The page layout probably changed; re-run /api/admin/probe?site=${site.key}.`);
   } else {
-    const med = await pg.medianCards(site.name, runId);
-    if (med && res.cards.length < 0.4 * med) await notify(`⚠️ <b>${esc(site.name)}</b>: ${res.cards.length} listings vs usual ~${med}. Possible partial block or layout change.`);
+    const med = await pg.medianCards(runName, runId);
+    if (med && res.cards.length < 0.4 * med) await notify(`⚠️ <b>${esc(runName)}</b>: ${res.cards.length} listings vs usual ~${med}. Possible partial block or layout change.`);
   }
-  return { site: site.name, status, pages: res.pages, cards: res.cards.length, ...stats, deactivated, error: res.error };
+  if (res.error && !res.error.startsWith('BLOCKED') && rows.length) await notify(`⚠️ <b>${esc(runName)}</b> stopped early: ${esc(res.error).slice(0, 200)} (kept ${rows.length} listings)`);
+  return { site: runName, status, pages: res.pages, cards: res.cards.length, ...stats, deactivated, error: res.error };
 }
 
 /** After all site crons: dedupe, new-24h, District_Profile, Backend tabs, Finder re-score, daily Telegram summary. */
@@ -69,7 +77,8 @@ export async function finalize() {
   const result = await rescoreFinder({ force: true, now, cache: { gaz, profiles, listings: reps } });
   const newCount = active.filter(a => a.is_new_24h).length;
   await notify(`🏠 <b>HK Home Finder daily run</b> (${runId})\n` +
-    `${runs.map(r => `${r.status === 'ok' ? '✅' : r.status === 'failed' ? '❌' : '⚠️'} ${esc(r.site)}: ${r.cards} listings`).join('\n') || 'No site scraped today (none verified yet).'}\n` +
+    `${runs.map(r => `${r.status === 'ok' ? '✅' : r.status === 'failed' ? '❌' : '⚠️'} ${esc(r.site)}: ${r.cards} listings`).join('\n') || 'No site scraped today.'}\n` +
+    `Not requested (they block automated access): ${SITES.filter(s => s.blocked).map(s => esc(s.name)).join(', ')}\n` +
     `Active listings: ${active.length} · new in 24h: ${newCount}\nFinder top areas: ${result.areas.map(a => esc(a.district)).join(', ')}`);
   return { active: active.length, representatives: reps.length, ...stats, newCount, retired, runs: runs.length };
 }

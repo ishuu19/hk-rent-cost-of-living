@@ -1,18 +1,38 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "functions": {
-    "api/**/*.js": { "maxDuration": 300 }
+    "api/**/*.js": {
+      "maxDuration": 300
+    }
   },
   "crons": [
-    { "path": "/api/cron/scrape/ricacorp",   "schedule": "0 19 * * *" },
-    { "path": "/api/cron/scrape/28hse",      "schedule": "5 19 * * *" },
-    { "path": "/api/cron/scrape/centaline",  "schedule": "10 19 * * *" },
-    { "path": "/api/cron/scrape/midland",    "schedule": "15 19 * * *" },
-    { "path": "/api/cron/scrape/spacious",   "schedule": "20 19 * * *" },
-    { "path": "/api/cron/scrape/squarefoot", "schedule": "25 19 * * *" },
-    { "path": "/api/cron/scrape/uhomes",     "schedule": "30 19 * * *" },
-    { "path": "/api/cron/scrape/youhouse",   "schedule": "35 19 * * *" },
-    { "path": "/api/cron/scrape/flatio",     "schedule": "40 19 * * *" },
-    { "path": "/api/cron/finalize",               "schedule": "0 21 * * *" }
+    {
+      "path": "/api/cron/scrape/midland-1of2",
+      "schedule": "0 19 * * *"
+    },
+    {
+      "path": "/api/cron/scrape/midland-2of2",
+      "schedule": "5 19 * * *"
+    },
+    {
+      "path": "/api/cron/scrape/centaline-1of2",
+      "schedule": "10 19 * * *"
+    },
+    {
+      "path": "/api/cron/scrape/centaline-2of2",
+      "schedule": "15 19 * * *"
+    },
+    {
+      "path": "/api/cron/scrape/ricacorp",
+      "schedule": "20 19 * * *"
+    },
+    {
+      "path": "/api/cron/scrape/youhouse",
+      "schedule": "25 19 * * *"
+    },
+    {
+      "path": "/api/cron/finalize",
+      "schedule": "0 21 * * *"
+    }
   ]
 }

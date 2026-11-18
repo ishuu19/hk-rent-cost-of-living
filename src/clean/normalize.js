@@ -47,7 +47,7 @@ export function normalize(raw, gaz, scrapeTime = new Date()) {
 
   const loc = gaz.resolve({
     lat: raw.lat != null ? Number(raw.lat) : NaN, lon: raw.lon != null ? Number(raw.lon) : NaN,
-    neighbourhood: raw.neighbourhood, district: raw.district, text: `${url || ''} ${title}`,
+    neighbourhood: raw.neighbourhood, district: raw.district, text: `${url || ''} ${title}`, hoodId: raw.hoodId,
   });
   if (!loc.district) flags.push('NO_DISTRICT');
 

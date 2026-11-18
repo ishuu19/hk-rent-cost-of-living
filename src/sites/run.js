@@ -56,8 +56,17 @@ function saveRaw(site, page, text, runDate) {
  * Returns { cards, pages, complete, error }.
  * complete=true means we reached the natural end of the list (safe to mark unseen listings as missing).
  */
-export async function runSite(site, { maxPages = CONFIG.maxPagesPerSite, now = new Date() } = {}) {
+export async function runSite(site, { maxPages = CONFIG.maxPagesPerSite, now = new Date(), shard = null, budgetMs = 240000 } = {}) {
   const runDate = now.toISOString().slice(0, 10);
+  if (site.custom) {
+    try {
+      const r = await site.custom({ shard, deadline: Date.now() + budgetMs, now });
+      for (const c of r.cards) c.scrapedAt = now.toISOString();
+      return r;
+    } catch (e) {
+      return { cards: [], pages: 0, complete: false, error: e instanceof BlockedError ? `BLOCKED: ${e.message}` : String(e.message || e) };
+    }
+  }
   const all = new Map();
   let pages = 0, complete = false, error = null;
   try {

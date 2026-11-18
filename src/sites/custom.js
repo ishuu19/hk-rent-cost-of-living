@@ -1,0 +1,129 @@
+// Site-specific scrapers ported from the methods that worked in ishuu19/hk-rent-cost-of-living (apps_script/LiveRentals.gs):
+//  - Midland: the public JSON search feed behind midland.com.hk/en/list/rent, authorised with the guest token
+//    that the page itself embeds (the same request the site's own front end makes).
+//  - Centaline: the normal HTML list page per neighbourhood (?hmas=<id>), first 24 cards only.
+//    Never /centanetapi/api/ (robots.txt disallows it). >= 1.1 s between pages.
+// Both go through politeGet (robots.txt check, rate limit, challenge-page detection).
+import { politeGet, BlockedError } from '../core/http.js';
+import { MIDLAND_DIST_IDS, CENTALINE_HMA_IDS } from './areaIds.js';
+
+const MIDLAND_PAGE = 'https://www.midland.com.hk/en/list/rent';
+const MIDLAND_API = 'https://data.midland.com.hk/search/v2/properties?ad=true&hash=true&lang=en&currency=HKD'
+  + '&unit=feet&search_behavior=normal&tx_type=L&limit=100';
+const CENTALINE_LIST = 'https://hk.centanet.com/findproperty/en/list/rent?hmas=';
+
+/** Split an id list into shard k of n (1-based). */
+export function shardOf(list, shard) {
+  if (!shard) return list;
+  const { k, n } = shard;
+  return list.filter((_, i) => i % n === k - 1);
+}
+
+// ---------------------------------------------------------------- Midland
+async function midlandToken() {
+  const r = await politeGet(MIDLAND_PAGE);
+  const m = r.text.match(/eyJhbGci[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+/);
+  if (!m) throw new Error('Midland guest token not found in page (layout changed?)');
+  return m[0];
+}
+
+export function midlandCard(x) {
+  const loc = x.location || {};
+  const sm = x.int_sm_district || {};
+  const estate = (x.estate || {}).name || '';
+  const building = (x.phase || {}).name || (x.building || {}).name || '';
+  const misc = ((x.misc || {}).rent || []).map(m => m.name || '').join(', ');
+  let url = x.url_desc || '';
+  if (url && !/^https?:/.test(url)) url = `https://www.midland.com.hk/en/property/${String(url).replace(/^\//, '')}`;
+  return {
+    source: 'Midland', uid: `MID-${x.serial_no}`, siteId: x.serial_no, url: url || null,
+    title: [estate, building].filter(Boolean).join(' ') || sm.name || 'Midland listing', estate,
+    rent: x.rent_hkd ?? x.rent ?? null, saleable: x.net_area ?? null, gross: x.net_area ? null : (x.area ?? null),
+    bedrooms: x.bedroom ?? null, bathrooms: x.bathroom ?? null,
+    neighbourhood: sm.name || null, hoodId: sm.id ? `MID-${sm.id}` : null,
+    lat: loc.lat ?? null, lon: loc.lon ?? null,
+    posted: (x.update_date || '').slice(0, 16).replace('T', ' ') || null,
+    furnished: /furnish/i.test(misc) ? 'yes' : null,
+  };
+}
+
+export async function scrapeMidland({ shard, deadline }) {
+  let token = await midlandToken();
+  const ids = shardOf(MIDLAND_DIST_IDS, shard);
+  const cards = [];
+  let pages = 0, done = 0;
+  for (const id of ids) {
+    for (let page = 1; page <= 30; page++) {
+      if (Date.now() > deadline) return { cards, pages, complete: false, error: `time budget reached after ${done}/${ids.length} areas` };
+      const url = `${MIDLAND_API}&page=${page}&dist_ids=${id}`;
+      let r = await politeGet(url, { headers: { authorization: `Bearer ${token}`, referer: 'https://www.midland.com.hk/', accept: 'application/json' }, delayMs: 600, allowStatus: [401] });
+      if (r.status === 401) {
+        token = await midlandToken();
+        r = await politeGet(url, { headers: { authorization: `Bearer ${token}`, referer: 'https://www.midland.com.hk/', accept: 'application/json' }, delayMs: 600 });
+      }
+      pages++;
+      if (r.status !== 200) throw new Error(`Midland HTTP ${r.status}`);
+      const d = JSON.parse(r.text);
+      const res = d.result || [];
+      for (const x of res) if (x.serial_no) cards.push(midlandCard(x));
+      if (!res.length || page * 100 >= (d.count || 0)) break;
+    }
+    done++;
+  }
+  return { cards, pages, complete: true, error: null };
+}
+
+// ---------------------------------------------------------------- Centaline
+function decodeEntities(s) {
+  return s.replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCharCode(parseInt(h, 16)))
+    .replace(/&#(\d+);/g, (_, d) => String.fromCharCode(Number(d)));
+}
+/** Visible text joined with " | " (same shape the working scraper parsed). */
+export function htmlText(html) {
+  return html.replace(/<svg[\s\S]*?<\/svg>/g, '<x>').replace(/<!--[\s\S]*?-->/g, '')
+    .split(/<[^>]*>/).map(s => decodeEntities(s).replace(/\s+/g, ' ').trim()).filter(Boolean).join(' | ');
+}
+const innerText = (html, cls) => { const m = html.match(new RegExp(`class="${cls}"[^>]*>([\\s\\S]*?)</`)); return m ? htmlText(m[1]) : ''; };
+
+export function parseCentalineCards(html, hmaId) {
+  const chunks = html.split('<div class="list"').slice(1);
+  if (chunks.length) chunks[chunks.length - 1] = chunks[chunks.length - 1].split('<script')[0];
+  const out = [];
+  for (const card of chunks) {
+    const href = (card.match(/href="(\/findproperty\/en\/detail\/[^"?]+)/) || [])[1];
+    if (!href) continue;
+    const text = htmlText(card);
+    const rent = text.match(/Rent \| \$ \| ([\d,]+)/);
+    if (!rent) continue;
+    const sa = text.match(/S\.A\.(?: \| S\.A\.)? \| ([\d,]+) ?ft²/);
+    const gfa = text.match(/GFA(?: \| GFA)? \| ([\d,]+) ?ft²/);
+    const rooms = text.match(/(\d+) Rooms?/);
+    const title = innerText(card, 'title-lg');
+    out.push({
+      source: 'Centaline', uid: `CEN-${href.split('_').pop()}`, siteId: href.split('_').pop(), url: `https://hk.centanet.com${href}`,
+      title: title || 'Centaline listing', estate: title.split('・')[0].trim(),
+      rent: rent[1], saleable: sa ? sa[1] : null, gross: !sa && gfa ? gfa[1] : null,
+      bedrooms: rooms ? Number(rooms[1]) : (/Studio/.test(text) ? 0 : null),
+      neighbourhood: innerText(card, 'area') || null, hoodId: `CEN-${hmaId}`, posted: null,
+    });
+  }
+  return out;
+}
+
+export async function scrapeCentaline({ shard, deadline }) {
+  const ids = shardOf(CENTALINE_HMA_IDS, shard);
+  const cards = [];
+  let pages = 0;
+  for (const id of ids) {
+    if (Date.now() > deadline) return { cards, pages, complete: false, error: `time budget reached after ${pages}/${ids.length} neighbourhoods` };
+    const r = await politeGet(CENTALINE_LIST + id, { delayMs: 1100 });
+    pages++;
+    if (r.status !== 200) continue; // one bad neighbourhood page shouldn't stop the rest
+    cards.push(...parseCentalineCards(r.text, id));
+  }
+  // Only the newest 24 per neighbourhood are visible, so this is never a full crawl: complete=false (no mark-missing).
+  return { cards, pages, complete: false, error: null };
+}
+
+export { BlockedError };

@@ -3,11 +3,20 @@
 ## How it runs
 | When (HKT) | Vercel cron | What happens |
 |---|---|---|
-| ~03:00–03:40 | `/api/cron/scrape/<site>` (one per site) | Scrapes one site (each call < 5 min), stores it in Neon Postgres, sends Telegram alerts on problems |
+| ~03:00–03:25 | `/api/cron/scrape/midland-1of2`, `midland-2of2`, `centaline-1of2`, `centaline-2of2`, `ricacorp`, `youhouse` | Scrapes one site or half of one (each call < 5 min), stores it in Neon Postgres, sends Telegram alerts on problems |
 | ~05:00 | `/api/cron/finalize` | De-duplicates, marks "new in 24h", rebuilds District_Profile, writes the Backend tabs, re-scores the Finder, sends a daily summary |
 | any time | `/api/rescore?key=…` (the Finder's **Recalculate** link) | Re-scores the Finder from the current inputs |
 
 On the free Hobby plan, cron jobs run **once a day** (**TO VERIFY**: sources disagree on whether Hobby allows 2 or 100 cron jobs per project. If Vercel rejects the 10 crons in `vercel.json`, keep only `/api/cron/finalize`, and call each `/api/cron/scrape/<site>?key=<ADMIN_KEY>` from a free external scheduler such as cron-job.org), and each run can start up to about an hour after its scheduled time. That's why the scrapes and the finalize step are two hours apart. A function call can run for up to 300 s.
+
+## Which sites are scraped
+| Site | Status | How |
+|---|---|---|
+| Midland | **on** | Public JSON search feed behind midland.com.hk/en/list/rent, using the guest token in its own page (the method that worked in `hk-rent-cost-of-living`). Gives lat/lon and an update date. |
+| Centaline | **on** | The normal list page per neighbourhood (149 neighbourhoods, newest 24 each). Never `/centanetapi/api/` (disallowed by robots.txt). |
+| Ricacorp, YouHouse | off until probed | Run `/api/admin/probe` and set `verified: true` if it says GO |
+| 28Hse, Squarefoot, Spacious | **not requested** | They refuse automated requests (28Hse returns 403, the other two show a Cloudflare check). The scraper doesn't work around this. |
+| uhomes, Flatio | not on Vercel | Need a headless browser |
 
 ## What the Telegram alerts tell you
 - ⛔ **Site blocked us** (CAPTCHA page, 403 or 429): the scraper **skips** that site for the day and sends you its link, so you can browse it yourself. It never tries to solve or get around a CAPTCHA. If a site keeps blocking, drop it or ask the site for permission or a feed.
