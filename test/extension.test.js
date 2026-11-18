@@ -47,5 +47,5 @@ test('generic list + next link', () => {
   assert.equal(t.rows.length, 6);
   assert.deepEqual(t.columns.slice(0, 3), ['a link', 'a', 'price']);
   assert.equal(t.rows[2][0], 'https://example.com/p/2');
-  assert.equal(D.hkhfFindNext(document).href, 'https://example.com/list?page=2');
+  assert.equal(D.hkhfFindNext(document, new URL('https://example.com/list')).href, 'https://example.com/list?page=2');
 });

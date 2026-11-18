@@ -23,7 +23,7 @@ async function analyze() {
     func: () => {
       const host = location.hostname.replace(/^www\./, '');
       const listings = /^(28hse\.com|squarefoot\.com\.hk|spacious\.hk)$/.test(host) ? hkhfCollect(document, location) : null;
-      return { url: location.href, title: document.title, host, listings, tables: hkhfDetectTables(document, location), next: hkhfFindNext(document) };
+      return { url: location.href, title: document.title, host, listings, tables: hkhfDetectTables(document, location), next: hkhfFindNext(document, location) };
     },
   });
   return result;
@@ -132,7 +132,7 @@ $('next').onclick = async () => {
   try {
     status('Opening the next page…');
     await chrome.scripting.executeScript({ target: { tabId }, files: ['detect.js'] });
-    const [{ result: moved }] = await chrome.scripting.executeScript({ target: { tabId }, func: () => hkhfGoNext(document) });
+    const [{ result: moved }] = await chrome.scripting.executeScript({ target: { tabId }, func: () => hkhfGoNext(document, location) });
     if (!moved) { status('No next-page link found.', 'err'); return; }
     await waitForLoad();
     await load(false);

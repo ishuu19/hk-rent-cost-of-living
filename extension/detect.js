@@ -85,7 +85,7 @@ function hkhfFindTableAgain(doc, loc, selector, rowSig) {
 }
 
 /** Locate the "next page" link without clicking it. */
-function hkhfFindNext(doc) {
+function hkhfFindNext(doc, loc) {
   const cands = [...doc.querySelectorAll('a[rel~="next"], link[rel~="next"], a[aria-label*="next" i], button[aria-label*="next" i], a, button')];
   const isNext = el => {
     if (el.matches('a[rel~="next"], link[rel~="next"]')) return 3;
@@ -99,12 +99,12 @@ function hkhfFindNext(doc) {
   for (const el of cands) { const s = isNext(el); if (s > bestScore) { best = el; bestScore = s; } }
   if (!best) return null;
   const href = best.getAttribute('href');
-  return { text: (best.innerText || best.textContent || best.getAttribute('aria-label') || '').trim().slice(0, 30), href: href && !href.startsWith('javascript') ? new URL(href, doc.baseURI).href : null };
+  return { text: (best.innerText || best.textContent || best.getAttribute('aria-label') || '').trim().slice(0, 30), href: href && !href.startsWith('javascript') ? new URL(href, (loc && loc.href) || doc.baseURI).href : null };
 }
 
 /** Called by the window when YOU press "Next page": follows the next link once. */
-function hkhfGoNext(doc) {
-  const n = hkhfFindNext(doc);
+function hkhfGoNext(doc, loc) {
+  const n = hkhfFindNext(doc, loc);
   if (!n) return false;
   if (n.href) { location.assign(n.href); return true; }
   const el = [...doc.querySelectorAll('a, button')].find(e => (e.innerText || '').trim().slice(0, 30) === n.text);
