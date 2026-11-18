@@ -83,6 +83,21 @@ export async function finalize() {
   return { active: active.length, representatives: reps.length, ...stats, newCount, retired, runs: runs.length };
 }
 
+/** After browser sends: rewrite the Backend listings tab and the Finder from the database (no retiring, no Telegram). */
+export async function refreshSheets() {
+  await pg.migrate();
+  const now = new Date();
+  const { gaz, tables } = await loadReference('sheet');
+  const active = await pg.allActive();
+  const established = new Set((await pg.establishedSites(today(now))).map(sourceKey));
+  const { reps } = postProcess(active, now, established);
+  await pg.saveDerived(active);
+  const profiles = buildProfiles(tables, reps);
+  await publishBackend({ rows: active, profiles, gaz });
+  const result = await rescoreFinder({ force: true, now, cache: { gaz, profiles, listings: reps } });
+  return { active: active.length, newIn24h: active.filter(a => a.is_new_24h).length, topAreas: result.areas.map(a => a.district) };
+}
+
 /** Finder "Recalculate" link. */
 export async function rescoreNow() {
   const now = new Date();
@@ -131,8 +146,10 @@ export async function ingestCards(payload) {
   const rows = normalizeAll(clean, gaz, at);
   const stats = rows.length ? await pg.upsertListings(rows) : { inserted: 0, updated: 0 };
   const runId = today(at);
-  await pg.logRun({ run_id: runId, site: `${source} (browser)`, started_at: toHKTString(at), finished_at: toHKTString(new Date()),
-    status: rows.length ? 'ok' : 'empty', pages: 1, cards: rows.length, errors: null });
+  // one run row per site per day, adding up every page sent that day
+  const prev = (await pg.runsFor(runId)).find(r => r.site === `${source} (browser)`);
+  await pg.logRun({ run_id: runId, site: `${source} (browser)`, started_at: prev?.started_at || toHKTString(at), finished_at: toHKTString(new Date()),
+    status: rows.length || prev?.cards ? 'ok' : 'empty', pages: (prev?.pages || 0) + 1, cards: (prev?.cards || 0) + rows.length, errors: null });
   const win = at.getTime() - 24 * 3600e3;
   const newIn24h = rows.filter(r => r.posted_at && new Date(r.posted_at.replace(' ', 'T') + ':00+08:00').getTime() > win).length;
   return { received: cards.length, kept: rows.length, ...stats, withDistrict: rows.filter(r => r.district).length, newIn24h };

@@ -100,7 +100,7 @@ async function sendListings(onlyNew) {
   const res = await chrome.runtime.sendMessage({ type: 'hkhf-send', payload: { v: 1, site, page: '', at: new Date().toISOString(), cards } });
   if (res && res.ok) {
     cards.forEach(c => sentIds.add(c.siteId));
-    status(`Saved ${res.r.kept}: ${res.r.inserted} new, ${res.r.updated} already known${res.r.newIn24h ? `, ${res.r.newIn24h} posted in the last 24 h` : ''}.`, 'ok');
+    status(`Saved ${res.r.kept}: ${res.r.inserted} new, ${res.r.updated} already known${res.r.newIn24h ? `, ${res.r.newIn24h} posted in the last 24 h` : ''}. The sheet and Finder update about 1 minute after your last send (or press Update sheet now).`, 'ok');
   } else status(`Send failed: ${(res && res.error) || 'no response'}`, 'err');
 }
 
@@ -228,3 +228,10 @@ async function nextExists() {
     if ($('auto').checked && chosen && chosen.kind === 'listings') await sendListings(true);
   } catch (e) { status(`Can't read this tab: ${e.message}`, 'err'); }
 })();
+
+// "Update sheet now": rewrite Backend + Finder from everything sent so far.
+document.getElementById('refresh')?.addEventListener('click', async () => {
+  status('Updating the sheet and Finder… (up to a minute)');
+  const r = await chrome.runtime.sendMessage({ type: 'hkhf-refresh' });
+  status(r && r.ok ? `Sheet updated: ${r.active} active listings, ${r.newIn24h} new in 24 h. Finder top areas: ${(r.topAreas || []).join(', ')}.` : `Sheet update failed: ${(r && r.error) || 'no reply'}`, r && r.ok ? 'ok' : 'err');
+});

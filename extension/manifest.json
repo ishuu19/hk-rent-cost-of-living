@@ -1,9 +1,9 @@
 {
   "manifest_version": 3,
   "name": "HK Home Finder – Data Scraper",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "description": "Finds the data table on the page you're viewing, previews it, exports CSV, and sends rental listings to your HK Home Finder.",
-  "permissions": ["storage", "scripting", "activeTab", "tabs"],
+  "permissions": ["storage", "scripting", "activeTab", "tabs", "alarms"],
   "host_permissions": ["<all_urls>"],
   "background": { "service_worker": "background.js" },
   "action": { "default_title": "Scrape this page" },

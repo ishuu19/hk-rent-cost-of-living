@@ -17,11 +17,28 @@ async function send(payload) {
   const stats = (await chrome.storage.local.get('stats')).stats || { sent: 0, inserted: 0 };
   stats.sent += j.kept || 0; stats.inserted += j.inserted || 0; stats.last = new Date().toISOString(); stats.lastSite = payload.site;
   await chrome.storage.local.set({ stats });
+  // Update the sheet about a minute after the LAST send (each send pushes the timer back), so a crawl triggers one refresh.
+  chrome.alarms.create('hkhf-refresh', { delayInMinutes: 1 });
   return j;
 }
 
+async function refreshSheet() {
+  const s = await settings();
+  const headers = s.bypass ? { 'x-vercel-protection-bypass': s.bypass } : {};
+  try {
+    const r = await fetch(`${s.server.replace(/\/$/, '')}/api/refresh?key=${encodeURIComponent(s.key)}`, { headers });
+    const j = await r.json().catch(() => ({ error: `HTTP ${r.status}` }));
+    const stats = (await chrome.storage.local.get('stats')).stats || {};
+    stats.sheet = r.ok ? `Sheet updated ${new Date().toLocaleTimeString()} (${j.active} active, top: ${(j.topAreas || []).join(', ')})` : `Sheet update failed: ${j.error}`;
+    await chrome.storage.local.set({ stats });
+    return { ok: r.ok, ...j };
+  } catch (e) { return { ok: false, error: e.message }; }
+}
+chrome.alarms.onAlarm.addListener(a => { if (a.name === 'hkhf-refresh') refreshSheet(); });
+
 chrome.runtime.onMessage.addListener((msg, sender, reply) => {
   if (msg.type === 'hkhf-send') { send(msg.payload).then(r => reply({ ok: true, r })).catch(e => reply({ ok: false, error: e.message })); return true; }
+  if (msg.type === 'hkhf-refresh') { chrome.alarms.clear('hkhf-refresh'); refreshSheet().then(reply); return true; }
   if (msg.type === 'hkhf-settings') { settings().then(reply); return true; }
 });
 
