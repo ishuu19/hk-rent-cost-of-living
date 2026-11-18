@@ -106,3 +106,10 @@ export async function retireStale(days, okSources, now = new Date()) {
   const r = await q(`UPDATE listings SET is_active = 0 WHERE is_active = 1 AND last_seen_at < $1 AND source = ANY($2::text[]) RETURNING uid`, [cutoff, okSources]);
   return r.length;
 }
+
+/** For /api/admin/status: recent runs and active listings per source. */
+export async function statusSummary() {
+  const runs = await q('SELECT * FROM runs ORDER BY finished_at DESC NULLS LAST LIMIT 25');
+  const bySource = await q(`SELECT source, COUNT(*)::int AS active, MAX(last_seen_at) AS last_seen FROM listings WHERE is_active = 1 GROUP BY source ORDER BY source`);
+  return { runs, bySource };
+}
