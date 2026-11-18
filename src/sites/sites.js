@@ -5,7 +5,7 @@
 //       'browser' -> Playwright loads the page and also captures JSON XHR responses (for JS-rendered sites)
 // stopWhenOlderThanHours: when the list is sorted newest-first, stop paging once a whole page is older than this.
 
-import { scrapeMidland, scrapeCentaline } from './custom.js';
+import { scrapeMidland, scrapeCentaline, scrapeUhomes, scrapeYouhouse } from './custom.js';
 
 // blocked: the site refuses plain automated requests (403 / Cloudflare check) per the tests logged in
 // ishuu19/hk-rent-cost-of-living (PROJECT_LOG.md, 13 Nov 2026). Blocked sites are not requested; the daily
@@ -50,18 +50,18 @@ export const SITES = [
     sortedNewest: false,
   },
   {
-    key: 'uhomes', name: 'uhomes', origin: 'https://en.uhomes.com', mode: 'browser', verified: false,
-    listUrl: p => `https://en.uhomes.com/hk/hong-kong?page=${p}`,                              // TO VERIFY (student housing)
-    detailRe: /\/hk\/hong-kong\/[\w-]+/, idFrom: null, section: 'student', sortedNewest: false,
+    key: 'uhomes', name: 'uhomes', origin: 'https://en.uhomes.com', mode: 'html', verified: true,
+    custom: scrapeUhomes,                        // server-rendered cards at /hk/hongkong; "From" price = cheapest room
+    listUrl: () => 'https://en.uhomes.com/hk/hongkong', detailRe: /\/hk\/hongkong\/detail-/, section: 'student', sortedNewest: false,
   },
   {
-    key: 'youhouse', name: 'YouHouse', origin: 'https://youhousehk.com', mode: 'html', verified: false,
-    listUrl: p => (p === 1 ? 'https://youhousehk.com/' : null),                                 // TO VERIFY (co-living)
-    detailRe: /youhousehk\.com\/(?:room|property|listing|rooms?)\//i, idFrom: null, section: 'coliving', sortedNewest: false,
+    key: 'youhouse', name: 'YouHouse', origin: 'https://youhousehk.com', mode: 'html', verified: true,
+    custom: scrapeYouhouse,                      // agency's own current list on its home page (about 10 rooms)
+    listUrl: () => 'https://youhousehk.com/index-en', detailRe: /youhousehk\.com/, section: 'coliving', sortedNewest: false,
   },
   {
-    key: 'flatio', name: 'Flatio', origin: 'https://www.flatio.com', mode: 'browser', verified: false,
-    listUrl: p => `https://www.flatio.com/s/hong-kong?page=${p}`,                              // TO VERIFY (may have no HK stock)
-    detailRe: /\/rent\/|\/en\/\d+-/i, idFrom: null, sortedNewest: false,
+    key: 'flatio', name: 'Flatio', origin: 'https://www.flatio.com', mode: 'html', verified: false,
+    blocked: 'Listings load only through /api/ and /search/offer-card, which flatio.com robots.txt disallows. Use the extension while browsing.',
+    listUrl: () => 'https://www.flatio.com/s/Hong_Kong', detailRe: /flatio\.com/, sortedNewest: false,
   },
 ];

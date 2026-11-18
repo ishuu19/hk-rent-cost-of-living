@@ -127,3 +127,78 @@ export async function scrapeCentaline({ shard, deadline }) {
 }
 
 export { BlockedError };
+
+// ---------- uhomes (student accommodation; en.uhomes.com/hk/hongkong, server-rendered cards) ----------
+// Prices are the building's "From HK$x/month" (cheapest room), so these rows are tagged section=student.
+const UHOMES_LIST = 'https://en.uhomes.com/hk/hongkong';
+export function parseUhomesCards(html) {
+  const out = [];
+  for (const card of html.split('<a class="house-card').slice(1)) {
+    const body = card.split('</a>')[0];
+    const id = (body.match(/data-house-id="(\d+)"/) || [])[1];
+    const href = (body.match(/href="(\/hk\/hongkong\/detail-[\w-]+)"/) || [])[1];
+    const price = (body.match(/class="current-price"[^>]*>\s*HK\$([\d,]+)/) || [])[1];
+    if (!id || !href || !price || !/\/month/.test(body)) continue;
+    const title = htmlText((body.match(/<h2 class="title[^"]*"[^>]*>([\s\S]*?)<\/h2>/) || [])[1] || '');
+    const location = innerText(body, 'location').replace(/,\s*Hong Kong\(China\)\s*$/, '');
+    const tags = [...body.matchAll(/<span class="item"[^>]*>(?:<i[^>]*><\/i>)?\s*([^<]+)</g)].map(m => m[1].trim()).filter(Boolean);
+    out.push({
+      source: 'uhomes', uid: `UH-${id}`, siteId: id, url: `https://en.uhomes.com${href}`,
+      title: location ? `${title} — ${location}` : (title || 'uhomes property'), estate: title, rent: price, saleable: null, gross: null,
+      bedrooms: /whole rental|2[- ]?bed|3[- ]?bed/i.test(title) ? null : 1,
+      neighbourhood: location || null, address: location || null, section: 'student',
+      notes: ['From price (cheapest room)', ...tags.slice(0, 6)].join(' · '), posted: null,
+    });
+  }
+  return out;
+}
+export async function scrapeUhomes({ deadline }) {
+  const cards = [], seen = new Set();
+  let pages = 0;
+  for (let p = 1; p <= 30; p++) {
+    if (Date.now() > deadline) return { cards, pages, complete: false, error: `time budget reached after ${pages} pages` };
+    const r = await politeGet(p === 1 ? UHOMES_LIST : `${UHOMES_LIST}?page=${p}`, { delayMs: 1500, allowStatus: [404] });
+    pages++;
+    if (r.status !== 200) break;
+    const got = parseUhomesCards(r.text).filter(c => !seen.has(c.uid));
+    if (!got.length) break; // past the last page (or ?page ignored and page 1 repeated)
+    got.forEach(c => seen.add(c.uid));
+    cards.push(...got);
+  }
+  return { cards, pages, complete: false, error: cards.length ? null : 'no uhomes cards found' };
+}
+
+// ---------- YouHouse (co-living agency; its home page lists its current rooms as <article class="listing-card">) ----------
+const YOUHOUSE_PAGE = 'https://youhousehk.com/index-en';
+export function parseYouhouseCards(html) {
+  const out = [];
+  for (const card of html.split('<article class="listing-card').slice(1)) {
+    const body = card.split('</article>')[0];
+    const attr = n => ((body.match(new RegExp(`data-${n}="([^"]*)"`)) || [])[1] || '').replace(/&amp;/g, '&');
+    const code = (body.match(/data-listing-code="([^"]+)"/) || [])[1];
+    const rent = attr('rent');
+    if (!code || !rent) continue;
+    const title = htmlText((body.match(/<h3[^>]*>([\s\S]*?)<\/h3>/) || [])[1] || '');
+    const type = attr('type');
+    const dd = [...body.matchAll(/<dd[^>]*>([\s\S]*?)<\/dd>/g)].map(m => htmlText(m[1]));
+    const size = (dd[0] || '').match(/([\d,]+)\s*sq\s*ft/i);
+    const walk = htmlText((body.match(/<span>(\d+ min walk[^<]*)<\/span>/) || [])[1] || '');
+    out.push({
+      source: 'YouHouse', uid: `YH-${code.replace(/^YH-/, '')}`, siteId: code, url: `${YOUHOUSE_PAGE}#listings`,
+      title: `${title}${type ? ` (${type})` : ''}`, estate: title.split('·').pop().split(',')[0].trim(),
+      rent, saleable: size ? size[1] : null, gross: null,
+      bedrooms: /Shared room/i.test(type) ? 1 : (type.match(/(\d)-bed/) || [])[1] ? Number(type.match(/(\d)-bed/)[1]) : null,
+      neighbourhood: title.split('·')[0].trim() || attr('district') || null, district: attr('district').includes('/') ? null : attr('district') || null,
+      section: /Shared room/i.test(type) ? 'coliving' : undefined,
+      notes: [walk, dd[1], attr('lease') === 'short' ? 'short-term OK' : ''].filter(Boolean).join(' · '), posted: null,
+    });
+  }
+  return out;
+}
+export async function scrapeYouhouse() {
+  const r = await politeGet(YOUHOUSE_PAGE, { delayMs: 1200 });
+  if (r.status !== 200) return { cards: [], pages: 1, complete: false, error: `HTTP ${r.status}` };
+  const cards = parseYouhouseCards(r.text);
+  // the page shows the agency's whole current list, so a full read is complete
+  return { cards, pages: 1, complete: cards.length > 0, error: cards.length ? null : 'no YouHouse cards found' };
+}
