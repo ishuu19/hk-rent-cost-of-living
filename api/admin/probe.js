@@ -34,6 +34,7 @@ export default async function handler(req, res) {
         detailLinks: (r.text.match(/href="[^"]*(?:detail|property)[^"]*"/g) || []).slice(0, 5),
         links: param(req, 'links') ? [...new Set((r.text.match(/href=["']?[^"' >#]+/g) || []).map(h => h.replace(/^href=["']?/, '')).map(h => { try { return new URL(h, r.url).href; } catch { return null; } })
           .filter(h => h && new URL(h).hostname.replace(/^www\./, '') === u.hostname.replace(/^www\./, '') && !/\.(css|js|png|jpg|svg|ico|webp|woff2?)(\?|$)/i.test(h)))].slice(0, 120) : undefined,
+        around: param(req, 'around') ? (() => { const i = r.text.search(new RegExp(param(req, 'around'))); return i < 0 ? null : r.text.slice(Math.max(0, i - 300), i + 2500); })() : undefined,
         textSample: param(req, 'links') ? r.text.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').slice(0, 1500) : undefined, 
         verdict: cards.filter(c => c.url && c.rent).length >= 5 ? 'GO: set verified: true in src/sites/sites.js' : 'NO USABLE CARDS: adjust listUrl/detailRe (see sample/detailLinks)' });
     } catch (e) { Object.assign(out, { error: String(e.message), verdict: /blocked/i.test(String(e)) ? 'SKIP: site blocks us (do not bypass)' : 'ERROR' }); }
