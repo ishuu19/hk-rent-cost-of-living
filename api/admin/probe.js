@@ -32,7 +32,7 @@ export default async function handler(req, res) {
         cards: cards.length, usable: cards.filter(c => c.url && c.rent).length, finalUrl: r.url, title: (r.text.match(/<title>([^<]*)/) || [])[1],
         sample: cards.slice(0, 3).map(({ areaText, cardText, ...c }) => ({ ...c, text: String(cardText || areaText || '').slice(0, 200) })),
         detailLinks: (r.text.match(/href="[^"]*(?:detail|property)[^"]*"/g) || []).slice(0, 5),
-        links: param(req, 'links') ? [...new Set((r.text.match(/href="([^"#]+)"/g) || []).map(h => h.slice(6, -1)).map(h => { try { return new URL(h, r.url).href; } catch { return null; } })
+        links: param(req, 'links') ? [...new Set((r.text.match(/href=["']?[^"' >#]+/g) || []).map(h => h.replace(/^href=["']?/, '')).map(h => { try { return new URL(h, r.url).href; } catch { return null; } })
           .filter(h => h && new URL(h).hostname.replace(/^www\./, '') === u.hostname.replace(/^www\./, '') && !/\.(css|js|png|jpg|svg|ico|webp|woff2?)(\?|$)/i.test(h)))].slice(0, 120) : undefined,
         textSample: param(req, 'links') ? r.text.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').slice(0, 1500) : undefined, 
         verdict: cards.filter(c => c.url && c.rent).length >= 5 ? 'GO: set verified: true in src/sites/sites.js' : 'NO USABLE CARDS: adjust listUrl/detailRe (see sample/detailLinks)' });
