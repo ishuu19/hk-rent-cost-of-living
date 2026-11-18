@@ -23,7 +23,7 @@ export const SITES = [
   },
   {
     key: 'ricacorp', name: 'Ricacorp', origin: 'https://www.ricacorp.com', mode: 'html', verified: false,
-    listUrl: p => `https://www.ricacorp.com/en/property/list/rent?page=${p}`,                 // TO VERIFY with probe
+    listUrl: p => `https://www.ricacorp.com/en-hk/property/list/rent?page=${p}`,              // TO VERIFY with probe
     detailRe: /\/property\/detail\//, idFrom: url => (url.match(/-([a-z]{2}\d{6,})-\d-en/i) || [])[1]?.toUpperCase(),
     sortedNewest: false,
   },

@@ -25,8 +25,9 @@ export default async function handler(req, res) {
       const r = await politeGet(url);
       const cards = extractCards(r.text, { origin: s.origin, source: s.name, detailRe: s.detailRe });
       Object.assign(out, { status: r.status, bytes: r.text.length, nextData: /__NEXT_DATA__/.test(r.text), jsonBlobs: embeddedJson(r.text).length,
-        cards: cards.length, usable: cards.filter(c => c.url && c.rent).length, sample: cards.slice(0, 3),
-        detailLinks: (r.text.match(/href="[^"]*(?:detail|property)[^"]*"/g) || []).slice(0, 5), htmlHead: r.text.slice(0, 600),
+        cards: cards.length, usable: cards.filter(c => c.url && c.rent).length, finalUrl: r.url, title: (r.text.match(/<title>([^<]*)/) || [])[1],
+        sample: cards.slice(0, 3).map(({ areaText, cardText, ...c }) => ({ ...c, text: String(cardText || areaText || '').slice(0, 200) })),
+        detailLinks: (r.text.match(/href="[^"]*(?:detail|property)[^"]*"/g) || []).slice(0, 5), 
         verdict: cards.filter(c => c.url && c.rent).length >= 5 ? 'GO: set verified: true in src/sites/sites.js' : 'NO USABLE CARDS: adjust listUrl/detailRe (see sample/detailLinks)' });
     } catch (e) { Object.assign(out, { error: String(e.message), verdict: /blocked/i.test(String(e)) ? 'SKIP: site blocks us (do not bypass)' : 'ERROR' }); }
   } else out.verdict = 'SKIP: robots.txt disallows the list page';
