@@ -113,3 +113,7 @@ export async function statusSummary() {
   const bySource = await q(`SELECT source, COUNT(*)::int AS active, MAX(last_seen_at) AS last_seen FROM listings WHERE is_active = 1 GROUP BY source ORDER BY source`);
   return { runs, bySource };
 }
+
+export async function allListings() {
+  return q('SELECT * FROM listings');
+}

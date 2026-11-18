@@ -4,12 +4,11 @@ import { runSite } from '../sites/run.js';
 import * as pg from '../core/pg.js';
 import { notify, esc } from '../core/notify.js';
 import { loadReference, normalizeAll, postProcess, buildProfiles, historyRowToRaw } from './pipeline.js';
-import { publishBackend, publishStatic } from '../sheets/publish.js';
-import { readTable, appendRows } from '../sheets/client.js';
+import { publishHistory } from '../sheets/history.js';
+import { readTable } from '../sheets/client.js';
 import { pickRepresentatives } from '../clean/dedupe.js';
 import { sourceKey } from '../clean/normalize.js';
 import { toHKTString } from '../clean/parse.js';
-import { rescoreFinder } from './rescore.js';
 
 const today = (d = new Date()) => toHKTString(d).slice(0, 10); // run_id = HK date
 
@@ -66,46 +65,31 @@ export async function finalize() {
   const established = new Set((await pg.establishedSites(runId)).map(sourceKey));
   const okToday = (await pg.runsFor(runId)).filter(r => r.status === 'ok').map(r => sourceKey(r.site));
   const retired = await pg.retireStale(Number(process.env.RETIRE_AFTER_DAYS || 7), okToday, now);
-  const { gaz, tables } = await loadReference('sheet');
-  const active = await pg.allActive();
-  const { reps, stats } = postProcess(active, now, established);
-  await pg.saveDerived(active);
-  const profiles = buildProfiles(tables, reps);
-  await publishBackend({ rows: active, profiles, gaz });
+  const h = await writeHistory(now, established);
   const runs = await pg.runsFor(runId);
-  if (runs.length) await appendRows('Run_Log', runs.map(r => [r.run_id, r.site, r.status, r.pages, r.cards, '', '', '', active.filter(a => a.is_new_24h && a.source === sourceKey(r.site)).length, SITES.find(s => r.site === s.name || r.site.startsWith(s.name + ' '))?.verified ? 'yes' : 'no', r.errors || '', '']));
-  const result = await rescoreFinder({ force: true, now, cache: { gaz, profiles, listings: reps } });
-  const newCount = active.filter(a => a.is_new_24h).length;
   await notify(`🏠 <b>HK Home Finder daily run</b> (${runId})\n` +
     `${runs.map(r => `${r.status === 'ok' ? '✅' : r.status === 'failed' ? '❌' : '⚠️'} ${esc(r.site)}: ${r.cards} listings`).join('\n') || 'No site scraped today.'}\n` +
-    `Collect by hand with the Send to Finder bookmark (they block automated access): ${SITES.filter(s => s.blocked).map(s => esc(s.name)).join(', ')}\n` +
-    `Active listings: ${active.length} · new in 24h: ${newCount}\nFinder top areas: ${result.areas.map(a => esc(a.district)).join(', ')}`);
-  return { active: active.length, representatives: reps.length, ...stats, newCount, retired, runs: runs.length };
+    `Collect by hand (they block automated access): ${SITES.filter(s => s.blocked).map(s => esc(s.name)).join(', ')}\n` +
+    `Listings_History: ${h.rows} rows (${h.added} new flats added, ${h.updated} updated, ${h.duplicatesNotAdded} duplicates not added). Active: ${h.active}, new in 24h: ${h.newIn24h}`);
+  return { ...h, retired, runs: runs.length };
 }
 
-/** After browser sends: rewrite the Backend listings tab and the Finder from the database (no retiring, no Telegram). */
-export async function refreshSheets() {
-  await pg.migrate();
-  const now = new Date();
-  const { gaz, tables } = await loadReference('sheet');
-  const active = await pg.allActive();
-  const established = new Set((await pg.establishedSites(today(now))).map(sourceKey));
-  const { reps } = postProcess(active, now, established);
+/** Server job = listings only: clean, dedupe, freshness, then write Listings_History. The Finder is sheet formulas. */
+async function writeHistory(now = new Date(), established = null) {
+  const all = await pg.allListings();
+  const active = all.filter(r => r.is_active === 1 || r.is_active === true);
+  if (!established) established = new Set((await pg.establishedSites(today(now))).map(sourceKey));
+  postProcess(active, now, established);
   await pg.saveDerived(active);
-  const profiles = buildProfiles(tables, reps);
-  const pub = await publishBackend({ rows: active, profiles, gaz });
-  const result = await rescoreFinder({ force: true, now, cache: { gaz, profiles, listings: reps } });
-  return { active: active.length, uniqueFlats: pub.listings, duplicatesRemoved: pub.duplicatesRemoved, newIn24h: active.filter(a => a.is_new_24h).length, topAreas: result.areas.map(a => a.district) };
+  const res = await publishHistory(all, active);
+  return { ...res, active: active.length, newIn24h: active.filter(a => a.is_new_24h).length };
 }
 
-/** Finder "Recalculate" link. */
-export async function rescoreNow() {
-  const now = new Date();
-  const { gaz } = await loadReference('sheet');
-  const profiles = (await readTable('District_Profile')).map(r => Object.fromEntries(Object.entries(r).map(([k, v]) => [k, v === '' ? null : v])));
-  const listings = pickRepresentatives(await pg.allActive());
-  return rescoreFinder({ force: true, now, cache: { gaz, profiles, listings } });
-}
+/** After browser sends (the extension calls /api/refresh): same listings write, no retiring, no Telegram. */
+export async function refreshSheets() { return writeHistory(); }
+
+/** Old "Recalculate" link: the Finder is formulas now, so nothing to do. */
+export async function rescoreNow() { return { areas: [], eligibleTotal: 0, warnings: ['The Finder recalculates by itself now (sheet formulas).'] }; }
 
 /** One-time: import Listings_History, write static Backend tabs, then finalize. */
 export async function setup() {
@@ -114,7 +98,6 @@ export async function setup() {
   const { gaz } = await loadReference('sheet');
   const hist = await readTable('Listings_History');
   const s = await pg.upsertListings(normalizeAll(hist.map(historyRowToRaw), gaz, now));
-  await publishStatic(gaz);
   const f = await finalize();
   return { imported: s, ...f };
 }

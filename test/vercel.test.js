@@ -49,18 +49,26 @@ test('postgres store: upsert keeps first_seen, tracks price drops, marks missing
   assert.deepEqual(await pg.establishedSites('2026-11-18'), ['Ricacorp']);
 });
 
-test('setup + finalize + rescore on Vercel path (fake sheet, in-memory postgres)', async () => {
+test('setup + finalize: server writes listings only, into Listings_History (old rows kept)', async () => {
   const db = new PGlite();
   pg.usePg((t, p) => db.query(t, p));
   const fake = fakeSheets();
   useFakeSheets(fake);
-  const { setup, rescoreNow } = await import('../src/jobs/vercelJobs.js');
+  const before = fake.tabs.get('Listings_History').length;
+  const written = new Set();
+  const wt = fake.writeTable, wr = fake.writeRange, ap = fake.appendRows;
+  fake.writeTable = async (t, r) => { written.add(t); return wt(t, r); };
+  fake.writeRange = async (ref, v) => { written.add(ref.replace(/!.*/, '').replace(/'/g, '')); return wr(ref, v); };
+  fake.appendRows = async (t, v) => { written.add(t); return ap(t, v); };
+  const { setup, refreshSheets } = await import('../src/jobs/vercelJobs.js');
   const out = await setup();
-  assert.ok(out.imported.inserted > 5250 && out.imported.inserted <= 5306); // a few history rows share an id after prefix normalisation
+  assert.ok(out.imported.inserted > 5250 && out.imported.inserted <= 5306);
   assert.ok(out.active > 5000);
-  assert.equal(fake.tabs.get('District_Profile').length, 19);
-  assert.ok(fake.tabs.get('Commute_Matrix').length > 10000);
-  const r = await rescoreNow();
-  assert.equal(r.areas.length, 3);
-  assert.equal(fake.tabs.get('Finder')[22][1], r.areas[0].district);
+  const hist = fake.tabs.get('Listings_History');
+  assert.ok(hist.length >= before);                       // nothing dropped
+  assert.ok(hist[0].includes('usable') && hist[0].includes('duplicate_of'));
+  assert.deepEqual([...written], ['Listings_History']);   // the server writes listings only
+  const again = await refreshSheets();
+  assert.equal(again.added, 0);                           // same data again: no new rows
+  assert.equal(fake.tabs.get('Listings_History').length, hist.length);
 });
