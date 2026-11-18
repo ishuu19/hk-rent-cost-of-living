@@ -1,0 +1,8 @@
+node_modules/
+secrets/
+.env
+data/homefinder.db*
+data/raw/
+backups/
+logs/
+out/

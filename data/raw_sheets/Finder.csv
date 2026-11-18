@@ -1,0 +1,23 @@
+Hong Kong Home Finder – where should you live?
+Fill the yellow cells. Everything below updates live. Listings refresh daily (menu: Home Finder).
+YOUR INPUTS
+Name,Sample user
+Monthly income (HK$),"HK$12,000"
+University / School,HKBU
+Custom school address (optional)
+Working place (hub or any neighbourhood),Central (CBD)
+Custom work address (optional)
+Area vibe,Balanced
+Quality of life,Balanced
+Rent budget (HK$/month),"HK$3,500"
+Grocery budget (HK$/month),"HK$2,500"
+Household size (people),1
+Min bedrooms,1
+"Min flat size (sq ft, saleable)",80
+Commute priority,Both
+
+TOP 3 DISTRICTS FOR YOU
+Rank,District,Match,Commute school (min),Commute work (min),Typical rent (your size),Est. groceries,Air (AQHI),Live listings
+
+"TOP 3 LISTINGS IN YOUR TOP 3 DISTRICTS (from Listings_History, refreshed daily)"
+Rank,Estate / title,District,Rent,Size (sq ft),Bedrooms,Match,Link

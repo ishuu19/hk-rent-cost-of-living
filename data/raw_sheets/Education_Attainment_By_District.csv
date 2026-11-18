@@ -1,0 +1,2773 @@
+period,DC,DCDesc,EDUDesc,figure
+2015,A,Central and Western,Total,213.6
+2015,A,Central and Western,Primary and below,26.8
+2015,A,Central and Western,Lower secondary,17.1
+2015,A,Central and Western,Upper secondary,67
+2015,A,Central and Western,Post-secondary,102.7
+2015,A,Central and Western,Post-secondary - non-degree,12.4
+2015,A,Central and Western,Post-secondary - degree,90.3
+2015,B,Wan Chai,Total,134.5
+2015,B,Wan Chai,Primary and below,11.1
+2015,B,Wan Chai,Lower secondary,9.3
+2015,B,Wan Chai,Upper secondary,44.1
+2015,B,Wan Chai,Post-secondary,70
+2015,B,Wan Chai,Post-secondary - non-degree,7.3
+2015,B,Wan Chai,Post-secondary - degree,62.7
+2015,C,Eastern,Total,511.7
+2015,C,Eastern,Primary and below,83.5
+2015,C,Eastern,Lower secondary,61.3
+2015,C,Eastern,Upper secondary,180.9
+2015,C,Eastern,Post-secondary,186
+2015,C,Eastern,Post-secondary - non-degree,38
+2015,C,Eastern,Post-secondary - degree,148.1
+2015,D,Southern,Total,240.9
+2015,D,Southern,Primary and below,49.8
+2015,D,Southern,Lower secondary,27
+2015,D,Southern,Upper secondary,83.9
+2015,D,Southern,Post-secondary,80.2
+2015,D,Southern,Post-secondary - non-degree,16.6
+2015,D,Southern,Post-secondary - degree,63.5
+2015,E,Yau Tsim Mong,Total,275.8
+2015,E,Yau Tsim Mong,Primary and below,42.2
+2015,E,Yau Tsim Mong,Lower secondary,38.7
+2015,E,Yau Tsim Mong,Upper secondary,95.4
+2015,E,Yau Tsim Mong,Post-secondary,99.5
+2015,E,Yau Tsim Mong,Post-secondary - non-degree,19.3
+2015,E,Yau Tsim Mong,Post-secondary - degree,80.2
+2015,F,Sham Shui Po,Total,343.4
+2015,F,Sham Shui Po,Primary and below,73.5
+2015,F,Sham Shui Po,Lower secondary,62
+2015,F,Sham Shui Po,Upper secondary,114.2
+2015,F,Sham Shui Po,Post-secondary,93.7
+2015,F,Sham Shui Po,Post-secondary - non-degree,21.2
+2015,F,Sham Shui Po,Post-secondary - degree,72.5
+2015,G,Kowloon City,Total,356.9
+2015,G,Kowloon City,Primary and below,55.5
+2015,G,Kowloon City,Lower secondary,50
+2015,G,Kowloon City,Upper secondary,121.3
+2015,G,Kowloon City,Post-secondary,130.1
+2015,G,Kowloon City,Post-secondary - non-degree,27.1
+2015,G,Kowloon City,Post-secondary - degree,103
+2015,H,Wong Tai Sin,Total,385.4
+2015,H,Wong Tai Sin,Primary and below,97.3
+2015,H,Wong Tai Sin,Lower secondary,67.2
+2015,H,Wong Tai Sin,Upper secondary,131.8
+2015,H,Wong Tai Sin,Post-secondary,89.1
+2015,H,Wong Tai Sin,Post-secondary - non-degree,30
+2015,H,Wong Tai Sin,Post-secondary - degree,59.1
+2015,J,Kwun Tong,Total,569.2
+2015,J,Kwun Tong,Primary and below,135.8
+2015,J,Kwun Tong,Lower secondary,105.9
+2015,J,Kwun Tong,Upper secondary,194.8
+2015,J,Kwun Tong,Post-secondary,132.8
+2015,J,Kwun Tong,Post-secondary - non-degree,44.6
+2015,J,Kwun Tong,Post-secondary - degree,88.1
+2015,K,Tsuen Wan,Total,264.1
+2015,K,Tsuen Wan,Primary and below,41.6
+2015,K,Tsuen Wan,Lower secondary,36.4
+2015,K,Tsuen Wan,Upper secondary,96.8
+2015,K,Tsuen Wan,Post-secondary,89.2
+2015,K,Tsuen Wan,Post-secondary - non-degree,21.8
+2015,K,Tsuen Wan,Post-secondary - degree,67.5
+2015,L,Tuen Mun,Total,438.1
+2015,L,Tuen Mun,Primary and below,92.4
+2015,L,Tuen Mun,Lower secondary,77.5
+2015,L,Tuen Mun,Upper secondary,159.2
+2015,L,Tuen Mun,Post-secondary,108.9
+2015,L,Tuen Mun,Post-secondary - non-degree,35.1
+2015,L,Tuen Mun,Post-secondary - degree,73.8
+2015,M,Yuen Long,Total,533.8
+2015,M,Yuen Long,Primary and below,93.4
+2015,M,Yuen Long,Lower secondary,96.8
+2015,M,Yuen Long,Upper secondary,205.9
+2015,M,Yuen Long,Post-secondary,137.7
+2015,M,Yuen Long,Post-secondary - non-degree,41.7
+2015,M,Yuen Long,Post-secondary - degree,96
+2015,N,North,Total,274
+2015,N,North,Primary and below,53.2
+2015,N,North,Lower secondary,49
+2015,N,North,Upper secondary,102.6
+2015,N,North,Post-secondary,69.1
+2015,N,North,Post-secondary - non-degree,21
+2015,N,North,Post-secondary - degree,48.2
+2015,P,Tai Po,Total,274.2
+2015,P,Tai Po,Primary and below,51.4
+2015,P,Tai Po,Lower secondary,41.6
+2015,P,Tai Po,Upper secondary,99.5
+2015,P,Tai Po,Post-secondary,81.6
+2015,P,Tai Po,Post-secondary - non-degree,21.4
+2015,P,Tai Po,Post-secondary - degree,60.2
+2015,Q,Sai Kung,Total,402.8
+2015,Q,Sai Kung,Primary and below,59.8
+2015,Q,Sai Kung,Lower secondary,52
+2015,Q,Sai Kung,Upper secondary,141.7
+2015,Q,Sai Kung,Post-secondary,149.3
+2015,Q,Sai Kung,Post-secondary - non-degree,33.8
+2015,Q,Sai Kung,Post-secondary - degree,115.5
+2015,R,Sha Tin,Total,586.6
+2015,R,Sha Tin,Primary and below,108.8
+2015,R,Sha Tin,Lower secondary,81.1
+2015,R,Sha Tin,Upper secondary,201.8
+2015,R,Sha Tin,Post-secondary,194.9
+2015,R,Sha Tin,Post-secondary - non-degree,48.7
+2015,R,Sha Tin,Post-secondary - degree,146.2
+2015,S,Kwai Tsing,Total,452.2
+2015,S,Kwai Tsing,Primary and below,112
+2015,S,Kwai Tsing,Lower secondary,79.2
+2015,S,Kwai Tsing,Upper secondary,155.7
+2015,S,Kwai Tsing,Post-secondary,105.3
+2015,S,Kwai Tsing,Post-secondary - non-degree,32.7
+2015,S,Kwai Tsing,Post-secondary - degree,72.7
+2015,T,Islands,Total,126.7
+2015,T,Islands,Primary and below,21.3
+2015,T,Islands,Lower secondary,14
+2015,T,Islands,Upper secondary,44.1
+2015,T,Islands,Post-secondary,47.2
+2015,T,Islands,Post-secondary - non-degree,9.6
+2015,T,Islands,Post-secondary - degree,37.6
+2016,A,Central and Western,Total,216.9
+2016,A,Central and Western,Primary and below,23.7
+2016,A,Central and Western,Lower secondary,14.8
+2016,A,Central and Western,Upper secondary,72.4
+2016,A,Central and Western,Post-secondary,106
+2016,A,Central and Western,Post-secondary - non-degree,14.9
+2016,A,Central and Western,Post-secondary - degree,91.1
+2016,B,Wan Chai,Total,160.5
+2016,B,Wan Chai,Primary and below,15
+2016,B,Wan Chai,Lower secondary,9.7
+2016,B,Wan Chai,Upper secondary,56.6
+2016,B,Wan Chai,Post-secondary,79.2
+2016,B,Wan Chai,Post-secondary - non-degree,9.3
+2016,B,Wan Chai,Post-secondary - degree,69.9
+2016,C,Eastern,Total,490.5
+2016,C,Eastern,Primary and below,70.8
+2016,C,Eastern,Lower secondary,56.1
+2016,C,Eastern,Upper secondary,169.3
+2016,C,Eastern,Post-secondary,194.3
+2016,C,Eastern,Post-secondary - non-degree,36.3
+2016,C,Eastern,Post-secondary - degree,158
+2016,D,Southern,Total,234.3
+2016,D,Southern,Primary and below,47.3
+2016,D,Southern,Lower secondary,23.7
+2016,D,Southern,Upper secondary,87.5
+2016,D,Southern,Post-secondary,75.8
+2016,D,Southern,Post-secondary - non-degree,15
+2016,D,Southern,Post-secondary - degree,60.9
+2016,E,Yau Tsim Mong,Total,302.8
+2016,E,Yau Tsim Mong,Primary and below,42.4
+2016,E,Yau Tsim Mong,Lower secondary,38.2
+2016,E,Yau Tsim Mong,Upper secondary,110
+2016,E,Yau Tsim Mong,Post-secondary,112.2
+2016,E,Yau Tsim Mong,Post-secondary - non-degree,22.4
+2016,E,Yau Tsim Mong,Post-secondary - degree,89.9
+2016,F,Sham Shui Po,Total,351.5
+2016,F,Sham Shui Po,Primary and below,66
+2016,F,Sham Shui Po,Lower secondary,59
+2016,F,Sham Shui Po,Upper secondary,120
+2016,F,Sham Shui Po,Post-secondary,106.4
+2016,F,Sham Shui Po,Post-secondary - non-degree,24.1
+2016,F,Sham Shui Po,Post-secondary - degree,82.3
+2016,G,Kowloon City,Total,363.8
+2016,G,Kowloon City,Primary and below,53.8
+2016,G,Kowloon City,Lower secondary,50.2
+2016,G,Kowloon City,Upper secondary,123
+2016,G,Kowloon City,Post-secondary,136.8
+2016,G,Kowloon City,Post-secondary - non-degree,26.8
+2016,G,Kowloon City,Post-secondary - degree,110
+2016,H,Wong Tai Sin,Total,376.8
+2016,H,Wong Tai Sin,Primary and below,86.1
+2016,H,Wong Tai Sin,Lower secondary,68.5
+2016,H,Wong Tai Sin,Upper secondary,133.1
+2016,H,Wong Tai Sin,Post-secondary,89
+2016,H,Wong Tai Sin,Post-secondary - non-degree,28.3
+2016,H,Wong Tai Sin,Post-secondary - degree,60.7
+2016,J,Kwun Tong,Total,567.9
+2016,J,Kwun Tong,Primary and below,128.2
+2016,J,Kwun Tong,Lower secondary,104.9
+2016,J,Kwun Tong,Upper secondary,198.2
+2016,J,Kwun Tong,Post-secondary,136.5
+2016,J,Kwun Tong,Post-secondary - non-degree,43.5
+2016,J,Kwun Tong,Post-secondary - degree,93
+2016,K,Tsuen Wan,Total,279
+2016,K,Tsuen Wan,Primary and below,45.6
+2016,K,Tsuen Wan,Lower secondary,37.2
+2016,K,Tsuen Wan,Upper secondary,97.5
+2016,K,Tsuen Wan,Post-secondary,98.7
+2016,K,Tsuen Wan,Post-secondary - non-degree,23.3
+2016,K,Tsuen Wan,Post-secondary - degree,75.4
+2016,L,Tuen Mun,Total,426.9
+2016,L,Tuen Mun,Primary and below,92.1
+2016,L,Tuen Mun,Lower secondary,73.4
+2016,L,Tuen Mun,Upper secondary,149.5
+2016,L,Tuen Mun,Post-secondary,111.9
+2016,L,Tuen Mun,Post-secondary - non-degree,33.7
+2016,L,Tuen Mun,Post-secondary - degree,78.2
+2016,M,Yuen Long,Total,538.3
+2016,M,Yuen Long,Primary and below,112.5
+2016,M,Yuen Long,Lower secondary,92.1
+2016,M,Yuen Long,Upper secondary,194.5
+2016,M,Yuen Long,Post-secondary,139.2
+2016,M,Yuen Long,Post-secondary - non-degree,44.4
+2016,M,Yuen Long,Post-secondary - degree,94.8
+2016,N,North,Total,270.1
+2016,N,North,Primary and below,60.2
+2016,N,North,Lower secondary,47.7
+2016,N,North,Upper secondary,98.4
+2016,N,North,Post-secondary,63.7
+2016,N,North,Post-secondary - non-degree,18.8
+2016,N,North,Post-secondary - degree,44.9
+2016,P,Tai Po,Total,264.7
+2016,P,Tai Po,Primary and below,52.9
+2016,P,Tai Po,Lower secondary,37.5
+2016,P,Tai Po,Upper secondary,95.4
+2016,P,Tai Po,Post-secondary,78.9
+2016,P,Tai Po,Post-secondary - non-degree,21.4
+2016,P,Tai Po,Post-secondary - degree,57.5
+2016,Q,Sai Kung,Total,406.4
+2016,Q,Sai Kung,Primary and below,70
+2016,Q,Sai Kung,Lower secondary,56
+2016,Q,Sai Kung,Upper secondary,139.6
+2016,Q,Sai Kung,Post-secondary,140.8
+2016,Q,Sai Kung,Post-secondary - non-degree,29.7
+2016,Q,Sai Kung,Post-secondary - degree,111.1
+2016,R,Sha Tin,Total,581.9
+2016,R,Sha Tin,Primary and below,107.3
+2016,R,Sha Tin,Lower secondary,84.2
+2016,R,Sha Tin,Upper secondary,191
+2016,R,Sha Tin,Post-secondary,199.5
+2016,R,Sha Tin,Post-secondary - non-degree,48.8
+2016,R,Sha Tin,Post-secondary - degree,150.7
+2016,S,Kwai Tsing,Total,452.1
+2016,S,Kwai Tsing,Primary and below,104.7
+2016,S,Kwai Tsing,Lower secondary,86.8
+2016,S,Kwai Tsing,Upper secondary,152.4
+2016,S,Kwai Tsing,Post-secondary,108.1
+2016,S,Kwai Tsing,Post-secondary - non-degree,35.7
+2016,S,Kwai Tsing,Post-secondary - degree,72.5
+2016,T,Islands,Total,136.4
+2016,T,Islands,Primary and below,25.1
+2016,T,Islands,Lower secondary,15.2
+2016,T,Islands,Upper secondary,44.8
+2016,T,Islands,Post-secondary,51.4
+2016,T,Islands,Post-secondary - non-degree,10.6
+2016,T,Islands,Post-secondary - degree,40.7
+2017,A,Central and Western,Total,217.8
+2017,A,Central and Western,Primary and below,22.4
+2017,A,Central and Western,Lower secondary,17.4
+2017,A,Central and Western,Upper secondary,68.9
+2017,A,Central and Western,Post-secondary,109.1
+2017,A,Central and Western,Post-secondary - non-degree,12.2
+2017,A,Central and Western,Post-secondary - degree,96.9
+2017,B,Wan Chai,Total,162
+2017,B,Wan Chai,Primary and below,13.5
+2017,B,Wan Chai,Lower secondary,10.5
+2017,B,Wan Chai,Upper secondary,56.3
+2017,B,Wan Chai,Post-secondary,81.8
+2017,B,Wan Chai,Post-secondary - non-degree,7.8
+2017,B,Wan Chai,Post-secondary - degree,73.9
+2017,C,Eastern,Total,485.2
+2017,C,Eastern,Primary and below,68.4
+2017,C,Eastern,Lower secondary,53.1
+2017,C,Eastern,Upper secondary,177.3
+2017,C,Eastern,Post-secondary,186.5
+2017,C,Eastern,Post-secondary - non-degree,35.3
+2017,C,Eastern,Post-secondary - degree,151.2
+2017,D,Southern,Total,233.8
+2017,D,Southern,Primary and below,42.9
+2017,D,Southern,Lower secondary,27.6
+2017,D,Southern,Upper secondary,82.3
+2017,D,Southern,Post-secondary,81
+2017,D,Southern,Post-secondary - non-degree,15.5
+2017,D,Southern,Post-secondary - degree,65.5
+2017,E,Yau Tsim Mong,Total,297.2
+2017,E,Yau Tsim Mong,Primary and below,43
+2017,E,Yau Tsim Mong,Lower secondary,37.3
+2017,E,Yau Tsim Mong,Upper secondary,100.9
+2017,E,Yau Tsim Mong,Post-secondary,116.1
+2017,E,Yau Tsim Mong,Post-secondary - non-degree,19.2
+2017,E,Yau Tsim Mong,Post-secondary - degree,96.8
+2017,F,Sham Shui Po,Total,352.1
+2017,F,Sham Shui Po,Primary and below,65.7
+2017,F,Sham Shui Po,Lower secondary,58.8
+2017,F,Sham Shui Po,Upper secondary,117
+2017,F,Sham Shui Po,Post-secondary,110.5
+2017,F,Sham Shui Po,Post-secondary - non-degree,23.7
+2017,F,Sham Shui Po,Post-secondary - degree,86.8
+2017,G,Kowloon City,Total,364.6
+2017,G,Kowloon City,Primary and below,55.6
+2017,G,Kowloon City,Lower secondary,49.5
+2017,G,Kowloon City,Upper secondary,124.5
+2017,G,Kowloon City,Post-secondary,135
+2017,G,Kowloon City,Post-secondary - non-degree,25.1
+2017,G,Kowloon City,Post-secondary - degree,109.9
+2017,H,Wong Tai Sin,Total,376.6
+2017,H,Wong Tai Sin,Primary and below,85.9
+2017,H,Wong Tai Sin,Lower secondary,65.2
+2017,H,Wong Tai Sin,Upper secondary,131.2
+2017,H,Wong Tai Sin,Post-secondary,94.4
+2017,H,Wong Tai Sin,Post-secondary - non-degree,29.7
+2017,H,Wong Tai Sin,Post-secondary - degree,64.7
+2017,J,Kwun Tong,Total,584.9
+2017,J,Kwun Tong,Primary and below,128.3
+2017,J,Kwun Tong,Lower secondary,110.5
+2017,J,Kwun Tong,Upper secondary,205.3
+2017,J,Kwun Tong,Post-secondary,140.8
+2017,J,Kwun Tong,Post-secondary - non-degree,42
+2017,J,Kwun Tong,Post-secondary - degree,98.8
+2017,K,Tsuen Wan,Total,278.1
+2017,K,Tsuen Wan,Primary and below,44.6
+2017,K,Tsuen Wan,Lower secondary,40.7
+2017,K,Tsuen Wan,Upper secondary,98
+2017,K,Tsuen Wan,Post-secondary,94.9
+2017,K,Tsuen Wan,Post-secondary - non-degree,23.2
+2017,K,Tsuen Wan,Post-secondary - degree,71.7
+2017,L,Tuen Mun,Total,425.5
+2017,L,Tuen Mun,Primary and below,89.4
+2017,L,Tuen Mun,Lower secondary,74.4
+2017,L,Tuen Mun,Upper secondary,153.2
+2017,L,Tuen Mun,Post-secondary,108.5
+2017,L,Tuen Mun,Post-secondary - non-degree,35.2
+2017,L,Tuen Mun,Post-secondary - degree,73.3
+2017,M,Yuen Long,Total,550
+2017,M,Yuen Long,Primary and below,110.8
+2017,M,Yuen Long,Lower secondary,98.4
+2017,M,Yuen Long,Upper secondary,201.9
+2017,M,Yuen Long,Post-secondary,138.9
+2017,M,Yuen Long,Post-secondary - non-degree,39.7
+2017,M,Yuen Long,Post-secondary - degree,99.2
+2017,N,North,Total,273.6
+2017,N,North,Primary and below,55
+2017,N,North,Lower secondary,51.6
+2017,N,North,Upper secondary,101.6
+2017,N,North,Post-secondary,65.3
+2017,N,North,Post-secondary - non-degree,18
+2017,N,North,Post-secondary - degree,47.4
+2017,P,Tai Po,Total,269
+2017,P,Tai Po,Primary and below,52.3
+2017,P,Tai Po,Lower secondary,41.6
+2017,P,Tai Po,Upper secondary,89
+2017,P,Tai Po,Post-secondary,86.1
+2017,P,Tai Po,Post-secondary - non-degree,20.7
+2017,P,Tai Po,Post-secondary - degree,65.3
+2017,Q,Sai Kung,Total,410.8
+2017,Q,Sai Kung,Primary and below,67.9
+2017,Q,Sai Kung,Lower secondary,52
+2017,Q,Sai Kung,Upper secondary,141.3
+2017,Q,Sai Kung,Post-secondary,149.5
+2017,Q,Sai Kung,Post-secondary - non-degree,33.5
+2017,Q,Sai Kung,Post-secondary - degree,116
+2017,R,Sha Tin,Total,599.4
+2017,R,Sha Tin,Primary and below,106.2
+2017,R,Sha Tin,Lower secondary,83.7
+2017,R,Sha Tin,Upper secondary,201.4
+2017,R,Sha Tin,Post-secondary,208.2
+2017,R,Sha Tin,Post-secondary - non-degree,46.8
+2017,R,Sha Tin,Post-secondary - degree,161.4
+2017,S,Kwai Tsing,Total,449.9
+2017,S,Kwai Tsing,Primary and below,103.7
+2017,S,Kwai Tsing,Lower secondary,86.4
+2017,S,Kwai Tsing,Upper secondary,147.4
+2017,S,Kwai Tsing,Post-secondary,112.4
+2017,S,Kwai Tsing,Post-secondary - non-degree,34.9
+2017,S,Kwai Tsing,Post-secondary - degree,77.5
+2017,T,Islands,Total,142.1
+2017,T,Islands,Primary and below,25.5
+2017,T,Islands,Lower secondary,16.4
+2017,T,Islands,Upper secondary,44.7
+2017,T,Islands,Post-secondary,55.4
+2017,T,Islands,Post-secondary - non-degree,10.6
+2017,T,Islands,Post-secondary - degree,44.8
+2018,A,Central and Western,Total,218
+2018,A,Central and Western,Primary and below,20.7
+2018,A,Central and Western,Lower secondary,13.9
+2018,A,Central and Western,Upper secondary,73.2
+2018,A,Central and Western,Post-secondary,110.3
+2018,A,Central and Western,Post-secondary - non-degree,13.5
+2018,A,Central and Western,Post-secondary - degree,96.8
+2018,B,Wan Chai,Total,163.1
+2018,B,Wan Chai,Primary and below,14.6
+2018,B,Wan Chai,Lower secondary,11.8
+2018,B,Wan Chai,Upper secondary,53.3
+2018,B,Wan Chai,Post-secondary,83.4
+2018,B,Wan Chai,Post-secondary - non-degree,10.7
+2018,B,Wan Chai,Post-secondary - degree,72.8
+2018,C,Eastern,Total,485.6
+2018,C,Eastern,Primary and below,68.1
+2018,C,Eastern,Lower secondary,51.1
+2018,C,Eastern,Upper secondary,170.5
+2018,C,Eastern,Post-secondary,195.9
+2018,C,Eastern,Post-secondary - non-degree,40.1
+2018,C,Eastern,Post-secondary - degree,155.7
+2018,D,Southern,Total,235.1
+2018,D,Southern,Primary and below,40.8
+2018,D,Southern,Lower secondary,27.8
+2018,D,Southern,Upper secondary,79.6
+2018,D,Southern,Post-secondary,87
+2018,D,Southern,Post-secondary - non-degree,16.3
+2018,D,Southern,Post-secondary - degree,70.6
+2018,E,Yau Tsim Mong,Total,294.5
+2018,E,Yau Tsim Mong,Primary and below,41.4
+2018,E,Yau Tsim Mong,Lower secondary,46.1
+2018,E,Yau Tsim Mong,Upper secondary,95.3
+2018,E,Yau Tsim Mong,Post-secondary,111.7
+2018,E,Yau Tsim Mong,Post-secondary - non-degree,18.3
+2018,E,Yau Tsim Mong,Post-secondary - degree,93.4
+2018,F,Sham Shui Po,Total,349
+2018,F,Sham Shui Po,Primary and below,67.9
+2018,F,Sham Shui Po,Lower secondary,60
+2018,F,Sham Shui Po,Upper secondary,114.3
+2018,F,Sham Shui Po,Post-secondary,106.8
+2018,F,Sham Shui Po,Post-secondary - non-degree,24
+2018,F,Sham Shui Po,Post-secondary - degree,82.8
+2018,G,Kowloon City,Total,363
+2018,G,Kowloon City,Primary and below,51
+2018,G,Kowloon City,Lower secondary,49.3
+2018,G,Kowloon City,Upper secondary,120.9
+2018,G,Kowloon City,Post-secondary,141.8
+2018,G,Kowloon City,Post-secondary - non-degree,24.6
+2018,G,Kowloon City,Post-secondary - degree,117.3
+2018,H,Wong Tai Sin,Total,375.4
+2018,H,Wong Tai Sin,Primary and below,86.1
+2018,H,Wong Tai Sin,Lower secondary,66
+2018,H,Wong Tai Sin,Upper secondary,127.1
+2018,H,Wong Tai Sin,Post-secondary,96.2
+2018,H,Wong Tai Sin,Post-secondary - non-degree,28.5
+2018,H,Wong Tai Sin,Post-secondary - degree,67.7
+2018,J,Kwun Tong,Total,598.3
+2018,J,Kwun Tong,Primary and below,132.6
+2018,J,Kwun Tong,Lower secondary,109.8
+2018,J,Kwun Tong,Upper secondary,204.6
+2018,J,Kwun Tong,Post-secondary,151.3
+2018,J,Kwun Tong,Post-secondary - non-degree,45.4
+2018,J,Kwun Tong,Post-secondary - degree,105.9
+2018,K,Tsuen Wan,Total,276.2
+2018,K,Tsuen Wan,Primary and below,42.7
+2018,K,Tsuen Wan,Lower secondary,38.5
+2018,K,Tsuen Wan,Upper secondary,94.7
+2018,K,Tsuen Wan,Post-secondary,100.3
+2018,K,Tsuen Wan,Post-secondary - non-degree,23.4
+2018,K,Tsuen Wan,Post-secondary - degree,77
+2018,L,Tuen Mun,Total,437.3
+2018,L,Tuen Mun,Primary and below,90.1
+2018,L,Tuen Mun,Lower secondary,76.9
+2018,L,Tuen Mun,Upper secondary,156.3
+2018,L,Tuen Mun,Post-secondary,114.1
+2018,L,Tuen Mun,Post-secondary - non-degree,36
+2018,L,Tuen Mun,Post-secondary - degree,78.1
+2018,M,Yuen Long,Total,559.6
+2018,M,Yuen Long,Primary and below,107.1
+2018,M,Yuen Long,Lower secondary,93.2
+2018,M,Yuen Long,Upper secondary,204.2
+2018,M,Yuen Long,Post-secondary,155
+2018,M,Yuen Long,Post-secondary - non-degree,45.5
+2018,M,Yuen Long,Post-secondary - degree,109.5
+2018,N,North,Total,276
+2018,N,North,Primary and below,59.2
+2018,N,North,Lower secondary,49.9
+2018,N,North,Upper secondary,96.6
+2018,N,North,Post-secondary,70.3
+2018,N,North,Post-secondary - non-degree,21.4
+2018,N,North,Post-secondary - degree,48.9
+2018,P,Tai Po,Total,271.7
+2018,P,Tai Po,Primary and below,49.8
+2018,P,Tai Po,Lower secondary,41.6
+2018,P,Tai Po,Upper secondary,91.7
+2018,P,Tai Po,Post-secondary,88.7
+2018,P,Tai Po,Post-secondary - non-degree,21.6
+2018,P,Tai Po,Post-secondary - degree,67
+2018,Q,Sai Kung,Total,416.3
+2018,Q,Sai Kung,Primary and below,68.2
+2018,Q,Sai Kung,Lower secondary,54
+2018,Q,Sai Kung,Upper secondary,143.5
+2018,Q,Sai Kung,Post-secondary,150.7
+2018,Q,Sai Kung,Post-secondary - non-degree,34.2
+2018,Q,Sai Kung,Post-secondary - degree,116.5
+2018,R,Sha Tin,Total,603.6
+2018,R,Sha Tin,Primary and below,105.1
+2018,R,Sha Tin,Lower secondary,88.1
+2018,R,Sha Tin,Upper secondary,199.2
+2018,R,Sha Tin,Post-secondary,211.2
+2018,R,Sha Tin,Post-secondary - non-degree,49
+2018,R,Sha Tin,Post-secondary - degree,162.2
+2018,S,Kwai Tsing,Total,450.6
+2018,S,Kwai Tsing,Primary and below,100.7
+2018,S,Kwai Tsing,Lower secondary,82.3
+2018,S,Kwai Tsing,Upper secondary,149.8
+2018,S,Kwai Tsing,Post-secondary,117.8
+2018,S,Kwai Tsing,Post-secondary - non-degree,37.6
+2018,S,Kwai Tsing,Post-secondary - degree,80.2
+2018,T,Islands,Total,149.2
+2018,T,Islands,Primary and below,23.8
+2018,T,Islands,Lower secondary,16.5
+2018,T,Islands,Upper secondary,47.6
+2018,T,Islands,Post-secondary,61.2
+2018,T,Islands,Post-secondary - non-degree,13.3
+2018,T,Islands,Post-secondary - degree,47.9
+2019,A,Central and Western,Total,215.9
+2019,A,Central and Western,Primary and below,23.1
+2019,A,Central and Western,Lower secondary,17.1
+2019,A,Central and Western,Upper secondary,63.5
+2019,A,Central and Western,Post-secondary,112.1
+2019,A,Central and Western,Post-secondary - non-degree,14.7
+2019,A,Central and Western,Post-secondary - degree,97.4
+2019,B,Wan Chai,Total,161.5
+2019,B,Wan Chai,Primary and below,14.1
+2019,B,Wan Chai,Lower secondary,10.6
+2019,B,Wan Chai,Upper secondary,51.3
+2019,B,Wan Chai,Post-secondary,85.6
+2019,B,Wan Chai,Post-secondary - non-degree,11.8
+2019,B,Wan Chai,Post-secondary - degree,73.8
+2019,C,Eastern,Total,485
+2019,C,Eastern,Primary and below,69.6
+2019,C,Eastern,Lower secondary,54.7
+2019,C,Eastern,Upper secondary,160.1
+2019,C,Eastern,Post-secondary,200.5
+2019,C,Eastern,Post-secondary - non-degree,45.4
+2019,C,Eastern,Post-secondary - degree,155.2
+2019,D,Southern,Total,233.7
+2019,D,Southern,Primary and below,44.3
+2019,D,Southern,Lower secondary,26.7
+2019,D,Southern,Upper secondary,77.1
+2019,D,Southern,Post-secondary,85.6
+2019,D,Southern,Post-secondary - non-degree,20
+2019,D,Southern,Post-secondary - degree,65.6
+2019,E,Yau Tsim Mong,Total,291
+2019,E,Yau Tsim Mong,Primary and below,39.8
+2019,E,Yau Tsim Mong,Lower secondary,38.8
+2019,E,Yau Tsim Mong,Upper secondary,94.3
+2019,E,Yau Tsim Mong,Post-secondary,118.2
+2019,E,Yau Tsim Mong,Post-secondary - non-degree,23.1
+2019,E,Yau Tsim Mong,Post-secondary - degree,95.1
+2019,F,Sham Shui Po,Total,365.8
+2019,F,Sham Shui Po,Primary and below,70
+2019,F,Sham Shui Po,Lower secondary,61.7
+2019,F,Sham Shui Po,Upper secondary,117.1
+2019,F,Sham Shui Po,Post-secondary,117
+2019,F,Sham Shui Po,Post-secondary - non-degree,30.1
+2019,F,Sham Shui Po,Post-secondary - degree,86.9
+2019,G,Kowloon City,Total,371.5
+2019,G,Kowloon City,Primary and below,50.5
+2019,G,Kowloon City,Lower secondary,46.3
+2019,G,Kowloon City,Upper secondary,124.3
+2019,G,Kowloon City,Post-secondary,150.5
+2019,G,Kowloon City,Post-secondary - non-degree,28.2
+2019,G,Kowloon City,Post-secondary - degree,122.3
+2019,H,Wong Tai Sin,Total,374
+2019,H,Wong Tai Sin,Primary and below,86.1
+2019,H,Wong Tai Sin,Lower secondary,61.5
+2019,H,Wong Tai Sin,Upper secondary,123.5
+2019,H,Wong Tai Sin,Post-secondary,99.5
+2019,H,Wong Tai Sin,Post-secondary - non-degree,32.7
+2019,H,Wong Tai Sin,Post-secondary - degree,66.7
+2019,J,Kwun Tong,Total,607.9
+2019,J,Kwun Tong,Primary and below,131.4
+2019,J,Kwun Tong,Lower secondary,113.2
+2019,J,Kwun Tong,Upper secondary,209.5
+2019,J,Kwun Tong,Post-secondary,153.8
+2019,J,Kwun Tong,Post-secondary - non-degree,49.3
+2019,J,Kwun Tong,Post-secondary - degree,104.6
+2019,K,Tsuen Wan,Total,276.4
+2019,K,Tsuen Wan,Primary and below,42.8
+2019,K,Tsuen Wan,Lower secondary,38.2
+2019,K,Tsuen Wan,Upper secondary,91.7
+2019,K,Tsuen Wan,Post-secondary,103.6
+2019,K,Tsuen Wan,Post-secondary - non-degree,25.7
+2019,K,Tsuen Wan,Post-secondary - degree,77.9
+2019,L,Tuen Mun,Total,438.7
+2019,L,Tuen Mun,Primary and below,91.2
+2019,L,Tuen Mun,Lower secondary,75.5
+2019,L,Tuen Mun,Upper secondary,152.8
+2019,L,Tuen Mun,Post-secondary,119.2
+2019,L,Tuen Mun,Post-secondary - non-degree,39
+2019,L,Tuen Mun,Post-secondary - degree,80.2
+2019,M,Yuen Long,Total,567.1
+2019,M,Yuen Long,Primary and below,108.1
+2019,M,Yuen Long,Lower secondary,95.5
+2019,M,Yuen Long,Upper secondary,205.4
+2019,M,Yuen Long,Post-secondary,158.1
+2019,M,Yuen Long,Post-secondary - non-degree,51.2
+2019,M,Yuen Long,Post-secondary - degree,106.9
+2019,N,North,Total,275.8
+2019,N,North,Primary and below,59.3
+2019,N,North,Lower secondary,51.8
+2019,N,North,Upper secondary,94.1
+2019,N,North,Post-secondary,70.6
+2019,N,North,Post-secondary - non-degree,21
+2019,N,North,Post-secondary - degree,49.6
+2019,P,Tai Po,Total,271.3
+2019,P,Tai Po,Primary and below,50.8
+2019,P,Tai Po,Lower secondary,40.1
+2019,P,Tai Po,Upper secondary,93.3
+2019,P,Tai Po,Post-secondary,87.1
+2019,P,Tai Po,Post-secondary - non-degree,22.2
+2019,P,Tai Po,Post-secondary - degree,64.9
+2019,Q,Sai Kung,Total,418.9
+2019,Q,Sai Kung,Primary and below,64.9
+2019,Q,Sai Kung,Lower secondary,53.8
+2019,Q,Sai Kung,Upper secondary,137.6
+2019,Q,Sai Kung,Post-secondary,162.6
+2019,Q,Sai Kung,Post-secondary - non-degree,36.7
+2019,Q,Sai Kung,Post-secondary - degree,125.9
+2019,R,Sha Tin,Total,609.4
+2019,R,Sha Tin,Primary and below,109.9
+2019,R,Sha Tin,Lower secondary,88.1
+2019,R,Sha Tin,Upper secondary,195.3
+2019,R,Sha Tin,Post-secondary,216.2
+2019,R,Sha Tin,Post-secondary - non-degree,54.6
+2019,R,Sha Tin,Post-secondary - degree,161.6
+2019,S,Kwai Tsing,Total,447.4
+2019,S,Kwai Tsing,Primary and below,101.9
+2019,S,Kwai Tsing,Lower secondary,86.4
+2019,S,Kwai Tsing,Upper secondary,142
+2019,S,Kwai Tsing,Post-secondary,116.9
+2019,S,Kwai Tsing,Post-secondary - non-degree,40.2
+2019,S,Kwai Tsing,Post-secondary - degree,76.7
+2019,T,Islands,Total,161.5
+2019,T,Islands,Primary and below,26.1
+2019,T,Islands,Lower secondary,20.9
+2019,T,Islands,Upper secondary,52.2
+2019,T,Islands,Post-secondary,62.3
+2019,T,Islands,Post-secondary - non-degree,15.9
+2019,T,Islands,Post-secondary - degree,46.4
+2020,A,Central and Western,Total,213.8
+2020,A,Central and Western,Primary and below,20.5
+2020,A,Central and Western,Lower secondary,14.7
+2020,A,Central and Western,Upper secondary,62.8
+2020,A,Central and Western,Post-secondary,115.8
+2020,A,Central and Western,Post-secondary - non-degree,17.2
+2020,A,Central and Western,Post-secondary - degree,98.7
+2020,B,Wan Chai,Total,157.3
+2020,B,Wan Chai,Primary and below,11.6
+2020,B,Wan Chai,Lower secondary,10.8
+2020,B,Wan Chai,Upper secondary,49.7
+2020,B,Wan Chai,Post-secondary,85.1
+2020,B,Wan Chai,Post-secondary - non-degree,12.6
+2020,B,Wan Chai,Post-secondary - degree,72.5
+2020,C,Eastern,Total,481.1
+2020,C,Eastern,Primary and below,70
+2020,C,Eastern,Lower secondary,56
+2020,C,Eastern,Upper secondary,153.4
+2020,C,Eastern,Post-secondary,201.7
+2020,C,Eastern,Post-secondary - non-degree,42.6
+2020,C,Eastern,Post-secondary - degree,159
+2020,D,Southern,Total,231.9
+2020,D,Southern,Primary and below,42.3
+2020,D,Southern,Lower secondary,26.2
+2020,D,Southern,Upper secondary,77
+2020,D,Southern,Post-secondary,86.4
+2020,D,Southern,Post-secondary - non-degree,19.1
+2020,D,Southern,Post-secondary - degree,67.3
+2020,E,Yau Tsim Mong,Total,286.9
+2020,E,Yau Tsim Mong,Primary and below,34.6
+2020,E,Yau Tsim Mong,Lower secondary,34
+2020,E,Yau Tsim Mong,Upper secondary,96.5
+2020,E,Yau Tsim Mong,Post-secondary,121.8
+2020,E,Yau Tsim Mong,Post-secondary - non-degree,25.8
+2020,E,Yau Tsim Mong,Post-secondary - degree,96
+2020,F,Sham Shui Po,Total,380.5
+2020,F,Sham Shui Po,Primary and below,67.8
+2020,F,Sham Shui Po,Lower secondary,67
+2020,F,Sham Shui Po,Upper secondary,123.1
+2020,F,Sham Shui Po,Post-secondary,122.7
+2020,F,Sham Shui Po,Post-secondary - non-degree,32.3
+2020,F,Sham Shui Po,Post-secondary - degree,90.4
+2020,G,Kowloon City,Total,372.6
+2020,G,Kowloon City,Primary and below,53.6
+2020,G,Kowloon City,Lower secondary,47.9
+2020,G,Kowloon City,Upper secondary,118.3
+2020,G,Kowloon City,Post-secondary,152.8
+2020,G,Kowloon City,Post-secondary - non-degree,34
+2020,G,Kowloon City,Post-secondary - degree,118.8
+2020,H,Wong Tai Sin,Total,370.5
+2020,H,Wong Tai Sin,Primary and below,83.8
+2020,H,Wong Tai Sin,Lower secondary,61.4
+2020,H,Wong Tai Sin,Upper secondary,127.1
+2020,H,Wong Tai Sin,Post-secondary,98.3
+2020,H,Wong Tai Sin,Post-secondary - non-degree,32.8
+2020,H,Wong Tai Sin,Post-secondary - degree,65.5
+2020,J,Kwun Tong,Total,604.9
+2020,J,Kwun Tong,Primary and below,134.6
+2020,J,Kwun Tong,Lower secondary,107.6
+2020,J,Kwun Tong,Upper secondary,209.4
+2020,J,Kwun Tong,Post-secondary,153.3
+2020,J,Kwun Tong,Post-secondary - non-degree,51.6
+2020,J,Kwun Tong,Post-secondary - degree,101.8
+2020,K,Tsuen Wan,Total,276.5
+2020,K,Tsuen Wan,Primary and below,43.2
+2020,K,Tsuen Wan,Lower secondary,37.5
+2020,K,Tsuen Wan,Upper secondary,94
+2020,K,Tsuen Wan,Post-secondary,101.8
+2020,K,Tsuen Wan,Post-secondary - non-degree,27
+2020,K,Tsuen Wan,Post-secondary - degree,74.8
+2020,L,Tuen Mun,Total,439.1
+2020,L,Tuen Mun,Primary and below,90.4
+2020,L,Tuen Mun,Lower secondary,73.6
+2020,L,Tuen Mun,Upper secondary,152.2
+2020,L,Tuen Mun,Post-secondary,122.9
+2020,L,Tuen Mun,Post-secondary - non-degree,40.3
+2020,L,Tuen Mun,Post-secondary - degree,82.6
+2020,M,Yuen Long,Total,564.3
+2020,M,Yuen Long,Primary and below,111.4
+2020,M,Yuen Long,Lower secondary,89.6
+2020,M,Yuen Long,Upper secondary,201.8
+2020,M,Yuen Long,Post-secondary,161.4
+2020,M,Yuen Long,Post-secondary - non-degree,51.1
+2020,M,Yuen Long,Post-secondary - degree,110.4
+2020,N,North,Total,275.9
+2020,N,North,Primary and below,56.3
+2020,N,North,Lower secondary,53.4
+2020,N,North,Upper secondary,93.6
+2020,N,North,Post-secondary,72.5
+2020,N,North,Post-secondary - non-degree,22
+2020,N,North,Post-secondary - degree,50.5
+2020,P,Tai Po,Total,274.2
+2020,P,Tai Po,Primary and below,49.3
+2020,P,Tai Po,Lower secondary,37.4
+2020,P,Tai Po,Upper secondary,95.6
+2020,P,Tai Po,Post-secondary,91.8
+2020,P,Tai Po,Post-secondary - non-degree,24.9
+2020,P,Tai Po,Post-secondary - degree,66.9
+2020,Q,Sai Kung,Total,420.9
+2020,Q,Sai Kung,Primary and below,69.9
+2020,Q,Sai Kung,Lower secondary,50
+2020,Q,Sai Kung,Upper secondary,136.4
+2020,Q,Sai Kung,Post-secondary,164.6
+2020,Q,Sai Kung,Post-secondary - non-degree,38.7
+2020,Q,Sai Kung,Post-secondary - degree,125.9
+2020,R,Sha Tin,Total,607.9
+2020,R,Sha Tin,Primary and below,110.3
+2020,R,Sha Tin,Lower secondary,82.1
+2020,R,Sha Tin,Upper secondary,199.2
+2020,R,Sha Tin,Post-secondary,216.3
+2020,R,Sha Tin,Post-secondary - non-degree,57.4
+2020,R,Sha Tin,Post-secondary - degree,158.9
+2020,S,Kwai Tsing,Total,443.1
+2020,S,Kwai Tsing,Primary and below,101.9
+2020,S,Kwai Tsing,Lower secondary,78.1
+2020,S,Kwai Tsing,Upper secondary,144.8
+2020,S,Kwai Tsing,Post-secondary,118.2
+2020,S,Kwai Tsing,Post-secondary - non-degree,40.1
+2020,S,Kwai Tsing,Post-secondary - degree,78.1
+2020,T,Islands,Total,160.9
+2020,T,Islands,Primary and below,29.1
+2020,T,Islands,Lower secondary,20.9
+2020,T,Islands,Upper secondary,48
+2020,T,Islands,Post-secondary,62.9
+2020,T,Islands,Post-secondary - non-degree,17.2
+2020,T,Islands,Post-secondary - degree,45.6
+2021,A,Central and Western,Total,209.2
+2021,A,Central and Western,Primary and below,22.7
+2021,A,Central and Western,Lower secondary,14.5
+2021,A,Central and Western,Upper secondary,62.1
+2021,A,Central and Western,Post-secondary,109.9
+2021,A,Central and Western,Post-secondary - non-degree,16.7
+2021,A,Central and Western,Post-secondary - degree,93.2
+2021,B,Wan Chai,Total,148.1
+2021,B,Wan Chai,Primary and below,13.5
+2021,B,Wan Chai,Lower secondary,10.6
+2021,B,Wan Chai,Upper secondary,43.4
+2021,B,Wan Chai,Post-secondary,80.5
+2021,B,Wan Chai,Post-secondary - non-degree,14.1
+2021,B,Wan Chai,Post-secondary - degree,66.4
+2021,C,Eastern,Total,473.6
+2021,C,Eastern,Primary and below,74.1
+2021,C,Eastern,Lower secondary,57.4
+2021,C,Eastern,Upper secondary,160.5
+2021,C,Eastern,Post-secondary,181.5
+2021,C,Eastern,Post-secondary - non-degree,41.4
+2021,C,Eastern,Post-secondary - degree,140.1
+2021,D,Southern,Total,229.1
+2021,D,Southern,Primary and below,42.9
+2021,D,Southern,Lower secondary,25.2
+2021,D,Southern,Upper secondary,75.3
+2021,D,Southern,Post-secondary,85.6
+2021,D,Southern,Post-secondary - non-degree,19.3
+2021,D,Southern,Post-secondary - degree,66.3
+2021,E,Yau Tsim Mong,Total,270.6
+2021,E,Yau Tsim Mong,Primary and below,36.4
+2021,E,Yau Tsim Mong,Lower secondary,37
+2021,E,Yau Tsim Mong,Upper secondary,91.3
+2021,E,Yau Tsim Mong,Post-secondary,106
+2021,E,Yau Tsim Mong,Post-secondary - non-degree,22
+2021,E,Yau Tsim Mong,Post-secondary - degree,84
+2021,F,Sham Shui Po,Total,375
+2021,F,Sham Shui Po,Primary and below,75.7
+2021,F,Sham Shui Po,Lower secondary,64.6
+2021,F,Sham Shui Po,Upper secondary,119.3
+2021,F,Sham Shui Po,Post-secondary,115.4
+2021,F,Sham Shui Po,Post-secondary - non-degree,29.9
+2021,F,Sham Shui Po,Post-secondary - degree,85.5
+2021,G,Kowloon City,Total,354
+2021,G,Kowloon City,Primary and below,52
+2021,G,Kowloon City,Lower secondary,42.4
+2021,G,Kowloon City,Upper secondary,114.1
+2021,G,Kowloon City,Post-secondary,145.5
+2021,G,Kowloon City,Post-secondary - non-degree,31.1
+2021,G,Kowloon City,Post-secondary - degree,114.4
+2021,H,Wong Tai Sin,Total,367
+2021,H,Wong Tai Sin,Primary and below,87.1
+2021,H,Wong Tai Sin,Lower secondary,64.3
+2021,H,Wong Tai Sin,Upper secondary,121.9
+2021,H,Wong Tai Sin,Post-secondary,93.7
+2021,H,Wong Tai Sin,Post-secondary - non-degree,30.4
+2021,H,Wong Tai Sin,Post-secondary - degree,63.3
+2021,J,Kwun Tong,Total,597.6
+2021,J,Kwun Tong,Primary and below,129.4
+2021,J,Kwun Tong,Lower secondary,104.2
+2021,J,Kwun Tong,Upper secondary,210.6
+2021,J,Kwun Tong,Post-secondary,153.4
+2021,J,Kwun Tong,Post-secondary - non-degree,50.6
+2021,J,Kwun Tong,Post-secondary - degree,102.8
+2021,K,Tsuen Wan,Total,278.7
+2021,K,Tsuen Wan,Primary and below,41.6
+2021,K,Tsuen Wan,Lower secondary,36.1
+2021,K,Tsuen Wan,Upper secondary,95.6
+2021,K,Tsuen Wan,Post-secondary,105.3
+2021,K,Tsuen Wan,Post-secondary - non-degree,24.8
+2021,K,Tsuen Wan,Post-secondary - degree,80.5
+2021,L,Tuen Mun,Total,444.4
+2021,L,Tuen Mun,Primary and below,90.8
+2021,L,Tuen Mun,Lower secondary,75.6
+2021,L,Tuen Mun,Upper secondary,152.8
+2021,L,Tuen Mun,Post-secondary,125.2
+2021,L,Tuen Mun,Post-secondary - non-degree,40.8
+2021,L,Tuen Mun,Post-secondary - degree,84.4
+2021,M,Yuen Long,Total,584.8
+2021,M,Yuen Long,Primary and below,97.6
+2021,M,Yuen Long,Lower secondary,96.9
+2021,M,Yuen Long,Upper secondary,220.1
+2021,M,Yuen Long,Post-secondary,170.2
+2021,M,Yuen Long,Post-secondary - non-degree,51.7
+2021,M,Yuen Long,Post-secondary - degree,118.4
+2021,N,North,Total,271.8
+2021,N,North,Primary and below,54.4
+2021,N,North,Lower secondary,46
+2021,N,North,Upper secondary,98.4
+2021,N,North,Post-secondary,73
+2021,N,North,Post-secondary - non-degree,22
+2021,N,North,Post-secondary - degree,51
+2021,P,Tai Po,Total,278.5
+2021,P,Tai Po,Primary and below,48.2
+2021,P,Tai Po,Lower secondary,39.1
+2021,P,Tai Po,Upper secondary,94.1
+2021,P,Tai Po,Post-secondary,97.1
+2021,P,Tai Po,Post-secondary - non-degree,24.6
+2021,P,Tai Po,Post-secondary - degree,72.5
+2021,Q,Sai Kung,Total,429.9
+2021,Q,Sai Kung,Primary and below,65.7
+2021,Q,Sai Kung,Lower secondary,49.9
+2021,Q,Sai Kung,Upper secondary,142.1
+2021,Q,Sai Kung,Post-secondary,172.2
+2021,Q,Sai Kung,Post-secondary - non-degree,38.3
+2021,Q,Sai Kung,Post-secondary - degree,133.9
+2021,R,Sha Tin,Total,609
+2021,R,Sha Tin,Primary and below,112.9
+2021,R,Sha Tin,Lower secondary,89.9
+2021,R,Sha Tin,Upper secondary,195.1
+2021,R,Sha Tin,Post-secondary,211.1
+2021,R,Sha Tin,Post-secondary - non-degree,56
+2021,R,Sha Tin,Post-secondary - degree,155.1
+2021,S,Kwai Tsing,Total,438.2
+2021,S,Kwai Tsing,Primary and below,98.3
+2021,S,Kwai Tsing,Lower secondary,79.9
+2021,S,Kwai Tsing,Upper secondary,144.9
+2021,S,Kwai Tsing,Post-secondary,115.1
+2021,S,Kwai Tsing,Post-secondary - non-degree,40.1
+2021,S,Kwai Tsing,Post-secondary - degree,75
+2021,T,Islands,Total,159.3
+2021,T,Islands,Primary and below,23.8
+2021,T,Islands,Lower secondary,20.6
+2021,T,Islands,Upper secondary,52.7
+2021,T,Islands,Post-secondary,62.1
+2021,T,Islands,Post-secondary - non-degree,15.5
+2021,T,Islands,Post-secondary - degree,46.7
+2022,A,Central and Western,Total,198.2
+2022,A,Central and Western,Primary and below,19.4
+2022,A,Central and Western,Lower secondary,16.8
+2022,A,Central and Western,Upper secondary,57.9
+2022,A,Central and Western,Post-secondary,104.2
+2022,A,Central and Western,Post-secondary - non-degree,15.4
+2022,A,Central and Western,Post-secondary - degree,88.8
+2022,B,Wan Chai,Total,140.9
+2022,B,Wan Chai,Primary and below,11.8
+2022,B,Wan Chai,Lower secondary,10.1
+2022,B,Wan Chai,Upper secondary,43.7
+2022,B,Wan Chai,Post-secondary,75.3
+2022,B,Wan Chai,Post-secondary - non-degree,12.1
+2022,B,Wan Chai,Post-secondary - degree,63.2
+2022,C,Eastern,Total,464.7
+2022,C,Eastern,Primary and below,70.8
+2022,C,Eastern,Lower secondary,56.4
+2022,C,Eastern,Upper secondary,155.3
+2022,C,Eastern,Post-secondary,182.2
+2022,C,Eastern,Post-secondary - non-degree,41.7
+2022,C,Eastern,Post-secondary - degree,140.5
+2022,D,Southern,Total,224.5
+2022,D,Southern,Primary and below,43.9
+2022,D,Southern,Lower secondary,24.5
+2022,D,Southern,Upper secondary,72.1
+2022,D,Southern,Post-secondary,84
+2022,D,Southern,Post-secondary - non-degree,18.4
+2022,D,Southern,Post-secondary - degree,65.6
+2022,E,Yau Tsim Mong,Total,258.3
+2022,E,Yau Tsim Mong,Primary and below,35.1
+2022,E,Yau Tsim Mong,Lower secondary,28.7
+2022,E,Yau Tsim Mong,Upper secondary,86.4
+2022,E,Yau Tsim Mong,Post-secondary,108.1
+2022,E,Yau Tsim Mong,Post-secondary - non-degree,22.2
+2022,E,Yau Tsim Mong,Post-secondary - degree,85.9
+2022,F,Sham Shui Po,Total,376.6
+2022,F,Sham Shui Po,Primary and below,71
+2022,F,Sham Shui Po,Lower secondary,62.9
+2022,F,Sham Shui Po,Upper secondary,126.9
+2022,F,Sham Shui Po,Post-secondary,115.7
+2022,F,Sham Shui Po,Post-secondary - non-degree,31.7
+2022,F,Sham Shui Po,Post-secondary - degree,83.9
+2022,G,Kowloon City,Total,349.4
+2022,G,Kowloon City,Primary and below,47.3
+2022,G,Kowloon City,Lower secondary,43.3
+2022,G,Kowloon City,Upper secondary,112.9
+2022,G,Kowloon City,Post-secondary,145.9
+2022,G,Kowloon City,Post-secondary - non-degree,30.9
+2022,G,Kowloon City,Post-secondary - degree,115
+2022,H,Wong Tai Sin,Total,365.9
+2022,H,Wong Tai Sin,Primary and below,88.4
+2022,H,Wong Tai Sin,Lower secondary,59.9
+2022,H,Wong Tai Sin,Upper secondary,120.8
+2022,H,Wong Tai Sin,Post-secondary,96.8
+2022,H,Wong Tai Sin,Post-secondary - non-degree,32
+2022,H,Wong Tai Sin,Post-secondary - degree,64.8
+2022,J,Kwun Tong,Total,597.1
+2022,J,Kwun Tong,Primary and below,132.3
+2022,J,Kwun Tong,Lower secondary,115.3
+2022,J,Kwun Tong,Upper secondary,193.1
+2022,J,Kwun Tong,Post-secondary,156.5
+2022,J,Kwun Tong,Post-secondary - non-degree,52.6
+2022,J,Kwun Tong,Post-secondary - degree,103.9
+2022,K,Tsuen Wan,Total,272.5
+2022,K,Tsuen Wan,Primary and below,39.9
+2022,K,Tsuen Wan,Lower secondary,33.5
+2022,K,Tsuen Wan,Upper secondary,93
+2022,K,Tsuen Wan,Post-secondary,106.1
+2022,K,Tsuen Wan,Post-secondary - non-degree,26
+2022,K,Tsuen Wan,Post-secondary - degree,80
+2022,L,Tuen Mun,Total,447.9
+2022,L,Tuen Mun,Primary and below,95.5
+2022,L,Tuen Mun,Lower secondary,77.9
+2022,L,Tuen Mun,Upper secondary,143.6
+2022,L,Tuen Mun,Post-secondary,131
+2022,L,Tuen Mun,Post-secondary - non-degree,43.1
+2022,L,Tuen Mun,Post-secondary - degree,87.9
+2022,M,Yuen Long,Total,579.8
+2022,M,Yuen Long,Primary and below,96.9
+2022,M,Yuen Long,Lower secondary,92.2
+2022,M,Yuen Long,Upper secondary,215
+2022,M,Yuen Long,Post-secondary,175.7
+2022,M,Yuen Long,Post-secondary - non-degree,54.2
+2022,M,Yuen Long,Post-secondary - degree,121.6
+2022,N,North,Total,294.3
+2022,N,North,Primary and below,56.4
+2022,N,North,Lower secondary,52.9
+2022,N,North,Upper secondary,106.1
+2022,N,North,Post-secondary,78.9
+2022,N,North,Post-secondary - non-degree,25.3
+2022,N,North,Post-secondary - degree,53.6
+2022,P,Tai Po,Total,278.4
+2022,P,Tai Po,Primary and below,51
+2022,P,Tai Po,Lower secondary,38.6
+2022,P,Tai Po,Upper secondary,87.3
+2022,P,Tai Po,Post-secondary,101.5
+2022,P,Tai Po,Post-secondary - non-degree,25.5
+2022,P,Tai Po,Post-secondary - degree,76
+2022,Q,Sai Kung,Total,435.3
+2022,Q,Sai Kung,Primary and below,60.8
+2022,Q,Sai Kung,Lower secondary,55.8
+2022,Q,Sai Kung,Upper secondary,137.2
+2022,Q,Sai Kung,Post-secondary,181.6
+2022,Q,Sai Kung,Post-secondary - non-degree,42.7
+2022,Q,Sai Kung,Post-secondary - degree,138.9
+2022,R,Sha Tin,Total,609.7
+2022,R,Sha Tin,Primary and below,106.6
+2022,R,Sha Tin,Lower secondary,92.5
+2022,R,Sha Tin,Upper secondary,192.6
+2022,R,Sha Tin,Post-secondary,217.9
+2022,R,Sha Tin,Post-secondary - non-degree,56
+2022,R,Sha Tin,Post-secondary - degree,161.9
+2022,S,Kwai Tsing,Total,435.8
+2022,S,Kwai Tsing,Primary and below,97.9
+2022,S,Kwai Tsing,Lower secondary,80.8
+2022,S,Kwai Tsing,Upper secondary,143.3
+2022,S,Kwai Tsing,Post-secondary,113.9
+2022,S,Kwai Tsing,Post-secondary - non-degree,36.5
+2022,S,Kwai Tsing,Post-secondary - degree,77.4
+2022,T,Islands,Total,157.7
+2022,T,Islands,Primary and below,23.4
+2022,T,Islands,Lower secondary,20.3
+2022,T,Islands,Upper secondary,51.6
+2022,T,Islands,Post-secondary,62.4
+2022,T,Islands,Post-secondary - non-degree,16.4
+2022,T,Islands,Post-secondary - degree,46
+2023,A,Central and Western,Total,208.8
+2023,A,Central and Western,Primary and below,20.4
+2023,A,Central and Western,Lower secondary,15
+2023,A,Central and Western,Upper secondary,59.3
+2023,A,Central and Western,Post-secondary,114.2
+2023,A,Central and Western,Post-secondary - non-degree,14.7
+2023,A,Central and Western,Post-secondary - degree,99.4
+2023,B,Wan Chai,Total,147.5
+2023,B,Wan Chai,Primary and below,11.2
+2023,B,Wan Chai,Lower secondary,11.4
+2023,B,Wan Chai,Upper secondary,46.3
+2023,B,Wan Chai,Post-secondary,78.6
+2023,B,Wan Chai,Post-secondary - non-degree,10.7
+2023,B,Wan Chai,Post-secondary - degree,67.8
+2023,C,Eastern,Total,471.2
+2023,C,Eastern,Primary and below,68
+2023,C,Eastern,Lower secondary,55.9
+2023,C,Eastern,Upper secondary,156.7
+2023,C,Eastern,Post-secondary,190.7
+2023,C,Eastern,Post-secondary - non-degree,43.3
+2023,C,Eastern,Post-secondary - degree,147.4
+2023,D,Southern,Total,229.7
+2023,D,Southern,Primary and below,41.6
+2023,D,Southern,Lower secondary,25.8
+2023,D,Southern,Upper secondary,74.3
+2023,D,Southern,Post-secondary,88.1
+2023,D,Southern,Post-secondary - non-degree,18.6
+2023,D,Southern,Post-secondary - degree,69.5
+2023,E,Yau Tsim Mong,Total,270.3
+2023,E,Yau Tsim Mong,Primary and below,34.5
+2023,E,Yau Tsim Mong,Lower secondary,31
+2023,E,Yau Tsim Mong,Upper secondary,91.2
+2023,E,Yau Tsim Mong,Post-secondary,113.5
+2023,E,Yau Tsim Mong,Post-secondary - non-degree,20.8
+2023,E,Yau Tsim Mong,Post-secondary - degree,92.7
+2023,F,Sham Shui Po,Total,384.1
+2023,F,Sham Shui Po,Primary and below,72.4
+2023,F,Sham Shui Po,Lower secondary,63.6
+2023,F,Sham Shui Po,Upper secondary,121.2
+2023,F,Sham Shui Po,Post-secondary,126.9
+2023,F,Sham Shui Po,Post-secondary - non-degree,30.8
+2023,F,Sham Shui Po,Post-secondary - degree,96.1
+2023,G,Kowloon City,Total,365.6
+2023,G,Kowloon City,Primary and below,51
+2023,G,Kowloon City,Lower secondary,43.2
+2023,G,Kowloon City,Upper secondary,121.3
+2023,G,Kowloon City,Post-secondary,150.1
+2023,G,Kowloon City,Post-secondary - non-degree,30.5
+2023,G,Kowloon City,Post-secondary - degree,119.6
+2023,H,Wong Tai Sin,Total,369.5
+2023,H,Wong Tai Sin,Primary and below,85.5
+2023,H,Wong Tai Sin,Lower secondary,62.5
+2023,H,Wong Tai Sin,Upper secondary,120
+2023,H,Wong Tai Sin,Post-secondary,101.6
+2023,H,Wong Tai Sin,Post-secondary - non-degree,32.8
+2023,H,Wong Tai Sin,Post-secondary - degree,68.8
+2023,J,Kwun Tong,Total,601.7
+2023,J,Kwun Tong,Primary and below,125.9
+2023,J,Kwun Tong,Lower secondary,112.9
+2023,J,Kwun Tong,Upper secondary,201.8
+2023,J,Kwun Tong,Post-secondary,161.2
+2023,J,Kwun Tong,Post-secondary - non-degree,50.1
+2023,J,Kwun Tong,Post-secondary - degree,111.1
+2023,K,Tsuen Wan,Total,276.2
+2023,K,Tsuen Wan,Primary and below,38.4
+2023,K,Tsuen Wan,Lower secondary,38.3
+2023,K,Tsuen Wan,Upper secondary,95.6
+2023,K,Tsuen Wan,Post-secondary,104
+2023,K,Tsuen Wan,Post-secondary - non-degree,26.7
+2023,K,Tsuen Wan,Post-secondary - degree,77.3
+2023,L,Tuen Mun,Total,475.3
+2023,L,Tuen Mun,Primary and below,95.5
+2023,L,Tuen Mun,Lower secondary,81.2
+2023,L,Tuen Mun,Upper secondary,165.8
+2023,L,Tuen Mun,Post-secondary,132.8
+2023,L,Tuen Mun,Post-secondary - non-degree,41.8
+2023,L,Tuen Mun,Post-secondary - degree,91
+2023,M,Yuen Long,Total,596
+2023,M,Yuen Long,Primary and below,96
+2023,M,Yuen Long,Lower secondary,99.6
+2023,M,Yuen Long,Upper secondary,214.8
+2023,M,Yuen Long,Post-secondary,185.6
+2023,M,Yuen Long,Post-secondary - non-degree,53.9
+2023,M,Yuen Long,Post-secondary - degree,131.7
+2023,N,North,Total,302.5
+2023,N,North,Primary and below,57.3
+2023,N,North,Lower secondary,54.1
+2023,N,North,Upper secondary,104.5
+2023,N,North,Post-secondary,86.6
+2023,N,North,Post-secondary - non-degree,26.4
+2023,N,North,Post-secondary - degree,60.2
+2023,P,Tai Po,Total,280.7
+2023,P,Tai Po,Primary and below,48.9
+2023,P,Tai Po,Lower secondary,41
+2023,P,Tai Po,Upper secondary,95.1
+2023,P,Tai Po,Post-secondary,95.7
+2023,P,Tai Po,Post-secondary - non-degree,22.8
+2023,P,Tai Po,Post-secondary - degree,72.8
+2023,Q,Sai Kung,Total,448.3
+2023,Q,Sai Kung,Primary and below,60.9
+2023,Q,Sai Kung,Lower secondary,50.9
+2023,Q,Sai Kung,Upper secondary,146.1
+2023,Q,Sai Kung,Post-secondary,190.4
+2023,Q,Sai Kung,Post-secondary - non-degree,42.3
+2023,Q,Sai Kung,Post-secondary - degree,148.2
+2023,R,Sha Tin,Total,625.6
+2023,R,Sha Tin,Primary and below,106.5
+2023,R,Sha Tin,Lower secondary,90.8
+2023,R,Sha Tin,Upper secondary,199.5
+2023,R,Sha Tin,Post-secondary,228.8
+2023,R,Sha Tin,Post-secondary - non-degree,56.8
+2023,R,Sha Tin,Post-secondary - degree,172
+2023,S,Kwai Tsing,Total,443.6
+2023,S,Kwai Tsing,Primary and below,98.1
+2023,S,Kwai Tsing,Lower secondary,80.9
+2023,S,Kwai Tsing,Upper secondary,140.9
+2023,S,Kwai Tsing,Post-secondary,123.7
+2023,S,Kwai Tsing,Post-secondary - non-degree,36.3
+2023,S,Kwai Tsing,Post-secondary - degree,87.5
+2023,T,Islands,Total,170.7
+2023,T,Islands,Primary and below,24
+2023,T,Islands,Lower secondary,20.5
+2023,T,Islands,Upper secondary,54.8
+2023,T,Islands,Post-secondary,71.4
+2023,T,Islands,Post-secondary - non-degree,15.6
+2023,T,Islands,Post-secondary - degree,55.8
+2024,A,Central and Western,Total,206.5
+2024,A,Central and Western,Primary and below,15.8
+2024,A,Central and Western,Lower secondary,15.4
+2024,A,Central and Western,Upper secondary,60.3
+2024,A,Central and Western,Post-secondary,114.9
+2024,A,Central and Western,Post-secondary - non-degree,16.6
+2024,A,Central and Western,Post-secondary - degree,98.4
+2024,B,Wan Chai,Total,147.5
+2024,B,Wan Chai,Primary and below,10.8
+2024,B,Wan Chai,Lower secondary,11
+2024,B,Wan Chai,Upper secondary,43.7
+2024,B,Wan Chai,Post-secondary,82.1
+2024,B,Wan Chai,Post-secondary - non-degree,11.5
+2024,B,Wan Chai,Post-secondary - degree,70.5
+2024,C,Eastern,Total,469.8
+2024,C,Eastern,Primary and below,65.3
+2024,C,Eastern,Lower secondary,57.6
+2024,C,Eastern,Upper secondary,157.4
+2024,C,Eastern,Post-secondary,189.6
+2024,C,Eastern,Post-secondary - non-degree,39.2
+2024,C,Eastern,Post-secondary - degree,150.4
+2024,D,Southern,Total,230
+2024,D,Southern,Primary and below,38.6
+2024,D,Southern,Lower secondary,22.6
+2024,D,Southern,Upper secondary,72.8
+2024,D,Southern,Post-secondary,96
+2024,D,Southern,Post-secondary - non-degree,21.3
+2024,D,Southern,Post-secondary - degree,74.7
+2024,E,Yau Tsim Mong,Total,267.5
+2024,E,Yau Tsim Mong,Primary and below,33.5
+2024,E,Yau Tsim Mong,Lower secondary,31.9
+2024,E,Yau Tsim Mong,Upper secondary,86.4
+2024,E,Yau Tsim Mong,Post-secondary,115.8
+2024,E,Yau Tsim Mong,Post-secondary - non-degree,21.1
+2024,E,Yau Tsim Mong,Post-secondary - degree,94.7
+2024,F,Sham Shui Po,Total,383.7
+2024,F,Sham Shui Po,Primary and below,67.5
+2024,F,Sham Shui Po,Lower secondary,62.3
+2024,F,Sham Shui Po,Upper secondary,128.1
+2024,F,Sham Shui Po,Post-secondary,125.9
+2024,F,Sham Shui Po,Post-secondary - non-degree,29.9
+2024,F,Sham Shui Po,Post-secondary - degree,96
+2024,G,Kowloon City,Total,368.5
+2024,G,Kowloon City,Primary and below,49.1
+2024,G,Kowloon City,Lower secondary,47.6
+2024,G,Kowloon City,Upper secondary,113.1
+2024,G,Kowloon City,Post-secondary,158.7
+2024,G,Kowloon City,Post-secondary - non-degree,29.8
+2024,G,Kowloon City,Post-secondary - degree,128.9
+2024,H,Wong Tai Sin,Total,373.3
+2024,H,Wong Tai Sin,Primary and below,82.1
+2024,H,Wong Tai Sin,Lower secondary,62.5
+2024,H,Wong Tai Sin,Upper secondary,123.8
+2024,H,Wong Tai Sin,Post-secondary,104.8
+2024,H,Wong Tai Sin,Post-secondary - non-degree,33.2
+2024,H,Wong Tai Sin,Post-secondary - degree,71.6
+2024,J,Kwun Tong,Total,600.5
+2024,J,Kwun Tong,Primary and below,121.3
+2024,J,Kwun Tong,Lower secondary,113.8
+2024,J,Kwun Tong,Upper secondary,200.2
+2024,J,Kwun Tong,Post-secondary,165.3
+2024,J,Kwun Tong,Post-secondary - non-degree,53.6
+2024,J,Kwun Tong,Post-secondary - degree,111.6
+2024,K,Tsuen Wan,Total,273.8
+2024,K,Tsuen Wan,Primary and below,38.5
+2024,K,Tsuen Wan,Lower secondary,35.9
+2024,K,Tsuen Wan,Upper secondary,94.6
+2024,K,Tsuen Wan,Post-secondary,104.8
+2024,K,Tsuen Wan,Post-secondary - non-degree,25.9
+2024,K,Tsuen Wan,Post-secondary - degree,78.8
+2024,L,Tuen Mun,Total,474.7
+2024,L,Tuen Mun,Primary and below,94.7
+2024,L,Tuen Mun,Lower secondary,78.5
+2024,L,Tuen Mun,Upper secondary,165.2
+2024,L,Tuen Mun,Post-secondary,136.3
+2024,L,Tuen Mun,Post-secondary - non-degree,42
+2024,L,Tuen Mun,Post-secondary - degree,94.4
+2024,M,Yuen Long,Total,600.2
+2024,M,Yuen Long,Primary and below,99.6
+2024,M,Yuen Long,Lower secondary,99.1
+2024,M,Yuen Long,Upper secondary,219.7
+2024,M,Yuen Long,Post-secondary,181.9
+2024,M,Yuen Long,Post-secondary - non-degree,56.9
+2024,M,Yuen Long,Post-secondary - degree,124.9
+2024,N,North,Total,303
+2024,N,North,Primary and below,59
+2024,N,North,Lower secondary,57
+2024,N,North,Upper secondary,103.8
+2024,N,North,Post-secondary,83.3
+2024,N,North,Post-secondary - non-degree,26.8
+2024,N,North,Post-secondary - degree,56.5
+2024,P,Tai Po,Total,293.1
+2024,P,Tai Po,Primary and below,51.8
+2024,P,Tai Po,Lower secondary,39.8
+2024,P,Tai Po,Upper secondary,98.3
+2024,P,Tai Po,Post-secondary,103.3
+2024,P,Tai Po,Post-secondary - non-degree,25.8
+2024,P,Tai Po,Post-secondary - degree,77.4
+2024,Q,Sai Kung,Total,445.6
+2024,Q,Sai Kung,Primary and below,57.7
+2024,Q,Sai Kung,Lower secondary,55.1
+2024,Q,Sai Kung,Upper secondary,141
+2024,Q,Sai Kung,Post-secondary,191.8
+2024,Q,Sai Kung,Post-secondary - non-degree,40.4
+2024,Q,Sai Kung,Post-secondary - degree,151.4
+2024,R,Sha Tin,Total,626.4
+2024,R,Sha Tin,Primary and below,104.7
+2024,R,Sha Tin,Lower secondary,85.4
+2024,R,Sha Tin,Upper secondary,206.1
+2024,R,Sha Tin,Post-secondary,230.3
+2024,R,Sha Tin,Post-secondary - non-degree,57.3
+2024,R,Sha Tin,Post-secondary - degree,173
+2024,S,Kwai Tsing,Total,446.6
+2024,S,Kwai Tsing,Primary and below,95.4
+2024,S,Kwai Tsing,Lower secondary,82.5
+2024,S,Kwai Tsing,Upper secondary,141.3
+2024,S,Kwai Tsing,Post-secondary,127.4
+2024,S,Kwai Tsing,Post-secondary - non-degree,41
+2024,S,Kwai Tsing,Post-secondary - degree,86.4
+2024,T,Islands,Total,172.3
+2024,T,Islands,Primary and below,23.4
+2024,T,Islands,Lower secondary,22.4
+2024,T,Islands,Upper secondary,54.9
+2024,T,Islands,Post-secondary,71.6
+2024,T,Islands,Post-secondary - non-degree,16.6
+2024,T,Islands,Post-secondary - degree,55
+2025,A,Central and Western,Total,208.1
+2025,A,Central and Western,Primary and below,17.6
+2025,A,Central and Western,Lower secondary,13.8
+2025,A,Central and Western,Upper secondary,57.6
+2025,A,Central and Western,Post-secondary,119
+2025,A,Central and Western,Post-secondary - non-degree,14.4
+2025,A,Central and Western,Post-secondary - degree,104.6
+2025,B,Wan Chai,Total,146.9
+2025,B,Wan Chai,Primary and below,9
+2025,B,Wan Chai,Lower secondary,10.5
+2025,B,Wan Chai,Upper secondary,46.7
+2025,B,Wan Chai,Post-secondary,80.7
+2025,B,Wan Chai,Post-secondary - non-degree,9.6
+2025,B,Wan Chai,Post-secondary - degree,71.1
+2025,C,Eastern,Total,461.7
+2025,C,Eastern,Primary and below,64.3
+2025,C,Eastern,Lower secondary,52.5
+2025,C,Eastern,Upper secondary,149.9
+2025,C,Eastern,Post-secondary,195.1
+2025,C,Eastern,Post-secondary - non-degree,38.6
+2025,C,Eastern,Post-secondary - degree,156.5
+2025,D,Southern,Total,229.6
+2025,D,Southern,Primary and below,38.2
+2025,D,Southern,Lower secondary,23.9
+2025,D,Southern,Upper secondary,73
+2025,D,Southern,Post-secondary,94.5
+2025,D,Southern,Post-secondary - non-degree,20
+2025,D,Southern,Post-secondary - degree,74.5
+2025,E,Yau Tsim Mong,Total,266.8
+2025,E,Yau Tsim Mong,Primary and below,30.8
+2025,E,Yau Tsim Mong,Lower secondary,32.1
+2025,E,Yau Tsim Mong,Upper secondary,85.9
+2025,E,Yau Tsim Mong,Post-secondary,118
+2025,E,Yau Tsim Mong,Post-secondary - non-degree,20.6
+2025,E,Yau Tsim Mong,Post-secondary - degree,97.4
+2025,F,Sham Shui Po,Total,384.5
+2025,F,Sham Shui Po,Primary and below,62
+2025,F,Sham Shui Po,Lower secondary,61.1
+2025,F,Sham Shui Po,Upper secondary,124.6
+2025,F,Sham Shui Po,Post-secondary,136.8
+2025,F,Sham Shui Po,Post-secondary - non-degree,34.4
+2025,F,Sham Shui Po,Post-secondary - degree,102.3
+2025,G,Kowloon City,Total,379.3
+2025,G,Kowloon City,Primary and below,45.1
+2025,G,Kowloon City,Lower secondary,46.2
+2025,G,Kowloon City,Upper secondary,120
+2025,G,Kowloon City,Post-secondary,168
+2025,G,Kowloon City,Post-secondary - non-degree,29.1
+2025,G,Kowloon City,Post-secondary - degree,138.9
+2025,H,Wong Tai Sin,Total,369.7
+2025,H,Wong Tai Sin,Primary and below,79.5
+2025,H,Wong Tai Sin,Lower secondary,61.1
+2025,H,Wong Tai Sin,Upper secondary,126.1
+2025,H,Wong Tai Sin,Post-secondary,102.9
+2025,H,Wong Tai Sin,Post-secondary - non-degree,32.4
+2025,H,Wong Tai Sin,Post-secondary - degree,70.5
+2025,J,Kwun Tong,Total,602.9
+2025,J,Kwun Tong,Primary and below,122.8
+2025,J,Kwun Tong,Lower secondary,110.1
+2025,J,Kwun Tong,Upper secondary,196
+2025,J,Kwun Tong,Post-secondary,174
+2025,J,Kwun Tong,Post-secondary - non-degree,56.3
+2025,J,Kwun Tong,Post-secondary - degree,117.6
+2025,K,Tsuen Wan,Total,268.2
+2025,K,Tsuen Wan,Primary and below,36.6
+2025,K,Tsuen Wan,Lower secondary,34.8
+2025,K,Tsuen Wan,Upper secondary,92.3
+2025,K,Tsuen Wan,Post-secondary,104.5
+2025,K,Tsuen Wan,Post-secondary - non-degree,27.2
+2025,K,Tsuen Wan,Post-secondary - degree,77.3
+2025,L,Tuen Mun,Total,483.6
+2025,L,Tuen Mun,Primary and below,94.3
+2025,L,Tuen Mun,Lower secondary,86
+2025,L,Tuen Mun,Upper secondary,160.5
+2025,L,Tuen Mun,Post-secondary,142.8
+2025,L,Tuen Mun,Post-secondary - non-degree,42.5
+2025,L,Tuen Mun,Post-secondary - degree,100.3
+2025,M,Yuen Long,Total,606.1
+2025,M,Yuen Long,Primary and below,95.5
+2025,M,Yuen Long,Lower secondary,102.1
+2025,M,Yuen Long,Upper secondary,226
+2025,M,Yuen Long,Post-secondary,182.5
+2025,M,Yuen Long,Post-secondary - non-degree,54
+2025,M,Yuen Long,Post-secondary - degree,128.5
+2025,N,North,Total,301.2
+2025,N,North,Primary and below,54.8
+2025,N,North,Lower secondary,51.8
+2025,N,North,Upper secondary,108.9
+2025,N,North,Post-secondary,85.8
+2025,N,North,Post-secondary - non-degree,27.9
+2025,N,North,Post-secondary - degree,57.9
+2025,P,Tai Po,Total,292.5
+2025,P,Tai Po,Primary and below,51.5
+2025,P,Tai Po,Lower secondary,39.1
+2025,P,Tai Po,Upper secondary,98.8
+2025,P,Tai Po,Post-secondary,103
+2025,P,Tai Po,Post-secondary - non-degree,26.3
+2025,P,Tai Po,Post-secondary - degree,76.8
+2025,Q,Sai Kung,Total,451
+2025,Q,Sai Kung,Primary and below,59.1
+2025,Q,Sai Kung,Lower secondary,50.8
+2025,Q,Sai Kung,Upper secondary,146.7
+2025,Q,Sai Kung,Post-secondary,194.3
+2025,Q,Sai Kung,Post-secondary - non-degree,43.7
+2025,Q,Sai Kung,Post-secondary - degree,150.6
+2025,R,Sha Tin,Total,619.3
+2025,R,Sha Tin,Primary and below,98.4
+2025,R,Sha Tin,Lower secondary,87.5
+2025,R,Sha Tin,Upper secondary,199.9
+2025,R,Sha Tin,Post-secondary,233.5
+2025,R,Sha Tin,Post-secondary - non-degree,51.5
+2025,R,Sha Tin,Post-secondary - degree,181.9
+2025,S,Kwai Tsing,Total,441.4
+2025,S,Kwai Tsing,Primary and below,92.8
+2025,S,Kwai Tsing,Lower secondary,82.1
+2025,S,Kwai Tsing,Upper secondary,145
+2025,S,Kwai Tsing,Post-secondary,121.5
+2025,S,Kwai Tsing,Post-secondary - non-degree,39.7
+2025,S,Kwai Tsing,Post-secondary - degree,81.8
+2025,T,Islands,Total,174.4
+2025,T,Islands,Primary and below,24.5
+2025,T,Islands,Lower secondary,20.4
+2025,T,Islands,Upper secondary,58.3
+2025,T,Islands,Post-secondary,71.1
+2025,T,Islands,Post-secondary - non-degree,16.3
+2025,T,Islands,Post-secondary - degree,54.8
+2015,A,Central and Western,Total,100
+2015,A,Central and Western,Primary and below,12.5
+2015,A,Central and Western,Lower secondary,8
+2015,A,Central and Western,Upper secondary,31.4
+2015,A,Central and Western,Post-secondary,48.1
+2015,A,Central and Western,Post-secondary - non-degree,5.8
+2015,A,Central and Western,Post-secondary - degree,42.3
+2015,B,Wan Chai,Total,100
+2015,B,Wan Chai,Primary and below,8.2
+2015,B,Wan Chai,Lower secondary,6.9
+2015,B,Wan Chai,Upper secondary,32.8
+2015,B,Wan Chai,Post-secondary,52.1
+2015,B,Wan Chai,Post-secondary - non-degree,5.4
+2015,B,Wan Chai,Post-secondary - degree,46.6
+2015,C,Eastern,Total,100
+2015,C,Eastern,Primary and below,16.3
+2015,C,Eastern,Lower secondary,12
+2015,C,Eastern,Upper secondary,35.3
+2015,C,Eastern,Post-secondary,36.4
+2015,C,Eastern,Post-secondary - non-degree,7.4
+2015,C,Eastern,Post-secondary - degree,28.9
+2015,D,Southern,Total,100
+2015,D,Southern,Primary and below,20.7
+2015,D,Southern,Lower secondary,11.2
+2015,D,Southern,Upper secondary,34.8
+2015,D,Southern,Post-secondary,33.3
+2015,D,Southern,Post-secondary - non-degree,6.9
+2015,D,Southern,Post-secondary - degree,26.4
+2015,E,Yau Tsim Mong,Total,100
+2015,E,Yau Tsim Mong,Primary and below,15.3
+2015,E,Yau Tsim Mong,Lower secondary,14
+2015,E,Yau Tsim Mong,Upper secondary,34.6
+2015,E,Yau Tsim Mong,Post-secondary,36.1
+2015,E,Yau Tsim Mong,Post-secondary - non-degree,7
+2015,E,Yau Tsim Mong,Post-secondary - degree,29.1
+2015,F,Sham Shui Po,Total,100
+2015,F,Sham Shui Po,Primary and below,21.4
+2015,F,Sham Shui Po,Lower secondary,18.1
+2015,F,Sham Shui Po,Upper secondary,33.2
+2015,F,Sham Shui Po,Post-secondary,27.3
+2015,F,Sham Shui Po,Post-secondary - non-degree,6.2
+2015,F,Sham Shui Po,Post-secondary - degree,21.1
+2015,G,Kowloon City,Total,100
+2015,G,Kowloon City,Primary and below,15.5
+2015,G,Kowloon City,Lower secondary,14
+2015,G,Kowloon City,Upper secondary,34
+2015,G,Kowloon City,Post-secondary,36.5
+2015,G,Kowloon City,Post-secondary - non-degree,7.6
+2015,G,Kowloon City,Post-secondary - degree,28.8
+2015,H,Wong Tai Sin,Total,100
+2015,H,Wong Tai Sin,Primary and below,25.2
+2015,H,Wong Tai Sin,Lower secondary,17.4
+2015,H,Wong Tai Sin,Upper secondary,34.2
+2015,H,Wong Tai Sin,Post-secondary,23.1
+2015,H,Wong Tai Sin,Post-secondary - non-degree,7.8
+2015,H,Wong Tai Sin,Post-secondary - degree,15.3
+2015,J,Kwun Tong,Total,100
+2015,J,Kwun Tong,Primary and below,23.9
+2015,J,Kwun Tong,Lower secondary,18.6
+2015,J,Kwun Tong,Upper secondary,34.2
+2015,J,Kwun Tong,Post-secondary,23.3
+2015,J,Kwun Tong,Post-secondary - non-degree,7.8
+2015,J,Kwun Tong,Post-secondary - degree,15.5
+2015,K,Tsuen Wan,Total,100
+2015,K,Tsuen Wan,Primary and below,15.8
+2015,K,Tsuen Wan,Lower secondary,13.8
+2015,K,Tsuen Wan,Upper secondary,36.7
+2015,K,Tsuen Wan,Post-secondary,33.8
+2015,K,Tsuen Wan,Post-secondary - non-degree,8.2
+2015,K,Tsuen Wan,Post-secondary - degree,25.6
+2015,L,Tuen Mun,Total,100
+2015,L,Tuen Mun,Primary and below,21.1
+2015,L,Tuen Mun,Lower secondary,17.7
+2015,L,Tuen Mun,Upper secondary,36.3
+2015,L,Tuen Mun,Post-secondary,24.9
+2015,L,Tuen Mun,Post-secondary - non-degree,8
+2015,L,Tuen Mun,Post-secondary - degree,16.9
+2015,M,Yuen Long,Total,100
+2015,M,Yuen Long,Primary and below,17.5
+2015,M,Yuen Long,Lower secondary,18.1
+2015,M,Yuen Long,Upper secondary,38.6
+2015,M,Yuen Long,Post-secondary,25.8
+2015,M,Yuen Long,Post-secondary - non-degree,7.8
+2015,M,Yuen Long,Post-secondary - degree,18
+2015,N,North,Total,100
+2015,N,North,Primary and below,19.4
+2015,N,North,Lower secondary,17.9
+2015,N,North,Upper secondary,37.5
+2015,N,North,Post-secondary,25.2
+2015,N,North,Post-secondary - non-degree,7.7
+2015,N,North,Post-secondary - degree,17.6
+2015,P,Tai Po,Total,100
+2015,P,Tai Po,Primary and below,18.7
+2015,P,Tai Po,Lower secondary,15.2
+2015,P,Tai Po,Upper secondary,36.3
+2015,P,Tai Po,Post-secondary,29.8
+2015,P,Tai Po,Post-secondary - non-degree,7.8
+2015,P,Tai Po,Post-secondary - degree,22
+2015,Q,Sai Kung,Total,100
+2015,Q,Sai Kung,Primary and below,14.8
+2015,Q,Sai Kung,Lower secondary,12.9
+2015,Q,Sai Kung,Upper secondary,35.2
+2015,Q,Sai Kung,Post-secondary,37.1
+2015,Q,Sai Kung,Post-secondary - non-degree,8.4
+2015,Q,Sai Kung,Post-secondary - degree,28.7
+2015,R,Sha Tin,Total,100
+2015,R,Sha Tin,Primary and below,18.5
+2015,R,Sha Tin,Lower secondary,13.8
+2015,R,Sha Tin,Upper secondary,34.4
+2015,R,Sha Tin,Post-secondary,33.2
+2015,R,Sha Tin,Post-secondary - non-degree,8.3
+2015,R,Sha Tin,Post-secondary - degree,24.9
+2015,S,Kwai Tsing,Total,100
+2015,S,Kwai Tsing,Primary and below,24.8
+2015,S,Kwai Tsing,Lower secondary,17.5
+2015,S,Kwai Tsing,Upper secondary,34.4
+2015,S,Kwai Tsing,Post-secondary,23.3
+2015,S,Kwai Tsing,Post-secondary - non-degree,7.2
+2015,S,Kwai Tsing,Post-secondary - degree,16.1
+2015,T,Islands,Total,100
+2015,T,Islands,Primary and below,16.8
+2015,T,Islands,Lower secondary,11.1
+2015,T,Islands,Upper secondary,34.9
+2015,T,Islands,Post-secondary,37.3
+2015,T,Islands,Post-secondary - non-degree,7.6
+2015,T,Islands,Post-secondary - degree,29.7
+2016,A,Central and Western,Total,100
+2016,A,Central and Western,Primary and below,10.9
+2016,A,Central and Western,Lower secondary,6.8
+2016,A,Central and Western,Upper secondary,33.4
+2016,A,Central and Western,Post-secondary,48.9
+2016,A,Central and Western,Post-secondary - non-degree,6.9
+2016,A,Central and Western,Post-secondary - degree,42
+2016,B,Wan Chai,Total,100
+2016,B,Wan Chai,Primary and below,9.3
+2016,B,Wan Chai,Lower secondary,6.1
+2016,B,Wan Chai,Upper secondary,35.3
+2016,B,Wan Chai,Post-secondary,49.3
+2016,B,Wan Chai,Post-secondary - non-degree,5.8
+2016,B,Wan Chai,Post-secondary - degree,43.5
+2016,C,Eastern,Total,100
+2016,C,Eastern,Primary and below,14.4
+2016,C,Eastern,Lower secondary,11.4
+2016,C,Eastern,Upper secondary,34.5
+2016,C,Eastern,Post-secondary,39.6
+2016,C,Eastern,Post-secondary - non-degree,7.4
+2016,C,Eastern,Post-secondary - degree,32.2
+2016,D,Southern,Total,100
+2016,D,Southern,Primary and below,20.2
+2016,D,Southern,Lower secondary,10.1
+2016,D,Southern,Upper secondary,37.3
+2016,D,Southern,Post-secondary,32.4
+2016,D,Southern,Post-secondary - non-degree,6.4
+2016,D,Southern,Post-secondary - degree,26
+2016,E,Yau Tsim Mong,Total,100
+2016,E,Yau Tsim Mong,Primary and below,14
+2016,E,Yau Tsim Mong,Lower secondary,12.6
+2016,E,Yau Tsim Mong,Upper secondary,36.3
+2016,E,Yau Tsim Mong,Post-secondary,37.1
+2016,E,Yau Tsim Mong,Post-secondary - non-degree,7.4
+2016,E,Yau Tsim Mong,Post-secondary - degree,29.7
+2016,F,Sham Shui Po,Total,100
+2016,F,Sham Shui Po,Primary and below,18.8
+2016,F,Sham Shui Po,Lower secondary,16.8
+2016,F,Sham Shui Po,Upper secondary,34.1
+2016,F,Sham Shui Po,Post-secondary,30.3
+2016,F,Sham Shui Po,Post-secondary - non-degree,6.9
+2016,F,Sham Shui Po,Post-secondary - degree,23.4
+2016,G,Kowloon City,Total,100
+2016,G,Kowloon City,Primary and below,14.8
+2016,G,Kowloon City,Lower secondary,13.8
+2016,G,Kowloon City,Upper secondary,33.8
+2016,G,Kowloon City,Post-secondary,37.6
+2016,G,Kowloon City,Post-secondary - non-degree,7.4
+2016,G,Kowloon City,Post-secondary - degree,30.2
+2016,H,Wong Tai Sin,Total,100
+2016,H,Wong Tai Sin,Primary and below,22.9
+2016,H,Wong Tai Sin,Lower secondary,18.2
+2016,H,Wong Tai Sin,Upper secondary,35.3
+2016,H,Wong Tai Sin,Post-secondary,23.6
+2016,H,Wong Tai Sin,Post-secondary - non-degree,7.5
+2016,H,Wong Tai Sin,Post-secondary - degree,16.1
+2016,J,Kwun Tong,Total,100
+2016,J,Kwun Tong,Primary and below,22.6
+2016,J,Kwun Tong,Lower secondary,18.5
+2016,J,Kwun Tong,Upper secondary,34.9
+2016,J,Kwun Tong,Post-secondary,24
+2016,J,Kwun Tong,Post-secondary - non-degree,7.7
+2016,J,Kwun Tong,Post-secondary - degree,16.4
+2016,K,Tsuen Wan,Total,100
+2016,K,Tsuen Wan,Primary and below,16.4
+2016,K,Tsuen Wan,Lower secondary,13.3
+2016,K,Tsuen Wan,Upper secondary,34.9
+2016,K,Tsuen Wan,Post-secondary,35.4
+2016,K,Tsuen Wan,Post-secondary - non-degree,8.4
+2016,K,Tsuen Wan,Post-secondary - degree,27
+2016,L,Tuen Mun,Total,100
+2016,L,Tuen Mun,Primary and below,21.6
+2016,L,Tuen Mun,Lower secondary,17.2
+2016,L,Tuen Mun,Upper secondary,35
+2016,L,Tuen Mun,Post-secondary,26.2
+2016,L,Tuen Mun,Post-secondary - non-degree,7.9
+2016,L,Tuen Mun,Post-secondary - degree,18.3
+2016,M,Yuen Long,Total,100
+2016,M,Yuen Long,Primary and below,20.9
+2016,M,Yuen Long,Lower secondary,17.1
+2016,M,Yuen Long,Upper secondary,36.1
+2016,M,Yuen Long,Post-secondary,25.9
+2016,M,Yuen Long,Post-secondary - non-degree,8.3
+2016,M,Yuen Long,Post-secondary - degree,17.6
+2016,N,North,Total,100
+2016,N,North,Primary and below,22.3
+2016,N,North,Lower secondary,17.7
+2016,N,North,Upper secondary,36.4
+2016,N,North,Post-secondary,23.6
+2016,N,North,Post-secondary - non-degree,7
+2016,N,North,Post-secondary - degree,16.6
+2016,P,Tai Po,Total,100
+2016,P,Tai Po,Primary and below,20
+2016,P,Tai Po,Lower secondary,14.2
+2016,P,Tai Po,Upper secondary,36
+2016,P,Tai Po,Post-secondary,29.8
+2016,P,Tai Po,Post-secondary - non-degree,8.1
+2016,P,Tai Po,Post-secondary - degree,21.7
+2016,Q,Sai Kung,Total,100
+2016,Q,Sai Kung,Primary and below,17.2
+2016,Q,Sai Kung,Lower secondary,13.8
+2016,Q,Sai Kung,Upper secondary,34.4
+2016,Q,Sai Kung,Post-secondary,34.6
+2016,Q,Sai Kung,Post-secondary - non-degree,7.3
+2016,Q,Sai Kung,Post-secondary - degree,27.3
+2016,R,Sha Tin,Total,100
+2016,R,Sha Tin,Primary and below,18.4
+2016,R,Sha Tin,Lower secondary,14.5
+2016,R,Sha Tin,Upper secondary,32.8
+2016,R,Sha Tin,Post-secondary,34.3
+2016,R,Sha Tin,Post-secondary - non-degree,8.4
+2016,R,Sha Tin,Post-secondary - degree,25.9
+2016,S,Kwai Tsing,Total,100
+2016,S,Kwai Tsing,Primary and below,23.2
+2016,S,Kwai Tsing,Lower secondary,19.2
+2016,S,Kwai Tsing,Upper secondary,33.7
+2016,S,Kwai Tsing,Post-secondary,23.9
+2016,S,Kwai Tsing,Post-secondary - non-degree,7.9
+2016,S,Kwai Tsing,Post-secondary - degree,16
+2016,T,Islands,Total,100
+2016,T,Islands,Primary and below,18.4
+2016,T,Islands,Lower secondary,11.1
+2016,T,Islands,Upper secondary,32.8
+2016,T,Islands,Post-secondary,37.7
+2016,T,Islands,Post-secondary - non-degree,7.8
+2016,T,Islands,Post-secondary - degree,29.9
+2017,A,Central and Western,Total,100
+2017,A,Central and Western,Primary and below,10.3
+2017,A,Central and Western,Lower secondary,8
+2017,A,Central and Western,Upper secondary,31.7
+2017,A,Central and Western,Post-secondary,50.1
+2017,A,Central and Western,Post-secondary - non-degree,5.6
+2017,A,Central and Western,Post-secondary - degree,44.5
+2017,B,Wan Chai,Total,100
+2017,B,Wan Chai,Primary and below,8.3
+2017,B,Wan Chai,Lower secondary,6.5
+2017,B,Wan Chai,Upper secondary,34.7
+2017,B,Wan Chai,Post-secondary,50.5
+2017,B,Wan Chai,Post-secondary - non-degree,4.8
+2017,B,Wan Chai,Post-secondary - degree,45.6
+2017,C,Eastern,Total,100
+2017,C,Eastern,Primary and below,14.1
+2017,C,Eastern,Lower secondary,10.9
+2017,C,Eastern,Upper secondary,36.5
+2017,C,Eastern,Post-secondary,38.4
+2017,C,Eastern,Post-secondary - non-degree,7.3
+2017,C,Eastern,Post-secondary - degree,31.2
+2017,D,Southern,Total,100
+2017,D,Southern,Primary and below,18.3
+2017,D,Southern,Lower secondary,11.8
+2017,D,Southern,Upper secondary,35.2
+2017,D,Southern,Post-secondary,34.7
+2017,D,Southern,Post-secondary - non-degree,6.6
+2017,D,Southern,Post-secondary - degree,28
+2017,E,Yau Tsim Mong,Total,100
+2017,E,Yau Tsim Mong,Primary and below,14.5
+2017,E,Yau Tsim Mong,Lower secondary,12.5
+2017,E,Yau Tsim Mong,Upper secondary,33.9
+2017,E,Yau Tsim Mong,Post-secondary,39.1
+2017,E,Yau Tsim Mong,Post-secondary - non-degree,6.5
+2017,E,Yau Tsim Mong,Post-secondary - degree,32.6
+2017,F,Sham Shui Po,Total,100
+2017,F,Sham Shui Po,Primary and below,18.7
+2017,F,Sham Shui Po,Lower secondary,16.7
+2017,F,Sham Shui Po,Upper secondary,33.2
+2017,F,Sham Shui Po,Post-secondary,31.4
+2017,F,Sham Shui Po,Post-secondary - non-degree,6.7
+2017,F,Sham Shui Po,Post-secondary - degree,24.6
+2017,G,Kowloon City,Total,100
+2017,G,Kowloon City,Primary and below,15.3
+2017,G,Kowloon City,Lower secondary,13.6
+2017,G,Kowloon City,Upper secondary,34.1
+2017,G,Kowloon City,Post-secondary,37
+2017,G,Kowloon City,Post-secondary - non-degree,6.9
+2017,G,Kowloon City,Post-secondary - degree,30.2
+2017,H,Wong Tai Sin,Total,100
+2017,H,Wong Tai Sin,Primary and below,22.8
+2017,H,Wong Tai Sin,Lower secondary,17.3
+2017,H,Wong Tai Sin,Upper secondary,34.8
+2017,H,Wong Tai Sin,Post-secondary,25.1
+2017,H,Wong Tai Sin,Post-secondary - non-degree,7.9
+2017,H,Wong Tai Sin,Post-secondary - degree,17.2
+2017,J,Kwun Tong,Total,100
+2017,J,Kwun Tong,Primary and below,21.9
+2017,J,Kwun Tong,Lower secondary,18.9
+2017,J,Kwun Tong,Upper secondary,35.1
+2017,J,Kwun Tong,Post-secondary,24.1
+2017,J,Kwun Tong,Post-secondary - non-degree,7.2
+2017,J,Kwun Tong,Post-secondary - degree,16.9
+2017,K,Tsuen Wan,Total,100
+2017,K,Tsuen Wan,Primary and below,16
+2017,K,Tsuen Wan,Lower secondary,14.6
+2017,K,Tsuen Wan,Upper secondary,35.2
+2017,K,Tsuen Wan,Post-secondary,34.1
+2017,K,Tsuen Wan,Post-secondary - non-degree,8.4
+2017,K,Tsuen Wan,Post-secondary - degree,25.8
+2017,L,Tuen Mun,Total,100
+2017,L,Tuen Mun,Primary and below,21
+2017,L,Tuen Mun,Lower secondary,17.5
+2017,L,Tuen Mun,Upper secondary,36
+2017,L,Tuen Mun,Post-secondary,25.5
+2017,L,Tuen Mun,Post-secondary - non-degree,8.3
+2017,L,Tuen Mun,Post-secondary - degree,17.2
+2017,M,Yuen Long,Total,100
+2017,M,Yuen Long,Primary and below,20.1
+2017,M,Yuen Long,Lower secondary,17.9
+2017,M,Yuen Long,Upper secondary,36.7
+2017,M,Yuen Long,Post-secondary,25.3
+2017,M,Yuen Long,Post-secondary - non-degree,7.2
+2017,M,Yuen Long,Post-secondary - degree,18
+2017,N,North,Total,100
+2017,N,North,Primary and below,20.1
+2017,N,North,Lower secondary,18.9
+2017,N,North,Upper secondary,37.1
+2017,N,North,Post-secondary,23.9
+2017,N,North,Post-secondary - non-degree,6.6
+2017,N,North,Post-secondary - degree,17.3
+2017,P,Tai Po,Total,100
+2017,P,Tai Po,Primary and below,19.5
+2017,P,Tai Po,Lower secondary,15.5
+2017,P,Tai Po,Upper secondary,33.1
+2017,P,Tai Po,Post-secondary,32
+2017,P,Tai Po,Post-secondary - non-degree,7.7
+2017,P,Tai Po,Post-secondary - degree,24.3
+2017,Q,Sai Kung,Total,100
+2017,Q,Sai Kung,Primary and below,16.5
+2017,Q,Sai Kung,Lower secondary,12.7
+2017,Q,Sai Kung,Upper secondary,34.4
+2017,Q,Sai Kung,Post-secondary,36.4
+2017,Q,Sai Kung,Post-secondary - non-degree,8.2
+2017,Q,Sai Kung,Post-secondary - degree,28.2
+2017,R,Sha Tin,Total,100
+2017,R,Sha Tin,Primary and below,17.7
+2017,R,Sha Tin,Lower secondary,14
+2017,R,Sha Tin,Upper secondary,33.6
+2017,R,Sha Tin,Post-secondary,34.7
+2017,R,Sha Tin,Post-secondary - non-degree,7.8
+2017,R,Sha Tin,Post-secondary - degree,26.9
+2017,S,Kwai Tsing,Total,100
+2017,S,Kwai Tsing,Primary and below,23
+2017,S,Kwai Tsing,Lower secondary,19.2
+2017,S,Kwai Tsing,Upper secondary,32.8
+2017,S,Kwai Tsing,Post-secondary,25
+2017,S,Kwai Tsing,Post-secondary - non-degree,7.8
+2017,S,Kwai Tsing,Post-secondary - degree,17.2
+2017,T,Islands,Total,100
+2017,T,Islands,Primary and below,17.9
+2017,T,Islands,Lower secondary,11.6
+2017,T,Islands,Upper secondary,31.5
+2017,T,Islands,Post-secondary,39
+2017,T,Islands,Post-secondary - non-degree,7.5
+2017,T,Islands,Post-secondary - degree,31.5
+2018,A,Central and Western,Total,100
+2018,A,Central and Western,Primary and below,9.5
+2018,A,Central and Western,Lower secondary,6.4
+2018,A,Central and Western,Upper secondary,33.6
+2018,A,Central and Western,Post-secondary,50.6
+2018,A,Central and Western,Post-secondary - non-degree,6.2
+2018,A,Central and Western,Post-secondary - degree,44.4
+2018,B,Wan Chai,Total,100
+2018,B,Wan Chai,Primary and below,8.9
+2018,B,Wan Chai,Lower secondary,7.3
+2018,B,Wan Chai,Upper secondary,32.7
+2018,B,Wan Chai,Post-secondary,51.2
+2018,B,Wan Chai,Post-secondary - non-degree,6.5
+2018,B,Wan Chai,Post-secondary - degree,44.6
+2018,C,Eastern,Total,100
+2018,C,Eastern,Primary and below,14
+2018,C,Eastern,Lower secondary,10.5
+2018,C,Eastern,Upper secondary,35.1
+2018,C,Eastern,Post-secondary,40.3
+2018,C,Eastern,Post-secondary - non-degree,8.3
+2018,C,Eastern,Post-secondary - degree,32.1
+2018,D,Southern,Total,100
+2018,D,Southern,Primary and below,17.3
+2018,D,Southern,Lower secondary,11.8
+2018,D,Southern,Upper secondary,33.9
+2018,D,Southern,Post-secondary,37
+2018,D,Southern,Post-secondary - non-degree,7
+2018,D,Southern,Post-secondary - degree,30
+2018,E,Yau Tsim Mong,Total,100
+2018,E,Yau Tsim Mong,Primary and below,14.1
+2018,E,Yau Tsim Mong,Lower secondary,15.7
+2018,E,Yau Tsim Mong,Upper secondary,32.4
+2018,E,Yau Tsim Mong,Post-secondary,37.9
+2018,E,Yau Tsim Mong,Post-secondary - non-degree,6.2
+2018,E,Yau Tsim Mong,Post-secondary - degree,31.7
+2018,F,Sham Shui Po,Total,100
+2018,F,Sham Shui Po,Primary and below,19.5
+2018,F,Sham Shui Po,Lower secondary,17.2
+2018,F,Sham Shui Po,Upper secondary,32.8
+2018,F,Sham Shui Po,Post-secondary,30.6
+2018,F,Sham Shui Po,Post-secondary - non-degree,6.9
+2018,F,Sham Shui Po,Post-secondary - degree,23.7
+2018,G,Kowloon City,Total,100
+2018,G,Kowloon City,Primary and below,14.1
+2018,G,Kowloon City,Lower secondary,13.6
+2018,G,Kowloon City,Upper secondary,33.3
+2018,G,Kowloon City,Post-secondary,39.1
+2018,G,Kowloon City,Post-secondary - non-degree,6.8
+2018,G,Kowloon City,Post-secondary - degree,32.3
+2018,H,Wong Tai Sin,Total,100
+2018,H,Wong Tai Sin,Primary and below,22.9
+2018,H,Wong Tai Sin,Lower secondary,17.6
+2018,H,Wong Tai Sin,Upper secondary,33.8
+2018,H,Wong Tai Sin,Post-secondary,25.6
+2018,H,Wong Tai Sin,Post-secondary - non-degree,7.6
+2018,H,Wong Tai Sin,Post-secondary - degree,18
+2018,J,Kwun Tong,Total,100
+2018,J,Kwun Tong,Primary and below,22.2
+2018,J,Kwun Tong,Lower secondary,18.4
+2018,J,Kwun Tong,Upper secondary,34.2
+2018,J,Kwun Tong,Post-secondary,25.3
+2018,J,Kwun Tong,Post-secondary - non-degree,7.6
+2018,J,Kwun Tong,Post-secondary - degree,17.7
+2018,K,Tsuen Wan,Total,100
+2018,K,Tsuen Wan,Primary and below,15.5
+2018,K,Tsuen Wan,Lower secondary,13.9
+2018,K,Tsuen Wan,Upper secondary,34.3
+2018,K,Tsuen Wan,Post-secondary,36.3
+2018,K,Tsuen Wan,Post-secondary - non-degree,8.5
+2018,K,Tsuen Wan,Post-secondary - degree,27.9
+2018,L,Tuen Mun,Total,100
+2018,L,Tuen Mun,Primary and below,20.6
+2018,L,Tuen Mun,Lower secondary,17.6
+2018,L,Tuen Mun,Upper secondary,35.7
+2018,L,Tuen Mun,Post-secondary,26.1
+2018,L,Tuen Mun,Post-secondary - non-degree,8.2
+2018,L,Tuen Mun,Post-secondary - degree,17.9
+2018,M,Yuen Long,Total,100
+2018,M,Yuen Long,Primary and below,19.1
+2018,M,Yuen Long,Lower secondary,16.7
+2018,M,Yuen Long,Upper secondary,36.5
+2018,M,Yuen Long,Post-secondary,27.7
+2018,M,Yuen Long,Post-secondary - non-degree,8.1
+2018,M,Yuen Long,Post-secondary - degree,19.6
+2018,N,North,Total,100
+2018,N,North,Primary and below,21.5
+2018,N,North,Lower secondary,18.1
+2018,N,North,Upper secondary,35
+2018,N,North,Post-secondary,25.5
+2018,N,North,Post-secondary - non-degree,7.7
+2018,N,North,Post-secondary - degree,17.7
+2018,P,Tai Po,Total,100
+2018,P,Tai Po,Primary and below,18.3
+2018,P,Tai Po,Lower secondary,15.3
+2018,P,Tai Po,Upper secondary,33.7
+2018,P,Tai Po,Post-secondary,32.6
+2018,P,Tai Po,Post-secondary - non-degree,8
+2018,P,Tai Po,Post-secondary - degree,24.7
+2018,Q,Sai Kung,Total,100
+2018,Q,Sai Kung,Primary and below,16.4
+2018,Q,Sai Kung,Lower secondary,13
+2018,Q,Sai Kung,Upper secondary,34.5
+2018,Q,Sai Kung,Post-secondary,36.2
+2018,Q,Sai Kung,Post-secondary - non-degree,8.2
+2018,Q,Sai Kung,Post-secondary - degree,28
+2018,R,Sha Tin,Total,100
+2018,R,Sha Tin,Primary and below,17.4
+2018,R,Sha Tin,Lower secondary,14.6
+2018,R,Sha Tin,Upper secondary,33
+2018,R,Sha Tin,Post-secondary,35
+2018,R,Sha Tin,Post-secondary - non-degree,8.1
+2018,R,Sha Tin,Post-secondary - degree,26.9
+2018,S,Kwai Tsing,Total,100
+2018,S,Kwai Tsing,Primary and below,22.4
+2018,S,Kwai Tsing,Lower secondary,18.3
+2018,S,Kwai Tsing,Upper secondary,33.2
+2018,S,Kwai Tsing,Post-secondary,26.1
+2018,S,Kwai Tsing,Post-secondary - non-degree,8.3
+2018,S,Kwai Tsing,Post-secondary - degree,17.8
+2018,T,Islands,Total,100
+2018,T,Islands,Primary and below,16
+2018,T,Islands,Lower secondary,11.1
+2018,T,Islands,Upper secondary,31.9
+2018,T,Islands,Post-secondary,41
+2018,T,Islands,Post-secondary - non-degree,8.9
+2018,T,Islands,Post-secondary - degree,32.1
+2019,A,Central and Western,Total,100
+2019,A,Central and Western,Primary and below,10.7
+2019,A,Central and Western,Lower secondary,7.9
+2019,A,Central and Western,Upper secondary,29.4
+2019,A,Central and Western,Post-secondary,51.9
+2019,A,Central and Western,Post-secondary - non-degree,6.8
+2019,A,Central and Western,Post-secondary - degree,45.1
+2019,B,Wan Chai,Total,100
+2019,B,Wan Chai,Primary and below,8.7
+2019,B,Wan Chai,Lower secondary,6.5
+2019,B,Wan Chai,Upper secondary,31.7
+2019,B,Wan Chai,Post-secondary,53
+2019,B,Wan Chai,Post-secondary - non-degree,7.3
+2019,B,Wan Chai,Post-secondary - degree,45.7
+2019,C,Eastern,Total,100
+2019,C,Eastern,Primary and below,14.4
+2019,C,Eastern,Lower secondary,11.3
+2019,C,Eastern,Upper secondary,33
+2019,C,Eastern,Post-secondary,41.4
+2019,C,Eastern,Post-secondary - non-degree,9.4
+2019,C,Eastern,Post-secondary - degree,32
+2019,D,Southern,Total,100
+2019,D,Southern,Primary and below,19
+2019,D,Southern,Lower secondary,11.4
+2019,D,Southern,Upper secondary,33
+2019,D,Southern,Post-secondary,36.6
+2019,D,Southern,Post-secondary - non-degree,8.6
+2019,D,Southern,Post-secondary - degree,28.1
+2019,E,Yau Tsim Mong,Total,100
+2019,E,Yau Tsim Mong,Primary and below,13.7
+2019,E,Yau Tsim Mong,Lower secondary,13.3
+2019,E,Yau Tsim Mong,Upper secondary,32.4
+2019,E,Yau Tsim Mong,Post-secondary,40.6
+2019,E,Yau Tsim Mong,Post-secondary - non-degree,7.9
+2019,E,Yau Tsim Mong,Post-secondary - degree,32.7
+2019,F,Sham Shui Po,Total,100
+2019,F,Sham Shui Po,Primary and below,19.1
+2019,F,Sham Shui Po,Lower secondary,16.9
+2019,F,Sham Shui Po,Upper secondary,32
+2019,F,Sham Shui Po,Post-secondary,32
+2019,F,Sham Shui Po,Post-secondary - non-degree,8.2
+2019,F,Sham Shui Po,Post-secondary - degree,23.8
+2019,G,Kowloon City,Total,100
+2019,G,Kowloon City,Primary and below,13.6
+2019,G,Kowloon City,Lower secondary,12.5
+2019,G,Kowloon City,Upper secondary,33.5
+2019,G,Kowloon City,Post-secondary,40.5
+2019,G,Kowloon City,Post-secondary - non-degree,7.6
+2019,G,Kowloon City,Post-secondary - degree,32.9
+2019,H,Wong Tai Sin,Total,100
+2019,H,Wong Tai Sin,Primary and below,23.9
+2019,H,Wong Tai Sin,Lower secondary,16.4
+2019,H,Wong Tai Sin,Upper secondary,33
+2019,H,Wong Tai Sin,Post-secondary,26.6
+2019,H,Wong Tai Sin,Post-secondary - non-degree,8.8
+2019,H,Wong Tai Sin,Post-secondary - degree,17.8
+2019,J,Kwun Tong,Total,100
+2019,J,Kwun Tong,Primary and below,21.6
+2019,J,Kwun Tong,Lower secondary,18.6
+2019,J,Kwun Tong,Upper secondary,34.5
+2019,J,Kwun Tong,Post-secondary,25.3
+2019,J,Kwun Tong,Post-secondary - non-degree,8.1
+2019,J,Kwun Tong,Post-secondary - degree,17.2
+2019,K,Tsuen Wan,Total,100
+2019,K,Tsuen Wan,Primary and below,15.5
+2019,K,Tsuen Wan,Lower secondary,13.8
+2019,K,Tsuen Wan,Upper secondary,33.2
+2019,K,Tsuen Wan,Post-secondary,37.5
+2019,K,Tsuen Wan,Post-secondary - non-degree,9.3
+2019,K,Tsuen Wan,Post-secondary - degree,28.2
+2019,L,Tuen Mun,Total,100
+2019,L,Tuen Mun,Primary and below,20.8
+2019,L,Tuen Mun,Lower secondary,17.2
+2019,L,Tuen Mun,Upper secondary,34.8
+2019,L,Tuen Mun,Post-secondary,27.2
+2019,L,Tuen Mun,Post-secondary - non-degree,8.9
+2019,L,Tuen Mun,Post-secondary - degree,18.3
+2019,M,Yuen Long,Total,100
+2019,M,Yuen Long,Primary and below,19.1
+2019,M,Yuen Long,Lower secondary,16.8
+2019,M,Yuen Long,Upper secondary,36.2
+2019,M,Yuen Long,Post-secondary,27.9
+2019,M,Yuen Long,Post-secondary - non-degree,9
+2019,M,Yuen Long,Post-secondary - degree,18.9
+2019,N,North,Total,100
+2019,N,North,Primary and below,21.5
+2019,N,North,Lower secondary,18.8
+2019,N,North,Upper secondary,34.1
+2019,N,North,Post-secondary,25.6
+2019,N,North,Post-secondary - non-degree,7.6
+2019,N,North,Post-secondary - degree,18
+2019,P,Tai Po,Total,100
+2019,P,Tai Po,Primary and below,18.7
+2019,P,Tai Po,Lower secondary,14.8
+2019,P,Tai Po,Upper secondary,34.4
+2019,P,Tai Po,Post-secondary,32.1
+2019,P,Tai Po,Post-secondary - non-degree,8.2
+2019,P,Tai Po,Post-secondary - degree,23.9
+2019,Q,Sai Kung,Total,100
+2019,Q,Sai Kung,Primary and below,15.5
+2019,Q,Sai Kung,Lower secondary,12.9
+2019,Q,Sai Kung,Upper secondary,32.9
+2019,Q,Sai Kung,Post-secondary,38.8
+2019,Q,Sai Kung,Post-secondary - non-degree,8.8
+2019,Q,Sai Kung,Post-secondary - degree,30.1
+2019,R,Sha Tin,Total,100
+2019,R,Sha Tin,Primary and below,18
+2019,R,Sha Tin,Lower secondary,14.5
+2019,R,Sha Tin,Upper secondary,32
+2019,R,Sha Tin,Post-secondary,35.5
+2019,R,Sha Tin,Post-secondary - non-degree,9
+2019,R,Sha Tin,Post-secondary - degree,26.5
+2019,S,Kwai Tsing,Total,100
+2019,S,Kwai Tsing,Primary and below,22.8
+2019,S,Kwai Tsing,Lower secondary,19.3
+2019,S,Kwai Tsing,Upper secondary,31.8
+2019,S,Kwai Tsing,Post-secondary,26.1
+2019,S,Kwai Tsing,Post-secondary - non-degree,9
+2019,S,Kwai Tsing,Post-secondary - degree,17.1
+2019,T,Islands,Total,100
+2019,T,Islands,Primary and below,16.2
+2019,T,Islands,Lower secondary,12.9
+2019,T,Islands,Upper secondary,32.3
+2019,T,Islands,Post-secondary,38.6
+2019,T,Islands,Post-secondary - non-degree,9.9
+2019,T,Islands,Post-secondary - degree,28.7
+2020,A,Central and Western,Total,100
+2020,A,Central and Western,Primary and below,9.6
+2020,A,Central and Western,Lower secondary,6.9
+2020,A,Central and Western,Upper secondary,29.4
+2020,A,Central and Western,Post-secondary,54.2
+2020,A,Central and Western,Post-secondary - non-degree,8
+2020,A,Central and Western,Post-secondary - degree,46.1
+2020,B,Wan Chai,Total,100
+2020,B,Wan Chai,Primary and below,7.4
+2020,B,Wan Chai,Lower secondary,6.9
+2020,B,Wan Chai,Upper secondary,31.6
+2020,B,Wan Chai,Post-secondary,54.1
+2020,B,Wan Chai,Post-secondary - non-degree,8
+2020,B,Wan Chai,Post-secondary - degree,46.1
+2020,C,Eastern,Total,100
+2020,C,Eastern,Primary and below,14.5
+2020,C,Eastern,Lower secondary,11.6
+2020,C,Eastern,Upper secondary,31.9
+2020,C,Eastern,Post-secondary,41.9
+2020,C,Eastern,Post-secondary - non-degree,8.9
+2020,C,Eastern,Post-secondary - degree,33.1
+2020,D,Southern,Total,100
+2020,D,Southern,Primary and below,18.2
+2020,D,Southern,Lower secondary,11.3
+2020,D,Southern,Upper secondary,33.2
+2020,D,Southern,Post-secondary,37.3
+2020,D,Southern,Post-secondary - non-degree,8.2
+2020,D,Southern,Post-secondary - degree,29
+2020,E,Yau Tsim Mong,Total,100
+2020,E,Yau Tsim Mong,Primary and below,12.1
+2020,E,Yau Tsim Mong,Lower secondary,11.9
+2020,E,Yau Tsim Mong,Upper secondary,33.6
+2020,E,Yau Tsim Mong,Post-secondary,42.4
+2020,E,Yau Tsim Mong,Post-secondary - non-degree,9
+2020,E,Yau Tsim Mong,Post-secondary - degree,33.5
+2020,F,Sham Shui Po,Total,100
+2020,F,Sham Shui Po,Primary and below,17.8
+2020,F,Sham Shui Po,Lower secondary,17.6
+2020,F,Sham Shui Po,Upper secondary,32.3
+2020,F,Sham Shui Po,Post-secondary,32.2
+2020,F,Sham Shui Po,Post-secondary - non-degree,8.5
+2020,F,Sham Shui Po,Post-secondary - degree,23.8
+2020,G,Kowloon City,Total,100
+2020,G,Kowloon City,Primary and below,14.4
+2020,G,Kowloon City,Lower secondary,12.9
+2020,G,Kowloon City,Upper secondary,31.7
+2020,G,Kowloon City,Post-secondary,41
+2020,G,Kowloon City,Post-secondary - non-degree,9.1
+2020,G,Kowloon City,Post-secondary - degree,31.9
+2020,H,Wong Tai Sin,Total,100
+2020,H,Wong Tai Sin,Primary and below,22.6
+2020,H,Wong Tai Sin,Lower secondary,16.6
+2020,H,Wong Tai Sin,Upper secondary,34.3
+2020,H,Wong Tai Sin,Post-secondary,26.5
+2020,H,Wong Tai Sin,Post-secondary - non-degree,8.9
+2020,H,Wong Tai Sin,Post-secondary - degree,17.7
+2020,J,Kwun Tong,Total,100
+2020,J,Kwun Tong,Primary and below,22.2
+2020,J,Kwun Tong,Lower secondary,17.8
+2020,J,Kwun Tong,Upper secondary,34.6
+2020,J,Kwun Tong,Post-secondary,25.3
+2020,J,Kwun Tong,Post-secondary - non-degree,8.5
+2020,J,Kwun Tong,Post-secondary - degree,16.8
+2020,K,Tsuen Wan,Total,100
+2020,K,Tsuen Wan,Primary and below,15.6
+2020,K,Tsuen Wan,Lower secondary,13.6
+2020,K,Tsuen Wan,Upper secondary,34
+2020,K,Tsuen Wan,Post-secondary,36.8
+2020,K,Tsuen Wan,Post-secondary - non-degree,9.8
+2020,K,Tsuen Wan,Post-secondary - degree,27
+2020,L,Tuen Mun,Total,100
+2020,L,Tuen Mun,Primary and below,20.6
+2020,L,Tuen Mun,Lower secondary,16.8
+2020,L,Tuen Mun,Upper secondary,34.7
+2020,L,Tuen Mun,Post-secondary,28
+2020,L,Tuen Mun,Post-secondary - non-degree,9.2
+2020,L,Tuen Mun,Post-secondary - degree,18.8
+2020,M,Yuen Long,Total,100
+2020,M,Yuen Long,Primary and below,19.7
+2020,M,Yuen Long,Lower secondary,15.9
+2020,M,Yuen Long,Upper secondary,35.8
+2020,M,Yuen Long,Post-secondary,28.6
+2020,M,Yuen Long,Post-secondary - non-degree,9.1
+2020,M,Yuen Long,Post-secondary - degree,19.6
+2020,N,North,Total,100
+2020,N,North,Primary and below,20.4
+2020,N,North,Lower secondary,19.4
+2020,N,North,Upper secondary,33.9
+2020,N,North,Post-secondary,26.3
+2020,N,North,Post-secondary - non-degree,8
+2020,N,North,Post-secondary - degree,18.3
+2020,P,Tai Po,Total,100
+2020,P,Tai Po,Primary and below,18
+2020,P,Tai Po,Lower secondary,13.7
+2020,P,Tai Po,Upper secondary,34.9
+2020,P,Tai Po,Post-secondary,33.5
+2020,P,Tai Po,Post-secondary - non-degree,9.1
+2020,P,Tai Po,Post-secondary - degree,24.4
+2020,Q,Sai Kung,Total,100
+2020,Q,Sai Kung,Primary and below,16.6
+2020,Q,Sai Kung,Lower secondary,11.9
+2020,Q,Sai Kung,Upper secondary,32.4
+2020,Q,Sai Kung,Post-secondary,39.1
+2020,Q,Sai Kung,Post-secondary - non-degree,9.2
+2020,Q,Sai Kung,Post-secondary - degree,29.9
+2020,R,Sha Tin,Total,100
+2020,R,Sha Tin,Primary and below,18.1
+2020,R,Sha Tin,Lower secondary,13.5
+2020,R,Sha Tin,Upper secondary,32.8
+2020,R,Sha Tin,Post-secondary,35.6
+2020,R,Sha Tin,Post-secondary - non-degree,9.4
+2020,R,Sha Tin,Post-secondary - degree,26.1
+2020,S,Kwai Tsing,Total,100
+2020,S,Kwai Tsing,Primary and below,23
+2020,S,Kwai Tsing,Lower secondary,17.6
+2020,S,Kwai Tsing,Upper secondary,32.7
+2020,S,Kwai Tsing,Post-secondary,26.7
+2020,S,Kwai Tsing,Post-secondary - non-degree,9.1
+2020,S,Kwai Tsing,Post-secondary - degree,17.6
+2020,T,Islands,Total,100
+2020,T,Islands,Primary and below,18.1
+2020,T,Islands,Lower secondary,13
+2020,T,Islands,Upper secondary,29.8
+2020,T,Islands,Post-secondary,39.1
+2020,T,Islands,Post-secondary - non-degree,10.7
+2020,T,Islands,Post-secondary - degree,28.4
+2021,A,Central and Western,Total,100
+2021,A,Central and Western,Primary and below,10.9
+2021,A,Central and Western,Lower secondary,6.9
+2021,A,Central and Western,Upper secondary,29.7
+2021,A,Central and Western,Post-secondary,52.5
+2021,A,Central and Western,Post-secondary - non-degree,8
+2021,A,Central and Western,Post-secondary - degree,44.6
+2021,B,Wan Chai,Total,100
+2021,B,Wan Chai,Primary and below,9.1
+2021,B,Wan Chai,Lower secondary,7.2
+2021,B,Wan Chai,Upper secondary,29.3
+2021,B,Wan Chai,Post-secondary,54.4
+2021,B,Wan Chai,Post-secondary - non-degree,9.5
+2021,B,Wan Chai,Post-secondary - degree,44.9
+2021,C,Eastern,Total,100
+2021,C,Eastern,Primary and below,15.7
+2021,C,Eastern,Lower secondary,12.1
+2021,C,Eastern,Upper secondary,33.9
+2021,C,Eastern,Post-secondary,38.3
+2021,C,Eastern,Post-secondary - non-degree,8.7
+2021,C,Eastern,Post-secondary - degree,29.6
+2021,D,Southern,Total,100
+2021,D,Southern,Primary and below,18.7
+2021,D,Southern,Lower secondary,11
+2021,D,Southern,Upper secondary,32.9
+2021,D,Southern,Post-secondary,37.4
+2021,D,Southern,Post-secondary - non-degree,8.4
+2021,D,Southern,Post-secondary - degree,28.9
+2021,E,Yau Tsim Mong,Total,100
+2021,E,Yau Tsim Mong,Primary and below,13.4
+2021,E,Yau Tsim Mong,Lower secondary,13.7
+2021,E,Yau Tsim Mong,Upper secondary,33.7
+2021,E,Yau Tsim Mong,Post-secondary,39.2
+2021,E,Yau Tsim Mong,Post-secondary - non-degree,8.1
+2021,E,Yau Tsim Mong,Post-secondary - degree,31
+2021,F,Sham Shui Po,Total,100
+2021,F,Sham Shui Po,Primary and below,20.2
+2021,F,Sham Shui Po,Lower secondary,17.2
+2021,F,Sham Shui Po,Upper secondary,31.8
+2021,F,Sham Shui Po,Post-secondary,30.8
+2021,F,Sham Shui Po,Post-secondary - non-degree,8
+2021,F,Sham Shui Po,Post-secondary - degree,22.8
+2021,G,Kowloon City,Total,100
+2021,G,Kowloon City,Primary and below,14.7
+2021,G,Kowloon City,Lower secondary,12
+2021,G,Kowloon City,Upper secondary,32.2
+2021,G,Kowloon City,Post-secondary,41.1
+2021,G,Kowloon City,Post-secondary - non-degree,8.8
+2021,G,Kowloon City,Post-secondary - degree,32.3
+2021,H,Wong Tai Sin,Total,100
+2021,H,Wong Tai Sin,Primary and below,23.7
+2021,H,Wong Tai Sin,Lower secondary,17.5
+2021,H,Wong Tai Sin,Upper secondary,33.2
+2021,H,Wong Tai Sin,Post-secondary,25.5
+2021,H,Wong Tai Sin,Post-secondary - non-degree,8.3
+2021,H,Wong Tai Sin,Post-secondary - degree,17.2
+2021,J,Kwun Tong,Total,100
+2021,J,Kwun Tong,Primary and below,21.6
+2021,J,Kwun Tong,Lower secondary,17.4
+2021,J,Kwun Tong,Upper secondary,35.2
+2021,J,Kwun Tong,Post-secondary,25.7
+2021,J,Kwun Tong,Post-secondary - non-degree,8.5
+2021,J,Kwun Tong,Post-secondary - degree,17.2
+2021,K,Tsuen Wan,Total,100
+2021,K,Tsuen Wan,Primary and below,14.9
+2021,K,Tsuen Wan,Lower secondary,13
+2021,K,Tsuen Wan,Upper secondary,34.3
+2021,K,Tsuen Wan,Post-secondary,37.8
+2021,K,Tsuen Wan,Post-secondary - non-degree,8.9
+2021,K,Tsuen Wan,Post-secondary - degree,28.9
+2021,L,Tuen Mun,Total,100
+2021,L,Tuen Mun,Primary and below,20.4
+2021,L,Tuen Mun,Lower secondary,17
+2021,L,Tuen Mun,Upper secondary,34.4
+2021,L,Tuen Mun,Post-secondary,28.2
+2021,L,Tuen Mun,Post-secondary - non-degree,9.2
+2021,L,Tuen Mun,Post-secondary - degree,19
+2021,M,Yuen Long,Total,100
+2021,M,Yuen Long,Primary and below,16.7
+2021,M,Yuen Long,Lower secondary,16.6
+2021,M,Yuen Long,Upper secondary,37.6
+2021,M,Yuen Long,Post-secondary,29.1
+2021,M,Yuen Long,Post-secondary - non-degree,8.8
+2021,M,Yuen Long,Post-secondary - degree,20.3
+2021,N,North,Total,100
+2021,N,North,Primary and below,20
+2021,N,North,Lower secondary,16.9
+2021,N,North,Upper secondary,36.2
+2021,N,North,Post-secondary,26.8
+2021,N,North,Post-secondary - non-degree,8.1
+2021,N,North,Post-secondary - degree,18.8
+2021,P,Tai Po,Total,100
+2021,P,Tai Po,Primary and below,17.3
+2021,P,Tai Po,Lower secondary,14
+2021,P,Tai Po,Upper secondary,33.8
+2021,P,Tai Po,Post-secondary,34.9
+2021,P,Tai Po,Post-secondary - non-degree,8.8
+2021,P,Tai Po,Post-secondary - degree,26
+2021,Q,Sai Kung,Total,100
+2021,Q,Sai Kung,Primary and below,15.3
+2021,Q,Sai Kung,Lower secondary,11.6
+2021,Q,Sai Kung,Upper secondary,33
+2021,Q,Sai Kung,Post-secondary,40.1
+2021,Q,Sai Kung,Post-secondary - non-degree,8.9
+2021,Q,Sai Kung,Post-secondary - degree,31.2
+2021,R,Sha Tin,Total,100
+2021,R,Sha Tin,Primary and below,18.5
+2021,R,Sha Tin,Lower secondary,14.8
+2021,R,Sha Tin,Upper secondary,32
+2021,R,Sha Tin,Post-secondary,34.7
+2021,R,Sha Tin,Post-secondary - non-degree,9.2
+2021,R,Sha Tin,Post-secondary - degree,25.5
+2021,S,Kwai Tsing,Total,100
+2021,S,Kwai Tsing,Primary and below,22.4
+2021,S,Kwai Tsing,Lower secondary,18.2
+2021,S,Kwai Tsing,Upper secondary,33.1
+2021,S,Kwai Tsing,Post-secondary,26.3
+2021,S,Kwai Tsing,Post-secondary - non-degree,9.2
+2021,S,Kwai Tsing,Post-secondary - degree,17.1
+2021,T,Islands,Total,100
+2021,T,Islands,Primary and below,15
+2021,T,Islands,Lower secondary,13
+2021,T,Islands,Upper secondary,33.1
+2021,T,Islands,Post-secondary,39
+2021,T,Islands,Post-secondary - non-degree,9.7
+2021,T,Islands,Post-secondary - degree,29.3
+2022,A,Central and Western,Total,100
+2022,A,Central and Western,Primary and below,9.8
+2022,A,Central and Western,Lower secondary,8.5
+2022,A,Central and Western,Upper secondary,29.2
+2022,A,Central and Western,Post-secondary,52.6
+2022,A,Central and Western,Post-secondary - non-degree,7.8
+2022,A,Central and Western,Post-secondary - degree,44.8
+2022,B,Wan Chai,Total,100
+2022,B,Wan Chai,Primary and below,8.4
+2022,B,Wan Chai,Lower secondary,7.1
+2022,B,Wan Chai,Upper secondary,31
+2022,B,Wan Chai,Post-secondary,53.4
+2022,B,Wan Chai,Post-secondary - non-degree,8.6
+2022,B,Wan Chai,Post-secondary - degree,44.8
+2022,C,Eastern,Total,100
+2022,C,Eastern,Primary and below,15.2
+2022,C,Eastern,Lower secondary,12.1
+2022,C,Eastern,Upper secondary,33.4
+2022,C,Eastern,Post-secondary,39.2
+2022,C,Eastern,Post-secondary - non-degree,9
+2022,C,Eastern,Post-secondary - degree,30.2
+2022,D,Southern,Total,100
+2022,D,Southern,Primary and below,19.5
+2022,D,Southern,Lower secondary,10.9
+2022,D,Southern,Upper secondary,32.1
+2022,D,Southern,Post-secondary,37.4
+2022,D,Southern,Post-secondary - non-degree,8.2
+2022,D,Southern,Post-secondary - degree,29.2
+2022,E,Yau Tsim Mong,Total,100
+2022,E,Yau Tsim Mong,Primary and below,13.6
+2022,E,Yau Tsim Mong,Lower secondary,11.1
+2022,E,Yau Tsim Mong,Upper secondary,33.4
+2022,E,Yau Tsim Mong,Post-secondary,41.9
+2022,E,Yau Tsim Mong,Post-secondary - non-degree,8.6
+2022,E,Yau Tsim Mong,Post-secondary - degree,33.3
+2022,F,Sham Shui Po,Total,100
+2022,F,Sham Shui Po,Primary and below,18.9
+2022,F,Sham Shui Po,Lower secondary,16.7
+2022,F,Sham Shui Po,Upper secondary,33.7
+2022,F,Sham Shui Po,Post-secondary,30.7
+2022,F,Sham Shui Po,Post-secondary - non-degree,8.4
+2022,F,Sham Shui Po,Post-secondary - degree,22.3
+2022,G,Kowloon City,Total,100
+2022,G,Kowloon City,Primary and below,13.6
+2022,G,Kowloon City,Lower secondary,12.4
+2022,G,Kowloon City,Upper secondary,32.3
+2022,G,Kowloon City,Post-secondary,41.8
+2022,G,Kowloon City,Post-secondary - non-degree,8.8
+2022,G,Kowloon City,Post-secondary - degree,32.9
+2022,H,Wong Tai Sin,Total,100
+2022,H,Wong Tai Sin,Primary and below,24.2
+2022,H,Wong Tai Sin,Lower secondary,16.4
+2022,H,Wong Tai Sin,Upper secondary,33
+2022,H,Wong Tai Sin,Post-secondary,26.5
+2022,H,Wong Tai Sin,Post-secondary - non-degree,8.7
+2022,H,Wong Tai Sin,Post-secondary - degree,17.7
+2022,J,Kwun Tong,Total,100
+2022,J,Kwun Tong,Primary and below,22.1
+2022,J,Kwun Tong,Lower secondary,19.3
+2022,J,Kwun Tong,Upper secondary,32.3
+2022,J,Kwun Tong,Post-secondary,26.2
+2022,J,Kwun Tong,Post-secondary - non-degree,8.8
+2022,J,Kwun Tong,Post-secondary - degree,17.4
+2022,K,Tsuen Wan,Total,100
+2022,K,Tsuen Wan,Primary and below,14.6
+2022,K,Tsuen Wan,Lower secondary,12.3
+2022,K,Tsuen Wan,Upper secondary,34.1
+2022,K,Tsuen Wan,Post-secondary,38.9
+2022,K,Tsuen Wan,Post-secondary - non-degree,9.6
+2022,K,Tsuen Wan,Post-secondary - degree,29.4
+2022,L,Tuen Mun,Total,100
+2022,L,Tuen Mun,Primary and below,21.3
+2022,L,Tuen Mun,Lower secondary,17.4
+2022,L,Tuen Mun,Upper secondary,32.1
+2022,L,Tuen Mun,Post-secondary,29.2
+2022,L,Tuen Mun,Post-secondary - non-degree,9.6
+2022,L,Tuen Mun,Post-secondary - degree,19.6
+2022,M,Yuen Long,Total,100
+2022,M,Yuen Long,Primary and below,16.7
+2022,M,Yuen Long,Lower secondary,15.9
+2022,M,Yuen Long,Upper secondary,37.1
+2022,M,Yuen Long,Post-secondary,30.3
+2022,M,Yuen Long,Post-secondary - non-degree,9.3
+2022,M,Yuen Long,Post-secondary - degree,21
+2022,N,North,Total,100
+2022,N,North,Primary and below,19.2
+2022,N,North,Lower secondary,18
+2022,N,North,Upper secondary,36.1
+2022,N,North,Post-secondary,26.8
+2022,N,North,Post-secondary - non-degree,8.6
+2022,N,North,Post-secondary - degree,18.2
+2022,P,Tai Po,Total,100
+2022,P,Tai Po,Primary and below,18.3
+2022,P,Tai Po,Lower secondary,13.9
+2022,P,Tai Po,Upper secondary,31.4
+2022,P,Tai Po,Post-secondary,36.5
+2022,P,Tai Po,Post-secondary - non-degree,9.2
+2022,P,Tai Po,Post-secondary - degree,27.3
+2022,Q,Sai Kung,Total,100
+2022,Q,Sai Kung,Primary and below,14
+2022,Q,Sai Kung,Lower secondary,12.8
+2022,Q,Sai Kung,Upper secondary,31.5
+2022,Q,Sai Kung,Post-secondary,41.7
+2022,Q,Sai Kung,Post-secondary - non-degree,9.8
+2022,Q,Sai Kung,Post-secondary - degree,31.9
+2022,R,Sha Tin,Total,100
+2022,R,Sha Tin,Primary and below,17.5
+2022,R,Sha Tin,Lower secondary,15.2
+2022,R,Sha Tin,Upper secondary,31.6
+2022,R,Sha Tin,Post-secondary,35.7
+2022,R,Sha Tin,Post-secondary - non-degree,9.2
+2022,R,Sha Tin,Post-secondary - degree,26.6
+2022,S,Kwai Tsing,Total,100
+2022,S,Kwai Tsing,Primary and below,22.5
+2022,S,Kwai Tsing,Lower secondary,18.5
+2022,S,Kwai Tsing,Upper secondary,32.9
+2022,S,Kwai Tsing,Post-secondary,26.1
+2022,S,Kwai Tsing,Post-secondary - non-degree,8.4
+2022,S,Kwai Tsing,Post-secondary - degree,17.8
+2022,T,Islands,Total,100
+2022,T,Islands,Primary and below,14.8
+2022,T,Islands,Lower secondary,12.9
+2022,T,Islands,Upper secondary,32.7
+2022,T,Islands,Post-secondary,39.6
+2022,T,Islands,Post-secondary - non-degree,10.4
+2022,T,Islands,Post-secondary - degree,29.2
+2023,A,Central and Western,Total,100
+2023,A,Central and Western,Primary and below,9.8
+2023,A,Central and Western,Lower secondary,7.2
+2023,A,Central and Western,Upper secondary,28.4
+2023,A,Central and Western,Post-secondary,54.7
+2023,A,Central and Western,Post-secondary - non-degree,7.1
+2023,A,Central and Western,Post-secondary - degree,47.6
+2023,B,Wan Chai,Total,100
+2023,B,Wan Chai,Primary and below,7.6
+2023,B,Wan Chai,Lower secondary,7.7
+2023,B,Wan Chai,Upper secondary,31.4
+2023,B,Wan Chai,Post-secondary,53.3
+2023,B,Wan Chai,Post-secondary - non-degree,7.3
+2023,B,Wan Chai,Post-secondary - degree,46
+2023,C,Eastern,Total,100
+2023,C,Eastern,Primary and below,14.4
+2023,C,Eastern,Lower secondary,11.9
+2023,C,Eastern,Upper secondary,33.2
+2023,C,Eastern,Post-secondary,40.5
+2023,C,Eastern,Post-secondary - non-degree,9.2
+2023,C,Eastern,Post-secondary - degree,31.3
+2023,D,Southern,Total,100
+2023,D,Southern,Primary and below,18.1
+2023,D,Southern,Lower secondary,11.2
+2023,D,Southern,Upper secondary,32.3
+2023,D,Southern,Post-secondary,38.3
+2023,D,Southern,Post-secondary - non-degree,8.1
+2023,D,Southern,Post-secondary - degree,30.2
+2023,E,Yau Tsim Mong,Total,100
+2023,E,Yau Tsim Mong,Primary and below,12.8
+2023,E,Yau Tsim Mong,Lower secondary,11.5
+2023,E,Yau Tsim Mong,Upper secondary,33.8
+2023,E,Yau Tsim Mong,Post-secondary,42
+2023,E,Yau Tsim Mong,Post-secondary - non-degree,7.7
+2023,E,Yau Tsim Mong,Post-secondary - degree,34.3
+2023,F,Sham Shui Po,Total,100
+2023,F,Sham Shui Po,Primary and below,18.8
+2023,F,Sham Shui Po,Lower secondary,16.6
+2023,F,Sham Shui Po,Upper secondary,31.6
+2023,F,Sham Shui Po,Post-secondary,33
+2023,F,Sham Shui Po,Post-secondary - non-degree,8
+2023,F,Sham Shui Po,Post-secondary - degree,25
+2023,G,Kowloon City,Total,100
+2023,G,Kowloon City,Primary and below,14
+2023,G,Kowloon City,Lower secondary,11.8
+2023,G,Kowloon City,Upper secondary,33.2
+2023,G,Kowloon City,Post-secondary,41
+2023,G,Kowloon City,Post-secondary - non-degree,8.3
+2023,G,Kowloon City,Post-secondary - degree,32.7
+2023,H,Wong Tai Sin,Total,100
+2023,H,Wong Tai Sin,Primary and below,23.1
+2023,H,Wong Tai Sin,Lower secondary,16.9
+2023,H,Wong Tai Sin,Upper secondary,32.5
+2023,H,Wong Tai Sin,Post-secondary,27.5
+2023,H,Wong Tai Sin,Post-secondary - non-degree,8.9
+2023,H,Wong Tai Sin,Post-secondary - degree,18.6
+2023,J,Kwun Tong,Total,100
+2023,J,Kwun Tong,Primary and below,20.9
+2023,J,Kwun Tong,Lower secondary,18.8
+2023,J,Kwun Tong,Upper secondary,33.5
+2023,J,Kwun Tong,Post-secondary,26.8
+2023,J,Kwun Tong,Post-secondary - non-degree,8.3
+2023,J,Kwun Tong,Post-secondary - degree,18.5
+2023,K,Tsuen Wan,Total,100
+2023,K,Tsuen Wan,Primary and below,13.9
+2023,K,Tsuen Wan,Lower secondary,13.8
+2023,K,Tsuen Wan,Upper secondary,34.6
+2023,K,Tsuen Wan,Post-secondary,37.7
+2023,K,Tsuen Wan,Post-secondary - non-degree,9.7
+2023,K,Tsuen Wan,Post-secondary - degree,28
+2023,L,Tuen Mun,Total,100
+2023,L,Tuen Mun,Primary and below,20.1
+2023,L,Tuen Mun,Lower secondary,17.1
+2023,L,Tuen Mun,Upper secondary,34.9
+2023,L,Tuen Mun,Post-secondary,27.9
+2023,L,Tuen Mun,Post-secondary - non-degree,8.8
+2023,L,Tuen Mun,Post-secondary - degree,19.1
+2023,M,Yuen Long,Total,100
+2023,M,Yuen Long,Primary and below,16.1
+2023,M,Yuen Long,Lower secondary,16.7
+2023,M,Yuen Long,Upper secondary,36
+2023,M,Yuen Long,Post-secondary,31.1
+2023,M,Yuen Long,Post-secondary - non-degree,9
+2023,M,Yuen Long,Post-secondary - degree,22.1
+2023,N,North,Total,100
+2023,N,North,Primary and below,18.9
+2023,N,North,Lower secondary,17.9
+2023,N,North,Upper secondary,34.5
+2023,N,North,Post-secondary,28.6
+2023,N,North,Post-secondary - non-degree,8.7
+2023,N,North,Post-secondary - degree,19.9
+2023,P,Tai Po,Total,100
+2023,P,Tai Po,Primary and below,17.4
+2023,P,Tai Po,Lower secondary,14.6
+2023,P,Tai Po,Upper secondary,33.9
+2023,P,Tai Po,Post-secondary,34.1
+2023,P,Tai Po,Post-secondary - non-degree,8.1
+2023,P,Tai Po,Post-secondary - degree,25.9
+2023,Q,Sai Kung,Total,100
+2023,Q,Sai Kung,Primary and below,13.6
+2023,Q,Sai Kung,Lower secondary,11.3
+2023,Q,Sai Kung,Upper secondary,32.6
+2023,Q,Sai Kung,Post-secondary,42.5
+2023,Q,Sai Kung,Post-secondary - non-degree,9.4
+2023,Q,Sai Kung,Post-secondary - degree,33.1
+2023,R,Sha Tin,Total,100
+2023,R,Sha Tin,Primary and below,17
+2023,R,Sha Tin,Lower secondary,14.5
+2023,R,Sha Tin,Upper secondary,31.9
+2023,R,Sha Tin,Post-secondary,36.6
+2023,R,Sha Tin,Post-secondary - non-degree,9.1
+2023,R,Sha Tin,Post-secondary - degree,27.5
+2023,S,Kwai Tsing,Total,100
+2023,S,Kwai Tsing,Primary and below,22.1
+2023,S,Kwai Tsing,Lower secondary,18.2
+2023,S,Kwai Tsing,Upper secondary,31.8
+2023,S,Kwai Tsing,Post-secondary,27.9
+2023,S,Kwai Tsing,Post-secondary - non-degree,8.2
+2023,S,Kwai Tsing,Post-secondary - degree,19.7
+2023,T,Islands,Total,100
+2023,T,Islands,Primary and below,14.1
+2023,T,Islands,Lower secondary,12
+2023,T,Islands,Upper secondary,32.1
+2023,T,Islands,Post-secondary,41.8
+2023,T,Islands,Post-secondary - non-degree,9.1
+2023,T,Islands,Post-secondary - degree,32.7
+2024,A,Central and Western,Total,100
+2024,A,Central and Western,Primary and below,7.7
+2024,A,Central and Western,Lower secondary,7.5
+2024,A,Central and Western,Upper secondary,29.2
+2024,A,Central and Western,Post-secondary,55.7
+2024,A,Central and Western,Post-secondary - non-degree,8
+2024,A,Central and Western,Post-secondary - degree,47.6
+2024,B,Wan Chai,Total,100
+2024,B,Wan Chai,Primary and below,7.3
+2024,B,Wan Chai,Lower secondary,7.4
+2024,B,Wan Chai,Upper secondary,29.6
+2024,B,Wan Chai,Post-secondary,55.6
+2024,B,Wan Chai,Post-secondary - non-degree,7.8
+2024,B,Wan Chai,Post-secondary - degree,47.8
+2024,C,Eastern,Total,100
+2024,C,Eastern,Primary and below,13.9
+2024,C,Eastern,Lower secondary,12.3
+2024,C,Eastern,Upper secondary,33.5
+2024,C,Eastern,Post-secondary,40.3
+2024,C,Eastern,Post-secondary - non-degree,8.3
+2024,C,Eastern,Post-secondary - degree,32
+2024,D,Southern,Total,100
+2024,D,Southern,Primary and below,16.8
+2024,D,Southern,Lower secondary,9.8
+2024,D,Southern,Upper secondary,31.6
+2024,D,Southern,Post-secondary,41.8
+2024,D,Southern,Post-secondary - non-degree,9.3
+2024,D,Southern,Post-secondary - degree,32.5
+2024,E,Yau Tsim Mong,Total,100
+2024,E,Yau Tsim Mong,Primary and below,12.5
+2024,E,Yau Tsim Mong,Lower secondary,11.9
+2024,E,Yau Tsim Mong,Upper secondary,32.3
+2024,E,Yau Tsim Mong,Post-secondary,43.3
+2024,E,Yau Tsim Mong,Post-secondary - non-degree,7.9
+2024,E,Yau Tsim Mong,Post-secondary - degree,35.4
+2024,F,Sham Shui Po,Total,100
+2024,F,Sham Shui Po,Primary and below,17.6
+2024,F,Sham Shui Po,Lower secondary,16.2
+2024,F,Sham Shui Po,Upper secondary,33.4
+2024,F,Sham Shui Po,Post-secondary,32.8
+2024,F,Sham Shui Po,Post-secondary - non-degree,7.8
+2024,F,Sham Shui Po,Post-secondary - degree,25
+2024,G,Kowloon City,Total,100
+2024,G,Kowloon City,Primary and below,13.3
+2024,G,Kowloon City,Lower secondary,12.9
+2024,G,Kowloon City,Upper secondary,30.7
+2024,G,Kowloon City,Post-secondary,43.1
+2024,G,Kowloon City,Post-secondary - non-degree,8.1
+2024,G,Kowloon City,Post-secondary - degree,35
+2024,H,Wong Tai Sin,Total,100
+2024,H,Wong Tai Sin,Primary and below,22
+2024,H,Wong Tai Sin,Lower secondary,16.7
+2024,H,Wong Tai Sin,Upper secondary,33.2
+2024,H,Wong Tai Sin,Post-secondary,28.1
+2024,H,Wong Tai Sin,Post-secondary - non-degree,8.9
+2024,H,Wong Tai Sin,Post-secondary - degree,19.2
+2024,J,Kwun Tong,Total,100
+2024,J,Kwun Tong,Primary and below,20.2
+2024,J,Kwun Tong,Lower secondary,18.9
+2024,J,Kwun Tong,Upper secondary,33.3
+2024,J,Kwun Tong,Post-secondary,27.5
+2024,J,Kwun Tong,Post-secondary - non-degree,8.9
+2024,J,Kwun Tong,Post-secondary - degree,18.6
+2024,K,Tsuen Wan,Total,100
+2024,K,Tsuen Wan,Primary and below,14.1
+2024,K,Tsuen Wan,Lower secondary,13.1
+2024,K,Tsuen Wan,Upper secondary,34.5
+2024,K,Tsuen Wan,Post-secondary,38.3
+2024,K,Tsuen Wan,Post-secondary - non-degree,9.5
+2024,K,Tsuen Wan,Post-secondary - degree,28.8
+2024,L,Tuen Mun,Total,100
+2024,L,Tuen Mun,Primary and below,19.9
+2024,L,Tuen Mun,Lower secondary,16.5
+2024,L,Tuen Mun,Upper secondary,34.8
+2024,L,Tuen Mun,Post-secondary,28.7
+2024,L,Tuen Mun,Post-secondary - non-degree,8.8
+2024,L,Tuen Mun,Post-secondary - degree,19.9
+2024,M,Yuen Long,Total,100
+2024,M,Yuen Long,Primary and below,16.6
+2024,M,Yuen Long,Lower secondary,16.5
+2024,M,Yuen Long,Upper secondary,36.6
+2024,M,Yuen Long,Post-secondary,30.3
+2024,M,Yuen Long,Post-secondary - non-degree,9.5
+2024,M,Yuen Long,Post-secondary - degree,20.8
+2024,N,North,Total,100
+2024,N,North,Primary and below,19.5
+2024,N,North,Lower secondary,18.8
+2024,N,North,Upper secondary,34.3
+2024,N,North,Post-secondary,27.5
+2024,N,North,Post-secondary - non-degree,8.8
+2024,N,North,Post-secondary - degree,18.6
+2024,P,Tai Po,Total,100
+2024,P,Tai Po,Primary and below,17.7
+2024,P,Tai Po,Lower secondary,13.6
+2024,P,Tai Po,Upper secondary,33.5
+2024,P,Tai Po,Post-secondary,35.2
+2024,P,Tai Po,Post-secondary - non-degree,8.8
+2024,P,Tai Po,Post-secondary - degree,26.4
+2024,Q,Sai Kung,Total,100
+2024,Q,Sai Kung,Primary and below,12.9
+2024,Q,Sai Kung,Lower secondary,12.4
+2024,Q,Sai Kung,Upper secondary,31.6
+2024,Q,Sai Kung,Post-secondary,43.1
+2024,Q,Sai Kung,Post-secondary - non-degree,9.1
+2024,Q,Sai Kung,Post-secondary - degree,34
+2024,R,Sha Tin,Total,100
+2024,R,Sha Tin,Primary and below,16.7
+2024,R,Sha Tin,Lower secondary,13.6
+2024,R,Sha Tin,Upper secondary,32.9
+2024,R,Sha Tin,Post-secondary,36.8
+2024,R,Sha Tin,Post-secondary - non-degree,9.1
+2024,R,Sha Tin,Post-secondary - degree,27.6
+2024,S,Kwai Tsing,Total,100
+2024,S,Kwai Tsing,Primary and below,21.4
+2024,S,Kwai Tsing,Lower secondary,18.5
+2024,S,Kwai Tsing,Upper secondary,31.6
+2024,S,Kwai Tsing,Post-secondary,28.5
+2024,S,Kwai Tsing,Post-secondary - non-degree,9.2
+2024,S,Kwai Tsing,Post-secondary - degree,19.3
+2024,T,Islands,Total,100
+2024,T,Islands,Primary and below,13.6
+2024,T,Islands,Lower secondary,13
+2024,T,Islands,Upper secondary,31.9
+2024,T,Islands,Post-secondary,41.6
+2024,T,Islands,Post-secondary - non-degree,9.7
+2024,T,Islands,Post-secondary - degree,31.9
+2025,A,Central and Western,Total,100
+2025,A,Central and Western,Primary and below,8.5
+2025,A,Central and Western,Lower secondary,6.6
+2025,A,Central and Western,Upper secondary,27.7
+2025,A,Central and Western,Post-secondary,57.2
+2025,A,Central and Western,Post-secondary - non-degree,6.9
+2025,A,Central and Western,Post-secondary - degree,50.3
+2025,B,Wan Chai,Total,100
+2025,B,Wan Chai,Primary and below,6.1
+2025,B,Wan Chai,Lower secondary,7.1
+2025,B,Wan Chai,Upper secondary,31.8
+2025,B,Wan Chai,Post-secondary,55
+2025,B,Wan Chai,Post-secondary - non-degree,6.5
+2025,B,Wan Chai,Post-secondary - degree,48.4
+2025,C,Eastern,Total,100
+2025,C,Eastern,Primary and below,13.9
+2025,C,Eastern,Lower secondary,11.4
+2025,C,Eastern,Upper secondary,32.5
+2025,C,Eastern,Post-secondary,42.2
+2025,C,Eastern,Post-secondary - non-degree,8.4
+2025,C,Eastern,Post-secondary - degree,33.9
+2025,D,Southern,Total,100
+2025,D,Southern,Primary and below,16.6
+2025,D,Southern,Lower secondary,10.4
+2025,D,Southern,Upper secondary,31.8
+2025,D,Southern,Post-secondary,41.2
+2025,D,Southern,Post-secondary - non-degree,8.7
+2025,D,Southern,Post-secondary - degree,32.4
+2025,E,Yau Tsim Mong,Total,100
+2025,E,Yau Tsim Mong,Primary and below,11.5
+2025,E,Yau Tsim Mong,Lower secondary,12
+2025,E,Yau Tsim Mong,Upper secondary,32.2
+2025,E,Yau Tsim Mong,Post-secondary,44.2
+2025,E,Yau Tsim Mong,Post-secondary - non-degree,7.7
+2025,E,Yau Tsim Mong,Post-secondary - degree,36.5
+2025,F,Sham Shui Po,Total,100
+2025,F,Sham Shui Po,Primary and below,16.1
+2025,F,Sham Shui Po,Lower secondary,15.9
+2025,F,Sham Shui Po,Upper secondary,32.4
+2025,F,Sham Shui Po,Post-secondary,35.6
+2025,F,Sham Shui Po,Post-secondary - non-degree,9
+2025,F,Sham Shui Po,Post-secondary - degree,26.6
+2025,G,Kowloon City,Total,100
+2025,G,Kowloon City,Primary and below,11.9
+2025,G,Kowloon City,Lower secondary,12.2
+2025,G,Kowloon City,Upper secondary,31.6
+2025,G,Kowloon City,Post-secondary,44.3
+2025,G,Kowloon City,Post-secondary - non-degree,7.7
+2025,G,Kowloon City,Post-secondary - degree,36.6
+2025,H,Wong Tai Sin,Total,100
+2025,H,Wong Tai Sin,Primary and below,21.5
+2025,H,Wong Tai Sin,Lower secondary,16.5
+2025,H,Wong Tai Sin,Upper secondary,34.1
+2025,H,Wong Tai Sin,Post-secondary,27.8
+2025,H,Wong Tai Sin,Post-secondary - non-degree,8.8
+2025,H,Wong Tai Sin,Post-secondary - degree,19.1
+2025,J,Kwun Tong,Total,100
+2025,J,Kwun Tong,Primary and below,20.4
+2025,J,Kwun Tong,Lower secondary,18.3
+2025,J,Kwun Tong,Upper secondary,32.5
+2025,J,Kwun Tong,Post-secondary,28.9
+2025,J,Kwun Tong,Post-secondary - non-degree,9.3
+2025,J,Kwun Tong,Post-secondary - degree,19.5
+2025,K,Tsuen Wan,Total,100
+2025,K,Tsuen Wan,Primary and below,13.7
+2025,K,Tsuen Wan,Lower secondary,13
+2025,K,Tsuen Wan,Upper secondary,34.4
+2025,K,Tsuen Wan,Post-secondary,39
+2025,K,Tsuen Wan,Post-secondary - non-degree,10.1
+2025,K,Tsuen Wan,Post-secondary - degree,28.8
+2025,L,Tuen Mun,Total,100
+2025,L,Tuen Mun,Primary and below,19.5
+2025,L,Tuen Mun,Lower secondary,17.8
+2025,L,Tuen Mun,Upper secondary,33.2
+2025,L,Tuen Mun,Post-secondary,29.5
+2025,L,Tuen Mun,Post-secondary - non-degree,8.8
+2025,L,Tuen Mun,Post-secondary - degree,20.7
+2025,M,Yuen Long,Total,100
+2025,M,Yuen Long,Primary and below,15.8
+2025,M,Yuen Long,Lower secondary,16.8
+2025,M,Yuen Long,Upper secondary,37.3
+2025,M,Yuen Long,Post-secondary,30.1
+2025,M,Yuen Long,Post-secondary - non-degree,8.9
+2025,M,Yuen Long,Post-secondary - degree,21.2
+2025,N,North,Total,100
+2025,N,North,Primary and below,18.2
+2025,N,North,Lower secondary,17.2
+2025,N,North,Upper secondary,36.1
+2025,N,North,Post-secondary,28.5
+2025,N,North,Post-secondary - non-degree,9.3
+2025,N,North,Post-secondary - degree,19.2
+2025,P,Tai Po,Total,100
+2025,P,Tai Po,Primary and below,17.6
+2025,P,Tai Po,Lower secondary,13.4
+2025,P,Tai Po,Upper secondary,33.8
+2025,P,Tai Po,Post-secondary,35.2
+2025,P,Tai Po,Post-secondary - non-degree,9
+2025,P,Tai Po,Post-secondary - degree,26.2
+2025,Q,Sai Kung,Total,100
+2025,Q,Sai Kung,Primary and below,13.1
+2025,Q,Sai Kung,Lower secondary,11.3
+2025,Q,Sai Kung,Upper secondary,32.5
+2025,Q,Sai Kung,Post-secondary,43.1
+2025,Q,Sai Kung,Post-secondary - non-degree,9.7
+2025,Q,Sai Kung,Post-secondary - degree,33.4
+2025,R,Sha Tin,Total,100
+2025,R,Sha Tin,Primary and below,15.9
+2025,R,Sha Tin,Lower secondary,14.1
+2025,R,Sha Tin,Upper secondary,32.3
+2025,R,Sha Tin,Post-secondary,37.7
+2025,R,Sha Tin,Post-secondary - non-degree,8.3
+2025,R,Sha Tin,Post-secondary - degree,29.4
+2025,S,Kwai Tsing,Total,100
+2025,S,Kwai Tsing,Primary and below,21
+2025,S,Kwai Tsing,Lower secondary,18.6
+2025,S,Kwai Tsing,Upper secondary,32.8
+2025,S,Kwai Tsing,Post-secondary,27.5
+2025,S,Kwai Tsing,Post-secondary - non-degree,9
+2025,S,Kwai Tsing,Post-secondary - degree,18.5
+2025,T,Islands,Total,100
+2025,T,Islands,Primary and below,14.1
+2025,T,Islands,Lower secondary,11.7
+2025,T,Islands,Upper secondary,33.4
+2025,T,Islands,Post-secondary,40.8
+2025,T,Islands,Post-secondary - non-degree,9.4
+2025,T,Islands,Post-secondary - degree,31.4

@@ -1,0 +1,46 @@
+# Deploy on Vercel (automatic daily scraping + Telegram alerts)
+
+## How it runs
+| When (HKT) | Vercel cron | What happens |
+|---|---|---|
+| ~03:00–03:40 | `/api/cron/scrape/<site>` (one per site) | Scrapes one site (each call < 5 min), stores it in Neon Postgres, sends Telegram alerts on problems |
+| ~05:00 | `/api/cron/finalize` | De-duplicates, marks "new in 24h", rebuilds District_Profile, writes the Backend tabs, re-scores the Finder, sends a daily summary |
+| any time | `/api/rescore?key=…` (the Finder's **Recalculate** link) | Re-scores the Finder from the current inputs |
+
+On the free Hobby plan, cron jobs run **once a day** (**TO VERIFY**: sources disagree on whether Hobby allows 2 or 100 cron jobs per project. If Vercel rejects the 10 crons in `vercel.json`, keep only `/api/cron/finalize`, and call each `/api/cron/scrape/<site>?key=<ADMIN_KEY>` from a free external scheduler such as cron-job.org), and each run can start up to about an hour after its scheduled time. That's why the scrapes and the finalize step are two hours apart. A function call can run for up to 300 s.
+
+## What the Telegram alerts tell you
+- ⛔ **Site blocked us** (CAPTCHA page, 403 or 429): the scraper **skips** that site for the day and sends you its link, so you can browse it yourself. It never tries to solve or get around a CAPTCHA. If a site keeps blocking, drop it or ask the site for permission or a feed.
+- ❌ **Scrape failed** (network, timeout, crash).
+- ⚠️ **0 listings** or **far fewer than usual**: the site's layout probably changed. Run the probe for that site.
+- 🏠 **Daily summary**: listings per site, active listings, new in 24h, and the Finder's top areas.
+
+## Setup (about 20 minutes, once)
+1. **Code on GitHub.** Connect GitHub to Claude with this link: https://claude.ai/customize/connectors?auth_start=github . Then create an empty **private** repo, and Claude pushes this project to it. Or upload the files yourself.
+2. **Vercel → Add New → Project → Import** that repo. The framework preset is "Other", with no build command.
+3. **Database:** in the Vercel project, go to Storage → Create → **Neon** (free). This adds `DATABASE_URL` automatically.
+4. **Telegram bot:** in Telegram, message **@BotFather** → `/newbot` → copy the token. Send your new bot any message, then open
+   `https://api.telegram.org/bot<TOKEN>/getUpdates` and copy `"chat":{"id": …}`.
+5. **Environment variables** (Project → Settings → Environment Variables):
+
+   | Name | Value |
+   |---|---|
+   | `GOOGLE_SERVICE_ACCOUNT_JSON` | the whole service-account key JSON (share the sheet with its `client_email` as Editor) |
+   | `SHEET_ID` | `1HaD1TKymcWaBkZpvP46HO8Ay1DHqHIKWZc_0euifz0I` |
+   | `CRON_SECRET` | any long random string. Vercel sends it with each cron call |
+   | `ADMIN_KEY` | another long random string, for the admin links below |
+   | `RESCORE_KEY` | another random string, for the Finder's Recalculate link |
+   | `TELEGRAM_BOT_TOKEN` / `TELEGRAM_CHAT_ID` | from step 4 |
+   | `SCRAPER_UA` | `HKHomeFinderBot/0.1 (contact: your@email)` |
+
+6. **Redeploy**, then open these links in your browser, in order:
+   - `https://<app>.vercel.app/api/admin/telegram-test?key=<ADMIN_KEY>`: you should get a Telegram message.
+   - `https://<app>.vercel.app/api/admin/setup?key=<ADMIN_KEY>`: imports the 5,305 copied listings and fills the Backend tabs and Finder (about 1–2 min).
+   - `https://<app>.vercel.app/api/admin/probe?key=<ADMIN_KEY>&site=ricacorp` (then `28hse`, `centaline`, `spacious`, `squarefoot`, `youhouse`, and for reference `midland`, `uhomes`, `flatio`). This shows what Vercel's network sees for each site.
+7. For each site whose probe says **GO**, set `verified: true` in `src/sites/sites.js` and push. Only verified sites are scraped. Send Claude the probe output for any site that says NO CARDS, and Claude will fix its settings.
+8. In the Finder, put the Recalculate link in **D19**: `https://<app>.vercel.app/api/rescore?key=<RESCORE_KEY>`. The B19 checkbox only works with the local setup (`SETUP.md`).
+
+## Known limits
+- Sites marked `mode: 'browser'` (Midland, uhomes and Flatio are guesses) need a headless browser, and this setup doesn't run one. They're skipped with an info alert. If the probe shows they work as plain HTML, switch them to `mode: 'html'`.
+- Vercel runs from datacenter IP addresses, which some property sites block. Those sites show up as ⛔ alerts. Running the local version from your own machine is the fallback (see `SETUP.md`).
+- Anyone with access to the sheet can see the Recalculate key. It can only trigger a re-score.

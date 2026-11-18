@@ -1,0 +1,6 @@
+data/raw/
+data/homefinder.db*
+backups/
+logs/
+out/
+test/fixtures/

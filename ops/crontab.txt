@@ -1,0 +1,9 @@
+# HK Home Finder schedule (server clock set to Asia/Hong_Kong, or keep CRON_TZ line if your cron supports it)
+CRON_TZ=Asia/Hong_Kong
+SHELL=/bin/bash
+# Daily scrape + backend + finder refresh at 06:00 HKT
+0 6 * * *  cd $HOME/hk-home-finder && /usr/bin/env node --env-file=.env src/jobs/daily.js >> logs/daily.log 2>&1
+# Finder "Run" checkbox poller, every minute (one cheap Sheets read when nothing is ticked)
+* * * * *  cd $HOME/hk-home-finder && /usr/bin/env node --env-file=.env src/jobs/rescore.js --poll >> logs/rescore.log 2>&1
+# Nightly SQLite backup at 03:00 HKT
+0 3 * * *  cd $HOME/hk-home-finder && set -a && . ./.env && set +a && bash ops/backup.sh >> logs/backup.log 2>&1
