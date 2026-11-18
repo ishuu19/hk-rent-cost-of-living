@@ -73,7 +73,7 @@ export async function finalize() {
   const profiles = buildProfiles(tables, reps);
   await publishBackend({ rows: active, profiles, gaz });
   const runs = await pg.runsFor(runId);
-  if (runs.length) await appendRows('Run_Log', runs.map(r => [r.run_id, r.site, r.status, r.pages, r.cards, '', '', '', active.filter(a => a.is_new_24h && a.source === sourceKey(r.site)).length, SITES.find(s => s.name === r.site)?.verified ? 'yes' : 'no', r.errors || '', '']));
+  if (runs.length) await appendRows('Run_Log', runs.map(r => [r.run_id, r.site, r.status, r.pages, r.cards, '', '', '', active.filter(a => a.is_new_24h && a.source === sourceKey(r.site)).length, SITES.find(s => r.site === s.name || r.site.startsWith(s.name + ' '))?.verified ? 'yes' : 'no', r.errors || '', '']));
   const result = await rescoreFinder({ force: true, now, cache: { gaz, profiles, listings: reps } });
   const newCount = active.filter(a => a.is_new_24h).length;
   await notify(`🏠 <b>HK Home Finder daily run</b> (${runId})\n` +
