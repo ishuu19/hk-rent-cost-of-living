@@ -75,7 +75,7 @@ export function parseBedrooms({ value, url, title } = {}) {
   if (m) return { beds: Number(m[1]), source: 'url' };
   if (/\bstudio\b/i.test(slug)) return { beds: 0, source: 'url' };
   const t = String(title || '');
-  m = t.match(/(\d)\s*[- ]?(?:bed(?:room)?s?|br\b|房)/i);
+  m = t.match(/(\d)\s*[- ]?(?:bed(?:room)?s?|br\b|房)/i) || t.match(/(\d)\s*Rooms?\s*\d*\s*Living/i);
   if (m) return { beds: Number(m[1]), source: 'title' };
   if (/studio|開放式/i.test(t)) return { beds: 0, source: 'title' };
   return { beds: null, source: null };
@@ -106,6 +106,8 @@ export function parsePosted(input, ref = new Date()) {
     const hasTime = m[4] != null && !(m[4] === '00' && m[5] === '00');
     return { at: `${m[1]}-${m[2]}-${m[3]} ${hasTime ? `${m[4]}:${m[5]}` : '12:00'}`, precision: hasTime ? 'minute' : 'day' };
   }
+  m = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);   // dd/mm/yyyy (Ricacorp "Advertisement Date")
+  if (m) return { at: `${m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')} 12:00`, precision: 'day' };
   m = s.match(/^(\d+)\s*(minute|min|hour|hr|day|week|month)s?/i);
   if (m) {
     const n = Number(m[1]);

@@ -70,7 +70,7 @@ export async function runSite(site, { maxPages = CONFIG.maxPagesPerSite, now = n
   const all = new Map();
   let pages = 0, complete = false, error = null;
   try {
-    for (let p = 1; p <= maxPages; p++) {
+    for (let p = 1; p <= (site.maxPages || maxPages); p++) {
       const url = site.listUrl(p);
       if (!url) { complete = all.size > 0; break; }
       const res = site.mode === 'browser' ? await fetchWithBrowser(url) : await politeGet(url);
@@ -82,6 +82,7 @@ export async function runSite(site, { maxPages = CONFIG.maxPagesPerSite, now = n
       for (const c of cards) {
         if (site.idFrom && c.url && !c.siteId) c.siteId = site.idFrom(c.url);
         if (site.section) c.section = site.section;
+        if (site.cleanTitle && c.title) c.title = site.cleanTitle(c.title);
         c.scrapedAt = now.toISOString();
         const key = c.url || `${c.siteId}`;
         if (!all.has(key)) { all.set(key, c); fresh++; }

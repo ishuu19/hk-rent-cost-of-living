@@ -96,3 +96,14 @@ test('over-budget fallback stays close to budget', async () => {
   const maxRent = Math.max(...r.areas.flatMap(a => a.listings.map(l => l.rent_hkd)));
   assert.ok(maxRent <= 3000 * 3, `max rent ${maxRent} should stay within 3x budget`);
 });
+
+test('Ricacorp card text: room count, ad date, title cleanup, area', async () => {
+  const { SITES } = await import('../src/sites/sites.js');
+  const rica = SITES.find(s => s.key === 'ricacorp');
+  const text = 'OCEAN PRIDE PHASE 3 - Tower 81Rooms1Living Room(s) Very High Floor Zone Flat CLive ChatBuilding Age8 YearsSaleable391sq.ft.@ $61Advertisment Date18/11/2026|Property No. CI95000365 $24,000';
+  assert.equal(rica.cleanTitle(text), 'OCEAN PRIDE PHASE 3 - Tower 8');
+  assert.equal(parseBedrooms({ title: text }).beds, 1);
+  assert.deepEqual(parsePosted('18/11/2026'), { at: '2026-11-18 12:00', precision: 'day' });
+  assert.equal(parseArea({ text }).est, 391);
+  assert.equal(rica.idFrom('https://www.ricacorp.com/en-hk/property/detail/tsuen-wan-west-hma-ocean-pride-phase-3-tower-8-ci95000365-5-en'), 'CI95000365');
+});

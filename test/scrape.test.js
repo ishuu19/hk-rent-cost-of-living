@@ -69,5 +69,5 @@ test('scrapeOne: stores listings, survives read-only raw dir, alerts on block an
   assert.match(sent.join('\n'), /returned 0 listings/);
 
   assert.match((await scrapeOne('28hse')).skipped, /blocked/);       // blocked sites are never requested
-  assert.match((await scrapeOne('ricacorp')).skipped, /unverified/); // unverified + not forced
+  assert.match((await scrapeOne('youhouse')).skipped, /unverified/); // unverified + not forced
 });

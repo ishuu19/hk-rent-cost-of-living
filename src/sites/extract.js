@@ -126,7 +126,9 @@ export function anchorCards(html, { origin, source, detailRe }) {
     const rent = (text.match(/(?:HK)?\$\s?(\d[\d,]{3,}|\d+(?:\.\d)?k)/i) || [])[0];
     out.set(url, {
       source, url, title: $(a).attr('title') || $(a).text().replace(/\s+/g, ' ').trim().slice(0, 150) || text.slice(0, 120),
-      rent, areaText: text, posted: (text.match(/\d+\s*(?:minute|min|hour|day|week)s?\s*ago|\d{4}-\d{2}-\d{2}/i) || [])[0] || null,
+      rent, areaText: text,
+      posted: (text.match(/Advertis(?:e)?ment Date\s*(\d{1,2}\/\d{1,2}\/\d{4})/i) || [])[1]
+        || (text.match(/\d+\s*(?:minute|min|hour|day|week)s?\s*ago|\d{4}-\d{2}-\d{2}/i) || [])[0] || null,
       cardText: text.slice(0, 400),
     });
   });
