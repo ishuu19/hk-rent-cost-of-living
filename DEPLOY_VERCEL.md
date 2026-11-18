@@ -15,7 +15,7 @@ On the free Hobby plan, cron jobs run **once a day** (**TO VERIFY**: sources dis
 | Midland | **on** | Public JSON search feed behind midland.com.hk/en/list/rent, using the guest token in its own page (the method that worked in `hk-rent-cost-of-living`). Gives lat/lon and an update date. |
 | Centaline | **on** | The normal list page per neighbourhood (149 neighbourhoods, newest 24 each). Never `/centanetapi/api/` (disallowed by robots.txt). |
 | Ricacorp, YouHouse | off until probed | Run `/api/admin/probe` and set `verified: true` if it says GO |
-| 28Hse, Squarefoot, Spacious | **not requested** | They refuse automated requests (28Hse returns 403, the other two show a Cloudflare check). The scraper doesn't work around this. |
+| 28Hse, Squarefoot, Spacious | **you collect them** | They refuse automated requests (28Hse returns 403, the other two show a Cloudflare check), so the scraper never requests them. Instead, open `https://<app>.vercel.app/collect.html`, install the **Send to Finder** bookmark once, browse those sites yourself, and click the bookmark on each results page. It sends the cards on your screen to Neon, and they flow into the Backend and Finder like any other source. |
 | uhomes, Flatio | not on Vercel | Need a headless browser |
 
 ## What the Telegram alerts tell you
@@ -39,6 +39,7 @@ On the free Hobby plan, cron jobs run **once a day** (**TO VERIFY**: sources dis
    | `CRON_SECRET` | any long random string. Vercel sends it with each cron call |
    | `ADMIN_KEY` | another long random string, for the admin links below |
    | `RESCORE_KEY` | another random string, for the Finder's Recalculate link |
+   | `INGEST_KEY` | another random string; you enter it once on `/collect.html` for the Send to Finder bookmark |
    | `TELEGRAM_BOT_TOKEN` / `TELEGRAM_CHAT_ID` | from step 4 |
    | `SCRAPER_UA` | `HKHomeFinderBot/0.1 (contact: your@email)` |
 

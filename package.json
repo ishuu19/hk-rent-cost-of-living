@@ -26,6 +26,7 @@
     "google-auth-library": "^11.3.4"
   },
   "devDependencies": {
-    "@electric-sql/pglite": "^0.5.16"
+    "@electric-sql/pglite": "^0.5.16",
+    "linkedom": "^0.18.15"
   }
 }

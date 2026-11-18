@@ -78,7 +78,7 @@ export async function finalize() {
   const newCount = active.filter(a => a.is_new_24h).length;
   await notify(`🏠 <b>HK Home Finder daily run</b> (${runId})\n` +
     `${runs.map(r => `${r.status === 'ok' ? '✅' : r.status === 'failed' ? '❌' : '⚠️'} ${esc(r.site)}: ${r.cards} listings`).join('\n') || 'No site scraped today.'}\n` +
-    `Not requested (they block automated access): ${SITES.filter(s => s.blocked).map(s => esc(s.name)).join(', ')}\n` +
+    `Collect by hand with the Send to Finder bookmark (they block automated access): ${SITES.filter(s => s.blocked).map(s => esc(s.name)).join(', ')}\n` +
     `Active listings: ${active.length} · new in 24h: ${newCount}\nFinder top areas: ${result.areas.map(a => esc(a.district)).join(', ')}`);
   return { active: active.length, representatives: reps.length, ...stats, newCount, retired, runs: runs.length };
 }
@@ -102,4 +102,38 @@ export async function setup() {
   await publishStatic(gaz);
   const f = await finalize();
   return { imported: s, ...f };
+}
+
+const INGEST_HOSTS = { '28hse.com': '28Hse', 'squarefoot.com.hk': 'Squarefoot', 'spacious.hk': 'Spacious' };
+
+/** Listings sent from the user's own browser by the "Send to Finder" bookmark (public/bookmarklet.js). */
+export async function ingestCards(payload) {
+  const site = String(payload.site || '').replace(/^www\./, '');
+  const source = INGEST_HOSTS[site];
+  if (!source) throw new Error(`site not accepted: ${site}`);
+  const cards = Array.isArray(payload.cards) ? payload.cards.slice(0, 200) : [];
+  const at = payload.at && !Number.isNaN(Date.parse(payload.at)) ? new Date(payload.at) : new Date();
+  const clean = [];
+  for (const c of cards) {
+    let host = '';
+    try { host = new URL(c.url).hostname.replace(/^www\./, ''); } catch { continue; }
+    if (host !== site) continue;                                   // only listings from the page's own site
+    clean.push({
+      source: c.source === 'Spacious' ? 'Spacious' : source, siteId: String(c.siteId || '').replace(/\D/g, '') || undefined,
+      url: c.url, title: String(c.title || '').slice(0, 180), rent: String(c.rent || ''), saleable: c.saleable || null,
+      bedrooms: c.bedrooms === '' ? null : c.bedrooms, neighbourhood: String(c.neighbourhood || '').slice(0, 80) || null,
+      posted: String(c.posted || '').replace(/^(\d{4}-\d{2}-\d{2}) (\d{2}:\d{2}):\d{2} \+0800$/, '$1 $2'), section: c.section || '',
+      areaText: String(c.areaText || '').slice(0, 600), scrapedAt: at.toISOString(),
+    });
+  }
+  await pg.migrate();
+  const { gaz } = await loadReference('sheet');
+  const rows = normalizeAll(clean, gaz, at);
+  const stats = rows.length ? await pg.upsertListings(rows) : { inserted: 0, updated: 0 };
+  const runId = today(at);
+  await pg.logRun({ run_id: runId, site: `${source} (browser)`, started_at: toHKTString(at), finished_at: toHKTString(new Date()),
+    status: rows.length ? 'ok' : 'empty', pages: 1, cards: rows.length, errors: null });
+  const win = at.getTime() - 24 * 3600e3;
+  const newIn24h = rows.filter(r => r.posted_at && new Date(r.posted_at.replace(' ', 'T') + ':00+08:00').getTime() > win).length;
+  return { received: cards.length, kept: rows.length, ...stats, withDistrict: rows.filter(r => r.district).length, newIn24h };
 }

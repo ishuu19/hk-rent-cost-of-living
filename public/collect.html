@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home Finder – collect listings</title>
+<style>
+  body { font-family: Arial, sans-serif; max-width: 760px; margin: 32px auto; padding: 0 16px; color: #222; line-height: 1.5; }
+  h1 { font-size: 22px; } h2 { font-size: 16px; margin-top: 28px; }
+  .btn { display: inline-block; padding: 8px 14px; margin: 4px 6px 4px 0; border-radius: 6px; background: #1f5fbf; color: #fff; text-decoration: none; }
+  .bm { display: inline-block; padding: 8px 14px; border: 2px dashed #1f5fbf; border-radius: 6px; color: #1f5fbf; font-weight: bold; text-decoration: none; cursor: grab; }
+  .box { padding: 12px 14px; border-radius: 6px; background: #f3f6fb; margin: 12px 0; }
+  .ok { background: #e7f6ea; } .err { background: #fdecea; }
+  input { padding: 6px; width: 320px; } small { color: #666; }
+</style>
+</head>
+<body>
+<h1>Home Finder: collect listings while you browse</h1>
+<div id="result" class="box" style="display:none"></div>
+
+<h2>1. One-time setup</h2>
+<p>Drag this button to your bookmarks bar:&nbsp; <a id="bm" class="bm" href="#">Send to Finder</a></p>
+<p>Collect key: <input id="key" type="password" placeholder="INGEST_KEY from your Vercel settings">
+  <button id="save">Save</button> <small id="keystate"></small></p>
+
+<h2>2. Each day</h2>
+<p>Open a list and browse it as you normally would. On each results page you want, click <b>Send to Finder</b> in your bookmarks bar.</p>
+<p>
+  <a class="btn" target="_blank" rel="noopener" href="https://www.28hse.com/en/rent/a1">28Hse · HK Island</a>
+  <a class="btn" target="_blank" rel="noopener" href="https://www.28hse.com/en/rent/a2">28Hse · Kowloon</a>
+  <a class="btn" target="_blank" rel="noopener" href="https://www.28hse.com/en/rent/a3">28Hse · New Territories</a>
+  <a class="btn" target="_blank" rel="noopener" href="https://www.28hse.com/en/rent/apartment/housetype-subdivided_room">28Hse · Rooms</a>
+  <a class="btn" target="_blank" rel="noopener" href="https://www.28hse.com/en/rent/apartment/housetype-share_rental">28Hse · Shares</a>
+  <a class="btn" target="_blank" rel="noopener" href="https://www.squarefoot.com.hk/en/rent/apartment">Squarefoot</a>
+  <a class="btn" target="_blank" rel="noopener" href="https://www.spacious.hk/en/hong-kong/for-rent">Spacious</a>
+</p>
+<p><small>The bookmark only copies the cards on the page you are looking at. It doesn't open other pages or run in the background.
+New listings show up in the Finder after the next daily run, or right away when you open the Recalculate link.</small></p>
+
+<script>
+const KEY = 'hkhf_ingest_key';
+const $ = id => document.getElementById(id);
+function keyState() { $('keystate').textContent = localStorage.getItem(KEY) ? 'saved on this browser' : 'not saved yet'; }
+$('save').onclick = () => { localStorage.setItem(KEY, $('key').value.trim()); $('key').value = ''; keyState(); };
+keyState();
+
+// Build the bookmark from /bookmarklet.js with this site's address filled in.
+fetch('/bookmarklet.js').then(r => r.text()).then(src => {
+  const code = src.replace(/__ORIGIN__/g, location.origin).replace(/^\s*\/\/.*$/gm, '');
+  $('bm').href = 'javascript:' + encodeURIComponent('(function(){' + code + '})()');
+});
+
+// Receive cards sent by the bookmark.
+(async () => {
+  const m = location.hash.match(/^#d=(.+)$/);
+  if (!m) return;
+  history.replaceState(null, '', location.pathname);
+  const box = $('result'); box.style.display = 'block'; box.textContent = 'Saving…';
+  let payload;
+  try { payload = JSON.parse(decodeURIComponent(m[1])); } catch { box.className = 'box err'; box.textContent = 'Could not read the data from the bookmark.'; return; }
+  const key = localStorage.getItem(KEY);
+  if (!key) { box.className = 'box err'; box.textContent = 'Save your collect key first (step 1), then click the bookmark again.'; return; }
+  try {
+    const r = await fetch('/api/ingest', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ key, ...payload }) });
+    const j = await r.json();
+    if (!r.ok) throw new Error(j.error || r.status);
+    box.className = 'box ok';
+    box.innerHTML = `<b>${j.received}</b> cards from ${payload.site}: <b>${j.inserted}</b> new, ${j.updated} already known, ${j.withDistrict} matched to a district.` +
+      (j.newIn24h ? ` ${j.newIn24h} posted in the last 24 hours.` : '') + ' You can close this tab.';
+  } catch (e) { box.className = 'box err'; box.textContent = 'Saving failed: ' + e.message; }
+})();
+</script>
+</body>
+</html>
