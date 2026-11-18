@@ -25,7 +25,7 @@ test('extension falls back to listing links + HK$ when the card class changes', 
 });
 
 const detectSrc = fs.readFileSync('extension/detect.js', 'utf8');
-const D = new Function(`${detectSrc}; return { hkhfDetectTables, hkhfFindNext, hkhfFindTableAgain, hkhfSelectorFor, hkhfClickNext };`)();
+const D = new Function(`${detectSrc}; return { hkhfDetectTables, hkhfFindNext, hkhfFindTableAgain, hkhfSelectorFor, hkhfClickNext, hkhfGoNext };`)();
 
 test('table detection finds the 24 listing cards on a real saved Centaline page', () => {
   const { document } = parseHTML(fs.readFileSync('test/fixtures/centaline/list-page.html', 'utf8'));
@@ -63,4 +63,23 @@ test('selected Next button is found again and clicked', () => {
   btn.setAttribute('disabled', ''); btn.disabled = true;
   assert.equal(D.hkhfClickNext(document, new URL('https://example.com/'), sel), false);   // last page: disabled Next
   delete globalThis.document;
+});
+
+test('Next clicks the page control (keeps filters) instead of jumping to its href', () => {
+  const { document } = parseHTML('<html><body><ul class="r"><li>a</li><li>b</li><li>c</li></ul><a class="nx" href="/en/rent/a1/page-2">Next</a></body></html>');
+  const a = document.querySelector('.nx'); let clicked = 0; a.click = () => { clicked++; };
+  globalThis.location = { assign: () => { throw new Error('should click, not navigate'); } };
+  assert.equal(D.hkhfGoNext(document, new URL('https://www.28hse.com/en/rent/apartment?price=5000')), true);
+  assert.equal(clicked, 1);
+  delete globalThis.location;
+});
+
+test('28Hse fallback keeps the current URL and filters: /page-N+1', () => {
+  const { document } = parseHTML('<html><body><p>no pager</p></body></html>');
+  let went = ''; globalThis.location = { assign: u => { went = u; } };
+  D.hkhfGoNext(document, new URL('https://www.28hse.com/en/rent/apartment/page-3?sortBy=new'));
+  assert.equal(went, 'https://www.28hse.com/en/rent/apartment/page-4?sortBy=new');
+  D.hkhfGoNext(document, new URL('https://www.28hse.com/en/rent/apartment'));
+  assert.equal(went, 'https://www.28hse.com/en/rent/apartment/page-2');
+  delete globalThis.location;
 });

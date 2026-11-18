@@ -218,7 +218,12 @@ async function nextExists() {
     const s = await chrome.storage.sync.get('autoSendPages');
     $('auto').checked = !!s.autoSendPages;
     await load(true);
-    if (NO_AUTO.test(site)) { $('crawl').disabled = true; $('crawl').title = 'Off on this site: it blocks automated browsing. Use Next page →.'; $('delay').disabled = $('maxPages').disabled = true; }
+    if (NO_AUTO.test(site)) {
+      $('crawl').disabled = true; $('delay').disabled = $('maxPages').disabled = true;
+      $('crawl').title = 'Off on this site: it blocks automated browsing.';
+      $('note').style.display = '';
+      $('note').innerHTML = `<b>Auto-crawl is off on ${site}</b> because the site blocks automated browsing. Use <b>Next page →</b> (one click per page) and tick <b>send each page</b>: every page you move to is added and sent. Your filters on the page are kept.`;
+    }
     status(tables.length ? `Found ${tables.length} table${tables.length === 1 ? '' : 's'}. ${RENTAL.test(site) ? 'The first one is listings for Home Finder.' : ''}` : 'No repeated data found on this page.');
     if ($('auto').checked && chosen && chosen.kind === 'listings') await sendListings(true);
   } catch (e) { status(`Can't read this tab: ${e.message}`, 'err'); }

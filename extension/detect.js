@@ -105,10 +105,21 @@ function hkhfFindNext(doc, loc) {
 /** Called by the window when YOU press "Next page": follows the next link once. */
 function hkhfGoNext(doc, loc) {
   const n = hkhfFindNext(doc, loc);
-  if (!n) return false;
-  if (n.href) { location.assign(n.href); return true; }
-  const el = [...doc.querySelectorAll('a, button')].find(e => (e.innerText || '').trim().slice(0, 30) === n.text);
-  if (el) { el.click(); return true; }
+  if (n) {
+    // Prefer clicking the real control so the site keeps your current filters.
+    const el = (n.href && [...doc.querySelectorAll('a[href]')].find(a => new URL(a.getAttribute('href'), loc.href).href === n.href))
+      || [...doc.querySelectorAll('a, button')].find(e => (e.innerText || e.textContent || '').trim().slice(0, 30) === n.text);
+    if (el) { el.click(); return true; }
+    if (n.href) { location.assign(n.href); return true; }
+  }
+  // 28Hse / Squarefoot list URLs: same URL (with your filters) + /page-N
+  const host = loc.hostname.replace(/^www\./, '');
+  if (host === '28hse.com' || host === 'squarefoot.com.hk') {
+    const m = loc.pathname.match(/\/page-(\d+)\/?$/);
+    const path = m ? loc.pathname.replace(/\/page-\d+\/?$/, `/page-${Number(m[1]) + 1}`) : loc.pathname.replace(/\/$/, '') + '/page-2';
+    location.assign(loc.origin + path + loc.search);
+    return true;
+  }
   return false;
 }
 
@@ -159,8 +170,7 @@ function hkhfClickNext(doc, loc, picked) {
     const els = [...doc.querySelectorAll(picked.css)].filter(e => !e.disabled && e.getAttribute('aria-disabled') !== 'true' && !/disabled/.test(e.className));
     const el = els.find(e => (e.innerText || e.textContent || '').trim().slice(0, 40) === picked.text) || (els.length === 1 ? els[0] : null);
     if (!el) return false;
-    const href = el.tagName === 'A' && el.getAttribute('href');
-    if (href && !href.startsWith('javascript') && !href.startsWith('#')) location.assign(new URL(href, loc.href).href); else el.click();
+    el.click();               // the site's own click handler keeps your filters
     return true;
   }
   return hkhfGoNext(doc, loc);
