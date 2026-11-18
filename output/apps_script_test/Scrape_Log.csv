@@ -1,0 +1,6 @@
+﻿time_hkt,step,message
+2026-11-13 11:35,start,Refresh started: 67 Midland areas + 149 Centaline neighbourhoods
+2026-11-13 11:39,progress,"59/216 tasks done, will continue in the next run"
+2026-11-13 11:44,progress,"127/216 tasks done, will continue in the next run"
+2026-11-13 11:48,progress,"203/216 tasks done, will continue in the next run"
+2026-11-13 11:49,done,"Saved 17205 listings (Midland 14579, Centaline 2626). Removed 0 unusable rows (rent or size out of range). Errors: 0. Minutes taken: 14"

@@ -1,0 +1,45 @@
+{
+  "spreadsheetId": "1FejnH5Fh_qFlCPnHibU672UZTpaDCu-eQszo_W1z5qM",
+  "status": "COMPLETE",
+  "completed_full": {
+    "Food_Basket_Markets_Visited": {
+      "rows": 54,
+      "status": "OK"
+    },
+    "Rent_To_Income_By_District": {
+      "rows": 89,
+      "status": "OK"
+    },
+    "Living_Quarters_By_District": {
+      "rows": 811,
+      "status": "OK"
+    },
+    "Household_Income_Size_By_District": {
+      "rows": 793,
+      "status": "OK"
+    },
+    "Education_SecondaryPlus_By_District": {
+      "rows": 1783,
+      "status": "OK"
+    },
+    "Education_Attainment_By_District": {
+      "rows": 2773,
+      "status": "OK"
+    },
+    "Housing_Tenure_By_District": {
+      "rows": 1585,
+      "status": "OK"
+    }
+  },
+  "skipped_already_done": {
+    "Food_Basket_By_District": "complete — DO NOT reupload",
+    "Education_Index_By_District": "already uploaded — DO NOT reupload"
+  },
+  "partial": {},
+  "not_started": [],
+  "handoff": {
+    "gaps_log": "UPDATED",
+    "project_log_step11": "APPENDED",
+    "progress_file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_upload_progress.json"
+  }
+}

@@ -1,0 +1,25 @@
+24
+CEN-CZE092 ~ Tuen Mun San Hui ~ Mount Regency ~ 14000.0 ~ 412.0 ~ saleable ~ 2 ~ Rush to sell, Balcony, Directors' Choice
+CEN-AUY391 ~ Tai Wai ~ The Pavilia Farm・Phase 3・Tower 8 (8B) ~ 28000.0 ~ 472.0 ~ saleable ~ 2 ~ Club Facility, Balcony, Directors' Choice
+CEN-ECN520 ~ Sha Tin ~ Wai Wah Centre・Block 3 ~ 16000.0 ~ 297.0 ~ saleable ~ 2 ~ Good Layout, Directors' Choice
+CEN-TAH608 ~ Jardine's ~ CAVENDISH HEIGHTS・Block 1 ~ 105000.0 ~ 1811.0 ~ saleable ~ 4 ~ Rush to sell, With Carpark, Balcony, Directors' Choice
+CEN-CXR772 ~ Tin Shui Wai ~ Yoho West ~ 16000.0 ~ 411.0 ~ saleable ~ 2 ~ Club Facility, Balcony, Pool, Directors' Choice
+CEN-APN314 ~ Tai Po Market ~ Le Mont・Phase 2・Tower 7 ~ 14800.0 ~ 309.0 ~ saleable ~ 1 ~ Rare Gem, Balcony, Directors' Choice
+CEN-MMH681 ~ Ho Man Tin ~ One Victory ~ 16000.0 ~ 226.0 ~ saleable ~ 0 ~ Rare Gem, Balcony, Directors' Choice
+CEN-UEZ938 ~ Tseung Kwan O ~ Alto Residences・Tower 6 ~ 35000.0 ~ 675.0 ~ saleable ~ 3 ~ Rare Gem, Balcony, Directors' Choice
+CEN-GBB987 ~ So Kwun Wat ~ THE ROYALE・Phase 1 Seacoast Royale・TOWER 3 ~ 12000.0 ~ 341.0 ~ saleable ~ 1 ~ Club Facility, Balcony, Directors' Choice
+CEN-SCC976 ~ Po Lam ~ Well On Garden・Block 2 ~ 16500.0 ~ 354.0 ~ saleable ~ 2 ~ Rush to sell, Directors' Choice
+CEN-TOI529 ~ Wong Chuk Hang ~ The Southside・Phase 3B Blue Coast・Tower 1 (1A) ~ 86500.0 ~ 1006.0 ~ saleable ~ 3 ~ Balcony
+CEN-CZI413 ~ Siu Hong ~ Novo Land・PHASE 2B・Arreso Tower 2 ~ 13500.0 ~ 298.0 ~ saleable ~ 1 ~ Best Deal, Balcony, Managers' Choice
+CEN-AUU723 ~ Tai Wai ~ The Pavilia Farm・PHASE 1・Tower 2 (2A) ~ 24000.0 ~ 350.0 ~ saleable ~ 1 ~ Best Deal, Balcony, Managers' Choice
+CEN-ASG292 ~ Pak Shek Kok ~ Providence Bay・PROVIDENCE BAY・TOWER 16 ~ 46000.0 ~ 1333.0 ~ saleable ~ 4 ~ Balcony
+CEN-CGC946 ~ Tuen Mun Town Centre ~ The Trend Plaza ~ 12000.0 ~ 346.0 ~ saleable ~ 2 ~ Best Deal, Managers' Choice
+CEN-TOI714 ~ Wong Chuk Hang ~ The Southside・Phase 3B Blue Coast・Tower 2 (2A) ~ 45000.0 ~ 773.0 ~ saleable ~ 3 ~ 
+CEN-CZO783 ~ Siu Hong ~ Novo Land・Phase 3A・Dragor Tower 1 ~ 26000.0 ~ 663.0 ~ saleable ~ 3 ~ Best Deal, Balcony, Managers' Choice
+CEN-CRD028 ~ Tsuen Wan West ~ VISION CITY・Block 6 ~ 25000.0 ~ 522.0 ~ saleable ~ 2 ~ Best Deal, Balcony, Managers' Choice
+CEN-CZG403 ~ Siu Hong ~ Novo Land ~ 13500.0 ~ 309.0 ~ saleable ~ 1 ~ Balcony
+CEN-LCW039 ~ Sai Ying Pun ~ ISLAND CREST・Tower 1 ~ 49000.0 ~ 759.0 ~ saleable ~ 3 ~ Balcony
+CEN-CWJ352 ~ Tuen Mun Town Centre ~ Century Gateway・Phase 2・Tower 7 ~ 20000.0 ~ 474.0 ~ saleable ~ 2 ~ Balcony
+CEN-CEM691 ~ Tuen Mun San Hui ~ Brilliant Garden・Block E ~ 16000.0 ~ 684.0 ~ saleable ~ 3 ~ Managers' Choice
+CEN-APN493 ~ Tai Po Market ~ Le Mont・Phase 2 ~ 15500.0 ~ 367.0 ~ saleable ~ 1 ~ Balcony
+CEN-UGU671 ~ Kai Tak New Area ~ Cullinan Harbour・Phase 2A・Tower 7 ~ 110000.0 ~ 1124.0 ~ saleable ~ 4 ~ Balcony, Terrace

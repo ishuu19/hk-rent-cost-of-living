@@ -1,0 +1,7 @@
+[start] Refresh started: 67 Midland areas + 149 Centaline neighbourhoods
+[progress] 59/216 tasks done, will continue in the next run
+[progress] 127/216 tasks done, will continue in the next run
+[progress] 203/216 tasks done, will continue in the next run
+[done] Saved 17205 listings (Midland 14579, Centaline 2626). Removed 0 unusable rows (rent or size out of range). Errors: 0. Minutes taken: 14
+script runs: 4, web requests: 333, seconds: 860
+Live_Rentals rows: 17205, Rent_Summary rows: 245

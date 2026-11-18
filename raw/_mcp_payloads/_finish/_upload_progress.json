@@ -1,0 +1,22 @@
+{
+  "done_special": [
+    "A504-627 edusec",
+    "A628-667 edusec",
+    "A1632-1635 edusec",
+    "A331-410 eduatt",
+    "A2766-2773 eduatt",
+    "A431-510 ten"
+  ],
+  "frontiers": {
+    "Education_SecondaryPlus_By_District": 667,
+    "Education_Attainment_By_District": 410,
+    "Housing_Tenure_By_District": 510
+  },
+  "targets": {
+    "Education_SecondaryPlus_By_District": 1783,
+    "Education_Attainment_By_District": 2773,
+    "Housing_Tenure_By_District": 1585
+  },
+  "remnants_pending": 74,
+  "waves": 43
+}

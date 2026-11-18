@@ -1,0 +1,1082 @@
+[
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0000.json",
+    "sheet": "Education_SecondaryPlus_By_District",
+    "cells": "A628",
+    "rows": 40,
+    "bytes": 3683,
+    "parent": 1
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0001.json",
+    "sheet": "Education_SecondaryPlus_By_District",
+    "cells": "A668",
+    "rows": 40,
+    "bytes": 3699,
+    "parent": 1
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0002.json",
+    "sheet": "Education_SecondaryPlus_By_District",
+    "cells": "A708",
+    "rows": 40,
+    "bytes": 3704,
+    "parent": 1
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0003.json",
+    "sheet": "Education_SecondaryPlus_By_District",
+    "cells": "A748",
+    "rows": 40,
+    "bytes": 3686,
+    "parent": 1
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0004.json",
+    "sheet": "Education_SecondaryPlus_By_District",
+    "cells": "A788",
+    "rows": 31,
+    "bytes": 2897,
+    "parent": 1
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0005.json",
+    "sheet": "Education_SecondaryPlus_By_District",
+    "cells": "A819",
+    "rows": 40,
+    "bytes": 3695,
+    "parent": 2
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0006.json",
+    "sheet": "Education_SecondaryPlus_By_District",
+    "cells": "A859",
+    "rows": 40,
+    "bytes": 3681,
+    "parent": 2
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0007.json",
+    "sheet": "Education_SecondaryPlus_By_District",
+    "cells": "A899",
+    "rows": 40,
+    "bytes": 3696,
+    "parent": 2
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0008.json",
+    "sheet": "Education_SecondaryPlus_By_District",
+    "cells": "A939",
+    "rows": 40,
+    "bytes": 3695,
+    "parent": 2
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0009.json",
+    "sheet": "Education_SecondaryPlus_By_District",
+    "cells": "A979",
+    "rows": 40,
+    "bytes": 3693,
+    "parent": 2
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0010.json",
+    "sheet": "Education_SecondaryPlus_By_District",
+    "cells": "A1019",
+    "rows": 4,
+    "bytes": 514,
+    "parent": 2
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0011.json",
+    "sheet": "Education_SecondaryPlus_By_District",
+    "cells": "A1023",
+    "rows": 40,
+    "bytes": 3678,
+    "parent": 3
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0012.json",
+    "sheet": "Education_SecondaryPlus_By_District",
+    "cells": "A1063",
+    "rows": 40,
+    "bytes": 3692,
+    "parent": 3
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0013.json",
+    "sheet": "Education_SecondaryPlus_By_District",
+    "cells": "A1103",
+    "rows": 40,
+    "bytes": 3702,
+    "parent": 3
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0014.json",
+    "sheet": "Education_SecondaryPlus_By_District",
+    "cells": "A1143",
+    "rows": 40,
+    "bytes": 3695,
+    "parent": 3
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0015.json",
+    "sheet": "Education_SecondaryPlus_By_District",
+    "cells": "A1183",
+    "rows": 40,
+    "bytes": 3683,
+    "parent": 3
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0016.json",
+    "sheet": "Education_SecondaryPlus_By_District",
+    "cells": "A1223",
+    "rows": 4,
+    "bytes": 526,
+    "parent": 3
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0017.json",
+    "sheet": "Education_SecondaryPlus_By_District",
+    "cells": "A1227",
+    "rows": 40,
+    "bytes": 3687,
+    "parent": 4
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0018.json",
+    "sheet": "Education_SecondaryPlus_By_District",
+    "cells": "A1267",
+    "rows": 40,
+    "bytes": 3710,
+    "parent": 4
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0019.json",
+    "sheet": "Education_SecondaryPlus_By_District",
+    "cells": "A1307",
+    "rows": 40,
+    "bytes": 3692,
+    "parent": 4
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0020.json",
+    "sheet": "Education_SecondaryPlus_By_District",
+    "cells": "A1347",
+    "rows": 40,
+    "bytes": 3690,
+    "parent": 4
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0021.json",
+    "sheet": "Education_SecondaryPlus_By_District",
+    "cells": "A1387",
+    "rows": 40,
+    "bytes": 3700,
+    "parent": 4
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0022.json",
+    "sheet": "Education_SecondaryPlus_By_District",
+    "cells": "A1427",
+    "rows": 3,
+    "bytes": 437,
+    "parent": 4
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0023.json",
+    "sheet": "Education_SecondaryPlus_By_District",
+    "cells": "A1430",
+    "rows": 40,
+    "bytes": 3701,
+    "parent": 5
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0024.json",
+    "sheet": "Education_SecondaryPlus_By_District",
+    "cells": "A1470",
+    "rows": 40,
+    "bytes": 3689,
+    "parent": 5
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0025.json",
+    "sheet": "Education_SecondaryPlus_By_District",
+    "cells": "A1510",
+    "rows": 40,
+    "bytes": 3691,
+    "parent": 5
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0026.json",
+    "sheet": "Education_SecondaryPlus_By_District",
+    "cells": "A1550",
+    "rows": 40,
+    "bytes": 3715,
+    "parent": 5
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0027.json",
+    "sheet": "Education_SecondaryPlus_By_District",
+    "cells": "A1590",
+    "rows": 40,
+    "bytes": 3872,
+    "parent": 5
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0028.json",
+    "sheet": "Education_SecondaryPlus_By_District",
+    "cells": "A1630",
+    "rows": 2,
+    "bytes": 351,
+    "parent": 5
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0029.json",
+    "sheet": "Education_SecondaryPlus_By_District",
+    "cells": "A1636",
+    "rows": 40,
+    "bytes": 3849,
+    "parent": 7
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0030.json",
+    "sheet": "Education_SecondaryPlus_By_District",
+    "cells": "A1676",
+    "rows": 40,
+    "bytes": 3863,
+    "parent": 7
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0031.json",
+    "sheet": "Education_SecondaryPlus_By_District",
+    "cells": "A1716",
+    "rows": 40,
+    "bytes": 3860,
+    "parent": 7
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0032.json",
+    "sheet": "Education_SecondaryPlus_By_District",
+    "cells": "A1756",
+    "rows": 28,
+    "bytes": 2736,
+    "parent": 7
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0033.json",
+    "sheet": "Education_Attainment_By_District",
+    "cells": "A331",
+    "rows": 40,
+    "bytes": 4403,
+    "parent": 8
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0034.json",
+    "sheet": "Education_Attainment_By_District",
+    "cells": "A371",
+    "rows": 40,
+    "bytes": 4533,
+    "parent": 8
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0035.json",
+    "sheet": "Education_Attainment_By_District",
+    "cells": "A411",
+    "rows": 40,
+    "bytes": 4565,
+    "parent": 8
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0036.json",
+    "sheet": "Education_Attainment_By_District",
+    "cells": "A451",
+    "rows": 40,
+    "bytes": 4422,
+    "parent": 8
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0037.json",
+    "sheet": "Education_Attainment_By_District",
+    "cells": "A491",
+    "rows": 6,
+    "bytes": 806,
+    "parent": 8
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0038.json",
+    "sheet": "Education_Attainment_By_District",
+    "cells": "A497",
+    "rows": 40,
+    "bytes": 4531,
+    "parent": 9
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0039.json",
+    "sheet": "Education_Attainment_By_District",
+    "cells": "A537",
+    "rows": 40,
+    "bytes": 4573,
+    "parent": 9
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0040.json",
+    "sheet": "Education_Attainment_By_District",
+    "cells": "A577",
+    "rows": 40,
+    "bytes": 4430,
+    "parent": 9
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0041.json",
+    "sheet": "Education_Attainment_By_District",
+    "cells": "A617",
+    "rows": 40,
+    "bytes": 4513,
+    "parent": 9
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0042.json",
+    "sheet": "Education_Attainment_By_District",
+    "cells": "A657",
+    "rows": 5,
+    "bytes": 708,
+    "parent": 9
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0043.json",
+    "sheet": "Education_Attainment_By_District",
+    "cells": "A662",
+    "rows": 31,
+    "bytes": 3598,
+    "parent": 10
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0044.json",
+    "sheet": "Education_Attainment_By_District",
+    "cells": "A693",
+    "rows": 40,
+    "bytes": 4433,
+    "parent": 11
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0045.json",
+    "sheet": "Education_Attainment_By_District",
+    "cells": "A733",
+    "rows": 40,
+    "bytes": 4534,
+    "parent": 11
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0046.json",
+    "sheet": "Education_Attainment_By_District",
+    "cells": "A773",
+    "rows": 40,
+    "bytes": 4560,
+    "parent": 11
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0047.json",
+    "sheet": "Education_Attainment_By_District",
+    "cells": "A813",
+    "rows": 40,
+    "bytes": 4439,
+    "parent": 11
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0048.json",
+    "sheet": "Education_Attainment_By_District",
+    "cells": "A853",
+    "rows": 6,
+    "bytes": 800,
+    "parent": 11
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0049.json",
+    "sheet": "Education_Attainment_By_District",
+    "cells": "A859",
+    "rows": 40,
+    "bytes": 4529,
+    "parent": 12
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0050.json",
+    "sheet": "Education_Attainment_By_District",
+    "cells": "A899",
+    "rows": 40,
+    "bytes": 4568,
+    "parent": 12
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0051.json",
+    "sheet": "Education_Attainment_By_District",
+    "cells": "A939",
+    "rows": 40,
+    "bytes": 4436,
+    "parent": 12
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0052.json",
+    "sheet": "Education_Attainment_By_District",
+    "cells": "A979",
+    "rows": 40,
+    "bytes": 4524,
+    "parent": 12
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0053.json",
+    "sheet": "Education_Attainment_By_District",
+    "cells": "A1019",
+    "rows": 5,
+    "bytes": 717,
+    "parent": 12
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0054.json",
+    "sheet": "Education_Attainment_By_District",
+    "cells": "A1024",
+    "rows": 40,
+    "bytes": 4538,
+    "parent": 13
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0055.json",
+    "sheet": "Education_Attainment_By_District",
+    "cells": "A1064",
+    "rows": 40,
+    "bytes": 4458,
+    "parent": 13
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0056.json",
+    "sheet": "Education_Attainment_By_District",
+    "cells": "A1104",
+    "rows": 40,
+    "bytes": 4526,
+    "parent": 13
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0057.json",
+    "sheet": "Education_Attainment_By_District",
+    "cells": "A1144",
+    "rows": 40,
+    "bytes": 4539,
+    "parent": 13
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0058.json",
+    "sheet": "Education_Attainment_By_District",
+    "cells": "A1184",
+    "rows": 5,
+    "bytes": 714,
+    "parent": 13
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0059.json",
+    "sheet": "Education_Attainment_By_District",
+    "cells": "A1189",
+    "rows": 40,
+    "bytes": 4464,
+    "parent": 14
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0060.json",
+    "sheet": "Education_Attainment_By_District",
+    "cells": "A1229",
+    "rows": 40,
+    "bytes": 4536,
+    "parent": 14
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0061.json",
+    "sheet": "Education_Attainment_By_District",
+    "cells": "A1269",
+    "rows": 40,
+    "bytes": 4500,
+    "parent": 14
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0062.json",
+    "sheet": "Education_Attainment_By_District",
+    "cells": "A1309",
+    "rows": 40,
+    "bytes": 4508,
+    "parent": 14
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0063.json",
+    "sheet": "Education_Attainment_By_District",
+    "cells": "A1349",
+    "rows": 6,
+    "bytes": 793,
+    "parent": 14
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0064.json",
+    "sheet": "Education_Attainment_By_District",
+    "cells": "A1355",
+    "rows": 29,
+    "bytes": 3269,
+    "parent": 15
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0065.json",
+    "sheet": "Education_Attainment_By_District",
+    "cells": "A1384",
+    "rows": 40,
+    "bytes": 6004,
+    "parent": 16
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0066.json",
+    "sheet": "Education_Attainment_By_District",
+    "cells": "A1424",
+    "rows": 40,
+    "bytes": 6171,
+    "parent": 16
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0067.json",
+    "sheet": "Education_Attainment_By_District",
+    "cells": "A1464",
+    "rows": 40,
+    "bytes": 6034,
+    "parent": 16
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0068.json",
+    "sheet": "Education_Attainment_By_District",
+    "cells": "A1504",
+    "rows": 1,
+    "bytes": 312,
+    "parent": 16
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0069.json",
+    "sheet": "Education_Attainment_By_District",
+    "cells": "A1505",
+    "rows": 40,
+    "bytes": 6149,
+    "parent": 17
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0070.json",
+    "sheet": "Education_Attainment_By_District",
+    "cells": "A1545",
+    "rows": 40,
+    "bytes": 6187,
+    "parent": 17
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0071.json",
+    "sheet": "Education_Attainment_By_District",
+    "cells": "A1585",
+    "rows": 40,
+    "bytes": 6041,
+    "parent": 17
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0072.json",
+    "sheet": "Education_Attainment_By_District",
+    "cells": "A1625",
+    "rows": 40,
+    "bytes": 6134,
+    "parent": 18
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0073.json",
+    "sheet": "Education_Attainment_By_District",
+    "cells": "A1665",
+    "rows": 40,
+    "bytes": 6195,
+    "parent": 18
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0074.json",
+    "sheet": "Education_Attainment_By_District",
+    "cells": "A1705",
+    "rows": 40,
+    "bytes": 6060,
+    "parent": 18
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0075.json",
+    "sheet": "Education_Attainment_By_District",
+    "cells": "A1745",
+    "rows": 40,
+    "bytes": 6112,
+    "parent": 19
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0076.json",
+    "sheet": "Education_Attainment_By_District",
+    "cells": "A1785",
+    "rows": 40,
+    "bytes": 6188,
+    "parent": 19
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0077.json",
+    "sheet": "Education_Attainment_By_District",
+    "cells": "A1825",
+    "rows": 40,
+    "bytes": 6052,
+    "parent": 19
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0078.json",
+    "sheet": "Education_Attainment_By_District",
+    "cells": "A1865",
+    "rows": 40,
+    "bytes": 6143,
+    "parent": 20
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0079.json",
+    "sheet": "Education_Attainment_By_District",
+    "cells": "A1905",
+    "rows": 40,
+    "bytes": 6151,
+    "parent": 20
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0080.json",
+    "sheet": "Education_Attainment_By_District",
+    "cells": "A1945",
+    "rows": 40,
+    "bytes": 6077,
+    "parent": 20
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0081.json",
+    "sheet": "Education_Attainment_By_District",
+    "cells": "A1985",
+    "rows": 40,
+    "bytes": 6146,
+    "parent": 21
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0082.json",
+    "sheet": "Education_Attainment_By_District",
+    "cells": "A2025",
+    "rows": 40,
+    "bytes": 6120,
+    "parent": 21
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0083.json",
+    "sheet": "Education_Attainment_By_District",
+    "cells": "A2065",
+    "rows": 10,
+    "bytes": 1681,
+    "parent": 21
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0084.json",
+    "sheet": "Education_Attainment_By_District",
+    "cells": "A2075",
+    "rows": 40,
+    "bytes": 6060,
+    "parent": 22
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0085.json",
+    "sheet": "Education_Attainment_By_District",
+    "cells": "A2115",
+    "rows": 40,
+    "bytes": 6132,
+    "parent": 22
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0086.json",
+    "sheet": "Education_Attainment_By_District",
+    "cells": "A2155",
+    "rows": 40,
+    "bytes": 6157,
+    "parent": 22
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0087.json",
+    "sheet": "Education_Attainment_By_District",
+    "cells": "A2195",
+    "rows": 40,
+    "bytes": 6103,
+    "parent": 23
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0088.json",
+    "sheet": "Education_Attainment_By_District",
+    "cells": "A2235",
+    "rows": 40,
+    "bytes": 6079,
+    "parent": 23
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0089.json",
+    "sheet": "Education_Attainment_By_District",
+    "cells": "A2275",
+    "rows": 40,
+    "bytes": 6160,
+    "parent": 23
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0090.json",
+    "sheet": "Education_Attainment_By_District",
+    "cells": "A2315",
+    "rows": 1,
+    "bytes": 317,
+    "parent": 23
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0091.json",
+    "sheet": "Education_Attainment_By_District",
+    "cells": "A2316",
+    "rows": 40,
+    "bytes": 6124,
+    "parent": 24
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0092.json",
+    "sheet": "Education_Attainment_By_District",
+    "cells": "A2356",
+    "rows": 40,
+    "bytes": 6059,
+    "parent": 24
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0093.json",
+    "sheet": "Education_Attainment_By_District",
+    "cells": "A2396",
+    "rows": 40,
+    "bytes": 6169,
+    "parent": 24
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0094.json",
+    "sheet": "Education_Attainment_By_District",
+    "cells": "A2436",
+    "rows": 40,
+    "bytes": 6147,
+    "parent": 25
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0095.json",
+    "sheet": "Education_Attainment_By_District",
+    "cells": "A2476",
+    "rows": 40,
+    "bytes": 6042,
+    "parent": 25
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0096.json",
+    "sheet": "Education_Attainment_By_District",
+    "cells": "A2516",
+    "rows": 40,
+    "bytes": 6166,
+    "parent": 25
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0097.json",
+    "sheet": "Education_Attainment_By_District",
+    "cells": "A2556",
+    "rows": 40,
+    "bytes": 6162,
+    "parent": 26
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0098.json",
+    "sheet": "Education_Attainment_By_District",
+    "cells": "A2596",
+    "rows": 40,
+    "bytes": 6040,
+    "parent": 26
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0099.json",
+    "sheet": "Education_Attainment_By_District",
+    "cells": "A2636",
+    "rows": 40,
+    "bytes": 6156,
+    "parent": 26
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0100.json",
+    "sheet": "Education_Attainment_By_District",
+    "cells": "A2676",
+    "rows": 1,
+    "bytes": 300,
+    "parent": 26
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0101.json",
+    "sheet": "Education_Attainment_By_District",
+    "cells": "A2677",
+    "rows": 40,
+    "bytes": 6203,
+    "parent": 27
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0102.json",
+    "sheet": "Education_Attainment_By_District",
+    "cells": "A2717",
+    "rows": 40,
+    "bytes": 6032,
+    "parent": 27
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0103.json",
+    "sheet": "Education_Attainment_By_District",
+    "cells": "A2757",
+    "rows": 9,
+    "bytes": 1508,
+    "parent": 27
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0104.json",
+    "sheet": "Housing_Tenure_By_District",
+    "cells": "A431",
+    "rows": 40,
+    "bytes": 3550,
+    "parent": 29
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0105.json",
+    "sheet": "Housing_Tenure_By_District",
+    "cells": "A471",
+    "rows": 40,
+    "bytes": 3466,
+    "parent": 29
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0106.json",
+    "sheet": "Housing_Tenure_By_District",
+    "cells": "A511",
+    "rows": 40,
+    "bytes": 3517,
+    "parent": 29
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0107.json",
+    "sheet": "Housing_Tenure_By_District",
+    "cells": "A551",
+    "rows": 40,
+    "bytes": 3465,
+    "parent": 29
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0108.json",
+    "sheet": "Housing_Tenure_By_District",
+    "cells": "A591",
+    "rows": 40,
+    "bytes": 3504,
+    "parent": 29
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0109.json",
+    "sheet": "Housing_Tenure_By_District",
+    "cells": "A631",
+    "rows": 15,
+    "bytes": 1397,
+    "parent": 29
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0110.json",
+    "sheet": "Housing_Tenure_By_District",
+    "cells": "A646",
+    "rows": 40,
+    "bytes": 3542,
+    "parent": 30
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0111.json",
+    "sheet": "Housing_Tenure_By_District",
+    "cells": "A686",
+    "rows": 40,
+    "bytes": 3470,
+    "parent": 30
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0112.json",
+    "sheet": "Housing_Tenure_By_District",
+    "cells": "A726",
+    "rows": 40,
+    "bytes": 3512,
+    "parent": 30
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0113.json",
+    "sheet": "Housing_Tenure_By_District",
+    "cells": "A766",
+    "rows": 40,
+    "bytes": 3853,
+    "parent": 30
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0114.json",
+    "sheet": "Housing_Tenure_By_District",
+    "cells": "A806",
+    "rows": 13,
+    "bytes": 1679,
+    "parent": 30
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0115.json",
+    "sheet": "Housing_Tenure_By_District",
+    "cells": "A819",
+    "rows": 40,
+    "bytes": 4755,
+    "parent": 31
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0116.json",
+    "sheet": "Housing_Tenure_By_District",
+    "cells": "A859",
+    "rows": 40,
+    "bytes": 4849,
+    "parent": 31
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0117.json",
+    "sheet": "Housing_Tenure_By_District",
+    "cells": "A899",
+    "rows": 40,
+    "bytes": 4745,
+    "parent": 31
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0118.json",
+    "sheet": "Housing_Tenure_By_District",
+    "cells": "A939",
+    "rows": 35,
+    "bytes": 4274,
+    "parent": 31
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0119.json",
+    "sheet": "Housing_Tenure_By_District",
+    "cells": "A974",
+    "rows": 40,
+    "bytes": 4772,
+    "parent": 32
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0120.json",
+    "sheet": "Housing_Tenure_By_District",
+    "cells": "A1014",
+    "rows": 40,
+    "bytes": 4817,
+    "parent": 32
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0121.json",
+    "sheet": "Housing_Tenure_By_District",
+    "cells": "A1054",
+    "rows": 40,
+    "bytes": 4771,
+    "parent": 32
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0122.json",
+    "sheet": "Housing_Tenure_By_District",
+    "cells": "A1094",
+    "rows": 35,
+    "bytes": 4250,
+    "parent": 32
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0123.json",
+    "sheet": "Housing_Tenure_By_District",
+    "cells": "A1129",
+    "rows": 40,
+    "bytes": 4764,
+    "parent": 33
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0124.json",
+    "sheet": "Housing_Tenure_By_District",
+    "cells": "A1169",
+    "rows": 40,
+    "bytes": 4803,
+    "parent": 33
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0125.json",
+    "sheet": "Housing_Tenure_By_District",
+    "cells": "A1209",
+    "rows": 40,
+    "bytes": 4813,
+    "parent": 33
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0126.json",
+    "sheet": "Housing_Tenure_By_District",
+    "cells": "A1249",
+    "rows": 35,
+    "bytes": 4202,
+    "parent": 33
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0127.json",
+    "sheet": "Housing_Tenure_By_District",
+    "cells": "A1284",
+    "rows": 40,
+    "bytes": 4819,
+    "parent": 34
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0128.json",
+    "sheet": "Housing_Tenure_By_District",
+    "cells": "A1324",
+    "rows": 40,
+    "bytes": 4757,
+    "parent": 34
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0129.json",
+    "sheet": "Housing_Tenure_By_District",
+    "cells": "A1364",
+    "rows": 40,
+    "bytes": 4851,
+    "parent": 34
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0130.json",
+    "sheet": "Housing_Tenure_By_District",
+    "cells": "A1404",
+    "rows": 35,
+    "bytes": 4152,
+    "parent": 34
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0131.json",
+    "sheet": "Housing_Tenure_By_District",
+    "cells": "A1439",
+    "rows": 40,
+    "bytes": 4855,
+    "parent": 35
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0132.json",
+    "sheet": "Housing_Tenure_By_District",
+    "cells": "A1479",
+    "rows": 40,
+    "bytes": 4774,
+    "parent": 35
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0133.json",
+    "sheet": "Housing_Tenure_By_District",
+    "cells": "A1519",
+    "rows": 40,
+    "bytes": 4820,
+    "parent": 35
+  },
+  {
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_mcp_args\\micro\\m_0134.json",
+    "sheet": "Housing_Tenure_By_District",
+    "cells": "A1559",
+    "rows": 27,
+    "bytes": 3244,
+    "parent": 35
+  }
+]

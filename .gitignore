@@ -1,0 +1,13 @@
+# Chrome profile used to pass site checks. It holds cookies and session data.
+auto-scrape/chrome-profile/
+
+__pycache__/
+*.pyc
+.pytest_cache/
+
+.env
+.env.*
+*credentials*.json
+token.json
+*.pem
+*.key

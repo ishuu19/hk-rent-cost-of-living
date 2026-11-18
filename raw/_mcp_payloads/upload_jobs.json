@@ -1,0 +1,77 @@
+[
+  {
+    "sheet": "Food_Basket_Markets_Visited",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\Food_Basket_Markets_Visited.json",
+    "mode": "write"
+  },
+  {
+    "sheet": "Rent_To_Income_By_District",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\Rent_To_Income_By_District.json",
+    "mode": "write"
+  },
+  {
+    "sheet": "Living_Quarters_By_District",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\LQ_part0.json",
+    "mode": "write"
+  },
+  {
+    "sheet": "Living_Quarters_By_District",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\LQ_part1.json",
+    "mode": "append"
+  },
+  {
+    "sheet": "Education_SecondaryPlus_By_District",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\EduSec_fchunk0.json",
+    "mode": "write"
+  },
+  {
+    "sheet": "Education_SecondaryPlus_By_District",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\EduSec_fchunk1.json",
+    "mode": "append"
+  },
+  {
+    "sheet": "Education_SecondaryPlus_By_District",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\EduSec_fchunk2.json",
+    "mode": "append"
+  },
+  {
+    "sheet": "Education_Attainment_By_District",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\EduAtt_fchunk0.json",
+    "mode": "write"
+  },
+  {
+    "sheet": "Education_Attainment_By_District",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\EduAtt_fchunk1.json",
+    "mode": "append"
+  },
+  {
+    "sheet": "Education_Attainment_By_District",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\EduAtt_fchunk2.json",
+    "mode": "append"
+  },
+  {
+    "sheet": "Education_Attainment_By_District",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\EduAtt_fchunk3.json",
+    "mode": "append"
+  },
+  {
+    "sheet": "Education_Attainment_By_District",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\EduAtt_fchunk4.json",
+    "mode": "append"
+  },
+  {
+    "sheet": "Housing_Tenure_By_District",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\Tenure_fchunk0.json",
+    "mode": "write"
+  },
+  {
+    "sheet": "Housing_Tenure_By_District",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\Tenure_fchunk1.json",
+    "mode": "append"
+  },
+  {
+    "sheet": "Household_Income_Size_By_District",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\HHInc_fchunk0.json",
+    "mode": "write"
+  }
+]

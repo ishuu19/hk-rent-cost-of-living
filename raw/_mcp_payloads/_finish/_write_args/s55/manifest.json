@@ -1,0 +1,310 @@
+[
+  {
+    "cells": "A859",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_write_args\\s55\\0859.args.json",
+    "rows": 55,
+    "bytes": 6111,
+    "parent": "A859"
+  },
+  {
+    "cells": "A914",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_write_args\\s55\\0914.args.json",
+    "rows": 55,
+    "bytes": 6155,
+    "parent": "A859"
+  },
+  {
+    "cells": "A969",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_write_args\\s55\\0969.args.json",
+    "rows": 55,
+    "bytes": 6089,
+    "parent": "A859"
+  },
+  {
+    "cells": "A1024",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_write_args\\s55\\1024.args.json",
+    "rows": 55,
+    "bytes": 6151,
+    "parent": "A1024"
+  },
+  {
+    "cells": "A1079",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_write_args\\s55\\1079.args.json",
+    "rows": 55,
+    "bytes": 5993,
+    "parent": "A1024"
+  },
+  {
+    "cells": "A1134",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_write_args\\s55\\1134.args.json",
+    "rows": 55,
+    "bytes": 6208,
+    "parent": "A1024"
+  },
+  {
+    "cells": "A1189",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_write_args\\s55\\1189.args.json",
+    "rows": 55,
+    "bytes": 6030,
+    "parent": "A1189"
+  },
+  {
+    "cells": "A1244",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_write_args\\s55\\1244.args.json",
+    "rows": 55,
+    "bytes": 6134,
+    "parent": "A1189"
+  },
+  {
+    "cells": "A1299",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_write_args\\s55\\1299.args.json",
+    "rows": 55,
+    "bytes": 6109,
+    "parent": "A1189"
+  },
+  {
+    "cells": "A1354",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_write_args\\s55\\1354.args.json",
+    "rows": 1,
+    "bytes": 239,
+    "parent": "A1189"
+  },
+  {
+    "cells": "A1384",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_write_args\\s55\\1384.args.json",
+    "rows": 55,
+    "bytes": 8245,
+    "parent": "A1384"
+  },
+  {
+    "cells": "A1439",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_write_args\\s55\\1439.args.json",
+    "rows": 55,
+    "bytes": 8257,
+    "parent": "A1384"
+  },
+  {
+    "cells": "A1494",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_write_args\\s55\\1494.args.json",
+    "rows": 11,
+    "bytes": 1761,
+    "parent": "A1384"
+  },
+  {
+    "cells": "A1505",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_write_args\\s55\\1505.args.json",
+    "rows": 55,
+    "bytes": 8398,
+    "parent": "A1505"
+  },
+  {
+    "cells": "A1560",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_write_args\\s55\\1560.args.json",
+    "rows": 55,
+    "bytes": 8272,
+    "parent": "A1505"
+  },
+  {
+    "cells": "A1615",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_write_args\\s55\\1615.args.json",
+    "rows": 10,
+    "bytes": 1614,
+    "parent": "A1505"
+  },
+  {
+    "cells": "A1625",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_write_args\\s55\\1625.args.json",
+    "rows": 55,
+    "bytes": 8369,
+    "parent": "A1625"
+  },
+  {
+    "cells": "A1680",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_write_args\\s55\\1680.args.json",
+    "rows": 55,
+    "bytes": 8307,
+    "parent": "A1625"
+  },
+  {
+    "cells": "A1735",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_write_args\\s55\\1735.args.json",
+    "rows": 10,
+    "bytes": 1620,
+    "parent": "A1625"
+  },
+  {
+    "cells": "A1745",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_write_args\\s55\\1745.args.json",
+    "rows": 55,
+    "bytes": 8330,
+    "parent": "A1745"
+  },
+  {
+    "cells": "A1800",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_write_args\\s55\\1800.args.json",
+    "rows": 55,
+    "bytes": 8338,
+    "parent": "A1745"
+  },
+  {
+    "cells": "A1855",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_write_args\\s55\\1855.args.json",
+    "rows": 10,
+    "bytes": 1591,
+    "parent": "A1745"
+  },
+  {
+    "cells": "A1865",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_write_args\\s55\\1865.args.json",
+    "rows": 55,
+    "bytes": 8321,
+    "parent": "A1865"
+  },
+  {
+    "cells": "A1920",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_write_args\\s55\\1920.args.json",
+    "rows": 55,
+    "bytes": 8381,
+    "parent": "A1865"
+  },
+  {
+    "cells": "A1975",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_write_args\\s55\\1975.args.json",
+    "rows": 10,
+    "bytes": 1576,
+    "parent": "A1865"
+  },
+  {
+    "cells": "A1985",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_write_args\\s55\\1985.args.json",
+    "rows": 55,
+    "bytes": 8302,
+    "parent": "A1985"
+  },
+  {
+    "cells": "A2040",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_write_args\\s55\\2040.args.json",
+    "rows": 35,
+    "bytes": 5418,
+    "parent": "A1985"
+  },
+  {
+    "cells": "A2075",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_write_args\\s55\\2075.args.json",
+    "rows": 55,
+    "bytes": 8244,
+    "parent": "A2075"
+  },
+  {
+    "cells": "A2130",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_write_args\\s55\\2130.args.json",
+    "rows": 55,
+    "bytes": 8372,
+    "parent": "A2075"
+  },
+  {
+    "cells": "A2185",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_write_args\\s55\\2185.args.json",
+    "rows": 10,
+    "bytes": 1640,
+    "parent": "A2075"
+  },
+  {
+    "cells": "A2195",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_write_args\\s55\\2195.args.json",
+    "rows": 55,
+    "bytes": 8249,
+    "parent": "A2195"
+  },
+  {
+    "cells": "A2250",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_write_args\\s55\\2250.args.json",
+    "rows": 55,
+    "bytes": 8366,
+    "parent": "A2195"
+  },
+  {
+    "cells": "A2305",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_write_args\\s55\\2305.args.json",
+    "rows": 11,
+    "bytes": 1786,
+    "parent": "A2195"
+  },
+  {
+    "cells": "A2316",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_write_args\\s55\\2316.args.json",
+    "rows": 55,
+    "bytes": 8276,
+    "parent": "A2316"
+  },
+  {
+    "cells": "A2371",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_write_args\\s55\\2371.args.json",
+    "rows": 55,
+    "bytes": 8333,
+    "parent": "A2316"
+  },
+  {
+    "cells": "A2426",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_write_args\\s55\\2426.args.json",
+    "rows": 10,
+    "bytes": 1650,
+    "parent": "A2316"
+  },
+  {
+    "cells": "A2436",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_write_args\\s55\\2436.args.json",
+    "rows": 55,
+    "bytes": 8303,
+    "parent": "A2436"
+  },
+  {
+    "cells": "A2491",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_write_args\\s55\\2491.args.json",
+    "rows": 55,
+    "bytes": 8309,
+    "parent": "A2436"
+  },
+  {
+    "cells": "A2546",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_write_args\\s55\\2546.args.json",
+    "rows": 10,
+    "bytes": 1650,
+    "parent": "A2436"
+  },
+  {
+    "cells": "A2556",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_write_args\\s55\\2556.args.json",
+    "rows": 55,
+    "bytes": 8336,
+    "parent": "A2556"
+  },
+  {
+    "cells": "A2611",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_write_args\\s55\\2611.args.json",
+    "rows": 55,
+    "bytes": 8304,
+    "parent": "A2556"
+  },
+  {
+    "cells": "A2666",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_write_args\\s55\\2666.args.json",
+    "rows": 11,
+    "bytes": 1760,
+    "parent": "A2556"
+  },
+  {
+    "cells": "A2677",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_write_args\\s55\\2677.args.json",
+    "rows": 55,
+    "bytes": 8404,
+    "parent": "A2677"
+  },
+  {
+    "cells": "A2732",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_write_args\\s55\\2732.args.json",
+    "rows": 34,
+    "bytes": 5112,
+    "parent": "A2677"
+  }
+]

@@ -1,0 +1,23 @@
+{
+  "Education_SecondaryPlus_By_District": {
+    "last_row": 423,
+    "target": 1783,
+    "remaining_rows": 1360
+  },
+  "Education_Attainment_By_District": {
+    "last_row": 285,
+    "target": 2773,
+    "remaining_rows": 2488
+  },
+  "Housing_Tenure_By_District": {
+    "last_row": 335,
+    "target": 1585,
+    "remaining_rows": 1250
+  },
+  "parts_complete": true,
+  "remaining_batches_approx": {
+    "ES": 17,
+    "EA": 31,
+    "HT": 15
+  }
+}

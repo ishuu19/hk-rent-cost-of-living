@@ -1,0 +1,58 @@
+{
+  "done": [
+    "Food_Basket_Markets_Visited",
+    "Rent_To_Income_By_District",
+    "LQ_partial_133"
+  ],
+  "queue_preview": [
+    {
+      "sheet": "Living_Quarters_By_District",
+      "mode": "append",
+      "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_lq0_1.json",
+      "rows": 133,
+      "cells": 1197
+    },
+    {
+      "sheet": "Living_Quarters_By_District",
+      "mode": "append",
+      "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_lq0_2.json",
+      "rows": 133,
+      "cells": 1197
+    },
+    {
+      "sheet": "Living_Quarters_By_District",
+      "mode": "append",
+      "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_lq0_3.json",
+      "rows": 7,
+      "cells": 63
+    },
+    {
+      "sheet": "Living_Quarters_By_District",
+      "mode": "append",
+      "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_lq1_0.json",
+      "rows": 133,
+      "cells": 1197
+    },
+    {
+      "sheet": "Living_Quarters_By_District",
+      "mode": "append",
+      "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_lq1_1.json",
+      "rows": 133,
+      "cells": 1197
+    },
+    {
+      "sheet": "Living_Quarters_By_District",
+      "mode": "append",
+      "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_lq1_2.json",
+      "rows": 133,
+      "cells": 1197
+    },
+    {
+      "sheet": "Living_Quarters_By_District",
+      "mode": "append",
+      "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_lq1_3.json",
+      "rows": 6,
+      "cells": 54
+    }
+  ]
+}

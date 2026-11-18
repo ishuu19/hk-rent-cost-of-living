@@ -1,0 +1,291 @@
+[
+  {
+    "sheet": "Education_SecondaryPlus_By_District",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\resume_edusec_0_2.json",
+    "rows": 124,
+    "cells": "A504",
+    "start": 504,
+    "end": 627,
+    "bytes": 10938
+  },
+  {
+    "sheet": "Education_SecondaryPlus_By_District",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\edusec_0_3.json",
+    "rows": 191,
+    "cells": "A628",
+    "start": 628,
+    "end": 818
+  },
+  {
+    "sheet": "Education_SecondaryPlus_By_District",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\edusec_1_0.json",
+    "rows": 204,
+    "cells": "A819",
+    "start": 819,
+    "end": 1022
+  },
+  {
+    "sheet": "Education_SecondaryPlus_By_District",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\edusec_1_1.json",
+    "rows": 204,
+    "cells": "A1023",
+    "start": 1023,
+    "end": 1226
+  },
+  {
+    "sheet": "Education_SecondaryPlus_By_District",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\edusec_1_2.json",
+    "rows": 203,
+    "cells": "A1227",
+    "start": 1227,
+    "end": 1429
+  },
+  {
+    "sheet": "Education_SecondaryPlus_By_District",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\edusec_1_3.json",
+    "rows": 202,
+    "cells": "A1430",
+    "start": 1430,
+    "end": 1631
+  },
+  {
+    "sheet": "Education_SecondaryPlus_By_District",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\edusec_1_4.json",
+    "rows": 4,
+    "cells": "A1632",
+    "start": 1632,
+    "end": 1635
+  },
+  {
+    "sheet": "Education_SecondaryPlus_By_District",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\edusec_2_0.json",
+    "rows": 148,
+    "cells": "A1636",
+    "start": 1636,
+    "end": 1783
+  },
+  {
+    "sheet": "Education_Attainment_By_District",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\eduatt_0_2.json",
+    "rows": 166,
+    "cells": "A331",
+    "start": 331,
+    "end": 496
+  },
+  {
+    "sheet": "Education_Attainment_By_District",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\eduatt_0_3.json",
+    "rows": 165,
+    "cells": "A497",
+    "start": 497,
+    "end": 661
+  },
+  {
+    "sheet": "Education_Attainment_By_District",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\eduatt_0_4.json",
+    "rows": 31,
+    "cells": "A662",
+    "start": 662,
+    "end": 692
+  },
+  {
+    "sheet": "Education_Attainment_By_District",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\eduatt_1_0.json",
+    "rows": 166,
+    "cells": "A693",
+    "start": 693,
+    "end": 858
+  },
+  {
+    "sheet": "Education_Attainment_By_District",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\eduatt_1_1.json",
+    "rows": 165,
+    "cells": "A859",
+    "start": 859,
+    "end": 1023
+  },
+  {
+    "sheet": "Education_Attainment_By_District",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\eduatt_1_2.json",
+    "rows": 165,
+    "cells": "A1024",
+    "start": 1024,
+    "end": 1188
+  },
+  {
+    "sheet": "Education_Attainment_By_District",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\eduatt_1_3.json",
+    "rows": 166,
+    "cells": "A1189",
+    "start": 1189,
+    "end": 1354
+  },
+  {
+    "sheet": "Education_Attainment_By_District",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\eduatt_1_4.json",
+    "rows": 29,
+    "cells": "A1355",
+    "start": 1355,
+    "end": 1383
+  },
+  {
+    "sheet": "Education_Attainment_By_District",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\eduatt_2_0.json",
+    "rows": 121,
+    "cells": "A1384",
+    "start": 1384,
+    "end": 1504
+  },
+  {
+    "sheet": "Education_Attainment_By_District",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\eduatt_2_1.json",
+    "rows": 120,
+    "cells": "A1505",
+    "start": 1505,
+    "end": 1624
+  },
+  {
+    "sheet": "Education_Attainment_By_District",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\eduatt_2_2.json",
+    "rows": 120,
+    "cells": "A1625",
+    "start": 1625,
+    "end": 1744
+  },
+  {
+    "sheet": "Education_Attainment_By_District",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\eduatt_2_3.json",
+    "rows": 120,
+    "cells": "A1745",
+    "start": 1745,
+    "end": 1864
+  },
+  {
+    "sheet": "Education_Attainment_By_District",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\eduatt_2_4.json",
+    "rows": 120,
+    "cells": "A1865",
+    "start": 1865,
+    "end": 1984
+  },
+  {
+    "sheet": "Education_Attainment_By_District",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\eduatt_2_5.json",
+    "rows": 90,
+    "cells": "A1985",
+    "start": 1985,
+    "end": 2074
+  },
+  {
+    "sheet": "Education_Attainment_By_District",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\eduatt_3_0.json",
+    "rows": 120,
+    "cells": "A2075",
+    "start": 2075,
+    "end": 2194
+  },
+  {
+    "sheet": "Education_Attainment_By_District",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\eduatt_3_1.json",
+    "rows": 121,
+    "cells": "A2195",
+    "start": 2195,
+    "end": 2315
+  },
+  {
+    "sheet": "Education_Attainment_By_District",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\eduatt_3_2.json",
+    "rows": 120,
+    "cells": "A2316",
+    "start": 2316,
+    "end": 2435
+  },
+  {
+    "sheet": "Education_Attainment_By_District",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\eduatt_3_3.json",
+    "rows": 120,
+    "cells": "A2436",
+    "start": 2436,
+    "end": 2555
+  },
+  {
+    "sheet": "Education_Attainment_By_District",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\eduatt_3_4.json",
+    "rows": 121,
+    "cells": "A2556",
+    "start": 2556,
+    "end": 2676
+  },
+  {
+    "sheet": "Education_Attainment_By_District",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\eduatt_3_5.json",
+    "rows": 89,
+    "cells": "A2677",
+    "start": 2677,
+    "end": 2765
+  },
+  {
+    "sheet": "Education_Attainment_By_District",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\eduatt_4_0.json",
+    "rows": 8,
+    "cells": "A2766",
+    "start": 2766,
+    "end": 2773
+  },
+  {
+    "sheet": "Housing_Tenure_By_District",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\ten_0_2.json",
+    "rows": 215,
+    "cells": "A431",
+    "start": 431,
+    "end": 645
+  },
+  {
+    "sheet": "Housing_Tenure_By_District",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\ten_0_3.json",
+    "rows": 173,
+    "cells": "A646",
+    "start": 646,
+    "end": 818
+  },
+  {
+    "sheet": "Housing_Tenure_By_District",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\ten_1_0.json",
+    "rows": 155,
+    "cells": "A819",
+    "start": 819,
+    "end": 973
+  },
+  {
+    "sheet": "Housing_Tenure_By_District",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\ten_1_1.json",
+    "rows": 155,
+    "cells": "A974",
+    "start": 974,
+    "end": 1128
+  },
+  {
+    "sheet": "Housing_Tenure_By_District",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\ten_1_2.json",
+    "rows": 155,
+    "cells": "A1129",
+    "start": 1129,
+    "end": 1283
+  },
+  {
+    "sheet": "Housing_Tenure_By_District",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\ten_1_3.json",
+    "rows": 155,
+    "cells": "A1284",
+    "start": 1284,
+    "end": 1438
+  },
+  {
+    "sheet": "Housing_Tenure_By_District",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\ten_1_4.json",
+    "rows": 147,
+    "cells": "A1439",
+    "start": 1439,
+    "end": 1585
+  }
+]

@@ -1,0 +1,687 @@
+[
+  {
+    "id": "_lq1_0",
+    "tool": "append_rows",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_args\\_lq1_0_append.json",
+    "rows": 133,
+    "bytes": 9724
+  },
+  {
+    "id": "_lq1_1",
+    "tool": "append_rows",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_args\\_lq1_1_append.json",
+    "rows": 133,
+    "bytes": 9741
+  },
+  {
+    "id": "_lq1_2",
+    "tool": "append_rows",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_args\\_lq1_2_append.json",
+    "rows": 133,
+    "bytes": 9745
+  },
+  {
+    "id": "_lq1_3",
+    "tool": "append_rows",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_args\\_lq1_3_append.json",
+    "rows": 6,
+    "bytes": 551
+  },
+  {
+    "id": "_edusec0_0",
+    "tool": "write_range",
+    "mode": "write",
+    "sheet": "Education_SecondaryPlus_By_District",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_args\\_edusec0_0_write.json",
+    "rows": 109,
+    "bytes": 8999
+  },
+  {
+    "id": "_edusec0_1",
+    "tool": "append_rows",
+    "mode": "append",
+    "sheet": "Education_SecondaryPlus_By_District",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_args\\_edusec0_1_append.json",
+    "rows": 109,
+    "bytes": 9138
+  },
+  {
+    "id": "_edusec0_2",
+    "tool": "append_rows",
+    "mode": "append",
+    "sheet": "Education_SecondaryPlus_By_District",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_args\\_edusec0_2_append.json",
+    "rows": 109,
+    "bytes": 9742
+  },
+  {
+    "id": "_edusec0_3",
+    "tool": "append_rows",
+    "mode": "append",
+    "sheet": "Education_SecondaryPlus_By_District",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_args\\_edusec0_3_append.json",
+    "rows": 109,
+    "bytes": 9738
+  },
+  {
+    "id": "_edusec0_4",
+    "tool": "append_rows",
+    "mode": "append",
+    "sheet": "Education_SecondaryPlus_By_District",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_args\\_edusec0_4_append.json",
+    "rows": 109,
+    "bytes": 9743
+  },
+  {
+    "id": "_edusec0_5",
+    "tool": "append_rows",
+    "mode": "append",
+    "sheet": "Education_SecondaryPlus_By_District",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_args\\_edusec0_5_append.json",
+    "rows": 109,
+    "bytes": 9757
+  },
+  {
+    "id": "_edusec0_6",
+    "tool": "append_rows",
+    "mode": "append",
+    "sheet": "Education_SecondaryPlus_By_District",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_args\\_edusec0_6_append.json",
+    "rows": 109,
+    "bytes": 9750
+  },
+  {
+    "id": "_edusec0_7",
+    "tool": "append_rows",
+    "mode": "append",
+    "sheet": "Education_SecondaryPlus_By_District",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_args\\_edusec0_7_append.json",
+    "rows": 55,
+    "bytes": 4991
+  },
+  {
+    "id": "_edusec1_0",
+    "tool": "append_rows",
+    "mode": "append",
+    "sheet": "Education_SecondaryPlus_By_District",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_args\\_edusec1_0_append.json",
+    "rows": 109,
+    "bytes": 9750
+  },
+  {
+    "id": "_edusec1_1",
+    "tool": "append_rows",
+    "mode": "append",
+    "sheet": "Education_SecondaryPlus_By_District",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_args\\_edusec1_1_append.json",
+    "rows": 109,
+    "bytes": 9749
+  },
+  {
+    "id": "_edusec1_2",
+    "tool": "append_rows",
+    "mode": "append",
+    "sheet": "Education_SecondaryPlus_By_District",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_args\\_edusec1_2_append.json",
+    "rows": 109,
+    "bytes": 9737
+  },
+  {
+    "id": "_edusec1_3",
+    "tool": "append_rows",
+    "mode": "append",
+    "sheet": "Education_SecondaryPlus_By_District",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_args\\_edusec1_3_append.json",
+    "rows": 109,
+    "bytes": 9746
+  },
+  {
+    "id": "_edusec1_4",
+    "tool": "append_rows",
+    "mode": "append",
+    "sheet": "Education_SecondaryPlus_By_District",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_args\\_edusec1_4_append.json",
+    "rows": 109,
+    "bytes": 9761
+  },
+  {
+    "id": "_edusec1_5",
+    "tool": "append_rows",
+    "mode": "append",
+    "sheet": "Education_SecondaryPlus_By_District",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_args\\_edusec1_5_append.json",
+    "rows": 109,
+    "bytes": 9753
+  },
+  {
+    "id": "_edusec1_6",
+    "tool": "append_rows",
+    "mode": "append",
+    "sheet": "Education_SecondaryPlus_By_District",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_args\\_edusec1_6_append.json",
+    "rows": 109,
+    "bytes": 9754
+  },
+  {
+    "id": "_edusec1_7",
+    "tool": "append_rows",
+    "mode": "append",
+    "sheet": "Education_SecondaryPlus_By_District",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_args\\_edusec1_7_append.json",
+    "rows": 54,
+    "bytes": 5108
+  },
+  {
+    "id": "_edusec2_0",
+    "tool": "append_rows",
+    "mode": "append",
+    "sheet": "Education_SecondaryPlus_By_District",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_args\\_edusec2_0_append.json",
+    "rows": 109,
+    "bytes": 10186
+  },
+  {
+    "id": "_edusec2_1",
+    "tool": "append_rows",
+    "mode": "append",
+    "sheet": "Education_SecondaryPlus_By_District",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_args\\_edusec2_1_append.json",
+    "rows": 39,
+    "bytes": 3732
+  },
+  {
+    "id": "_eduatt0_0",
+    "tool": "write_range",
+    "mode": "write",
+    "sheet": "Education_Attainment_By_District",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_args\\_eduatt0_0_write.json",
+    "rows": 92,
+    "bytes": 10173
+  },
+  {
+    "id": "_eduatt0_1",
+    "tool": "append_rows",
+    "mode": "append",
+    "sheet": "Education_Attainment_By_District",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_args\\_eduatt0_1_append.json",
+    "rows": 92,
+    "bytes": 10144
+  },
+  {
+    "id": "_eduatt0_2",
+    "tool": "append_rows",
+    "mode": "append",
+    "sheet": "Education_Attainment_By_District",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_args\\_eduatt0_2_append.json",
+    "rows": 92,
+    "bytes": 10058
+  },
+  {
+    "id": "_eduatt0_3",
+    "tool": "append_rows",
+    "mode": "append",
+    "sheet": "Education_Attainment_By_District",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_args\\_eduatt0_3_append.json",
+    "rows": 92,
+    "bytes": 10097
+  },
+  {
+    "id": "_eduatt0_4",
+    "tool": "append_rows",
+    "mode": "append",
+    "sheet": "Education_Attainment_By_District",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_args\\_eduatt0_4_append.json",
+    "rows": 92,
+    "bytes": 10204
+  },
+  {
+    "id": "_eduatt0_5",
+    "tool": "append_rows",
+    "mode": "append",
+    "sheet": "Education_Attainment_By_District",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_args\\_eduatt0_5_append.json",
+    "rows": 92,
+    "bytes": 10112
+  },
+  {
+    "id": "_eduatt0_6",
+    "tool": "append_rows",
+    "mode": "append",
+    "sheet": "Education_Attainment_By_District",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_args\\_eduatt0_6_append.json",
+    "rows": 92,
+    "bytes": 10121
+  },
+  {
+    "id": "_eduatt0_7",
+    "tool": "append_rows",
+    "mode": "append",
+    "sheet": "Education_Attainment_By_District",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_args\\_eduatt0_7_append.json",
+    "rows": 48,
+    "bytes": 5382
+  },
+  {
+    "id": "_eduatt1_0",
+    "tool": "append_rows",
+    "mode": "append",
+    "sheet": "Education_Attainment_By_District",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_args\\_eduatt1_0_append.json",
+    "rows": 92,
+    "bytes": 10068
+  },
+  {
+    "id": "_eduatt1_1",
+    "tool": "append_rows",
+    "mode": "append",
+    "sheet": "Education_Attainment_By_District",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_args\\_eduatt1_1_append.json",
+    "rows": 92,
+    "bytes": 10110
+  },
+  {
+    "id": "_eduatt1_2",
+    "tool": "append_rows",
+    "mode": "append",
+    "sheet": "Education_Attainment_By_District",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_args\\_eduatt1_2_append.json",
+    "rows": 92,
+    "bytes": 10181
+  },
+  {
+    "id": "_eduatt1_3",
+    "tool": "append_rows",
+    "mode": "append",
+    "sheet": "Education_Attainment_By_District",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_args\\_eduatt1_3_append.json",
+    "rows": 92,
+    "bytes": 10135
+  },
+  {
+    "id": "_eduatt1_4",
+    "tool": "append_rows",
+    "mode": "append",
+    "sheet": "Education_Attainment_By_District",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_args\\_eduatt1_4_append.json",
+    "rows": 92,
+    "bytes": 10079
+  },
+  {
+    "id": "_eduatt1_5",
+    "tool": "append_rows",
+    "mode": "append",
+    "sheet": "Education_Attainment_By_District",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_args\\_eduatt1_5_append.json",
+    "rows": 92,
+    "bytes": 10103
+  },
+  {
+    "id": "_eduatt1_6",
+    "tool": "append_rows",
+    "mode": "append",
+    "sheet": "Education_Attainment_By_District",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_args\\_eduatt1_6_append.json",
+    "rows": 92,
+    "bytes": 10193
+  },
+  {
+    "id": "_eduatt1_7",
+    "tool": "append_rows",
+    "mode": "append",
+    "sheet": "Education_Attainment_By_District",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_args\\_eduatt1_7_append.json",
+    "rows": 47,
+    "bytes": 5156
+  },
+  {
+    "id": "_eduatt2_0",
+    "tool": "append_rows",
+    "mode": "append",
+    "sheet": "Education_Attainment_By_District",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_args\\_eduatt2_0_append.json",
+    "rows": 92,
+    "bytes": 13738
+  },
+  {
+    "id": "_eduatt2_1",
+    "tool": "append_rows",
+    "mode": "append",
+    "sheet": "Education_Attainment_By_District",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_args\\_eduatt2_1_append.json",
+    "rows": 92,
+    "bytes": 13870
+  },
+  {
+    "id": "_eduatt2_2",
+    "tool": "append_rows",
+    "mode": "append",
+    "sheet": "Education_Attainment_By_District",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_args\\_eduatt2_2_append.json",
+    "rows": 92,
+    "bytes": 13783
+  },
+  {
+    "id": "_eduatt2_3",
+    "tool": "append_rows",
+    "mode": "append",
+    "sheet": "Education_Attainment_By_District",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_args\\_eduatt2_3_append.json",
+    "rows": 92,
+    "bytes": 13815
+  },
+  {
+    "id": "_eduatt2_4",
+    "tool": "append_rows",
+    "mode": "append",
+    "sheet": "Education_Attainment_By_District",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_args\\_eduatt2_4_append.json",
+    "rows": 92,
+    "bytes": 13899
+  },
+  {
+    "id": "_eduatt2_5",
+    "tool": "append_rows",
+    "mode": "append",
+    "sheet": "Education_Attainment_By_District",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_args\\_eduatt2_5_append.json",
+    "rows": 92,
+    "bytes": 13805
+  },
+  {
+    "id": "_eduatt2_6",
+    "tool": "append_rows",
+    "mode": "append",
+    "sheet": "Education_Attainment_By_District",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_args\\_eduatt2_6_append.json",
+    "rows": 92,
+    "bytes": 13817
+  },
+  {
+    "id": "_eduatt2_7",
+    "tool": "append_rows",
+    "mode": "append",
+    "sheet": "Education_Attainment_By_District",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_args\\_eduatt2_7_append.json",
+    "rows": 47,
+    "bytes": 7183
+  },
+  {
+    "id": "_eduatt3_0",
+    "tool": "append_rows",
+    "mode": "append",
+    "sheet": "Education_Attainment_By_District",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_args\\_eduatt3_0_append.json",
+    "rows": 92,
+    "bytes": 13763
+  },
+  {
+    "id": "_eduatt3_1",
+    "tool": "append_rows",
+    "mode": "append",
+    "sheet": "Education_Attainment_By_District",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_args\\_eduatt3_1_append.json",
+    "rows": 92,
+    "bytes": 13806
+  },
+  {
+    "id": "_eduatt3_2",
+    "tool": "append_rows",
+    "mode": "append",
+    "sheet": "Education_Attainment_By_District",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_args\\_eduatt3_2_append.json",
+    "rows": 92,
+    "bytes": 13918
+  },
+  {
+    "id": "_eduatt3_3",
+    "tool": "append_rows",
+    "mode": "append",
+    "sheet": "Education_Attainment_By_District",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_args\\_eduatt3_3_append.json",
+    "rows": 92,
+    "bytes": 13821
+  },
+  {
+    "id": "_eduatt3_4",
+    "tool": "append_rows",
+    "mode": "append",
+    "sheet": "Education_Attainment_By_District",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_args\\_eduatt3_4_append.json",
+    "rows": 92,
+    "bytes": 13820
+  },
+  {
+    "id": "_eduatt3_5",
+    "tool": "append_rows",
+    "mode": "append",
+    "sheet": "Education_Attainment_By_District",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_args\\_eduatt3_5_append.json",
+    "rows": 92,
+    "bytes": 13821
+  },
+  {
+    "id": "_eduatt3_6",
+    "tool": "append_rows",
+    "mode": "append",
+    "sheet": "Education_Attainment_By_District",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_args\\_eduatt3_6_append.json",
+    "rows": 92,
+    "bytes": 13896
+  },
+  {
+    "id": "_eduatt3_7",
+    "tool": "append_rows",
+    "mode": "append",
+    "sheet": "Education_Attainment_By_District",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_args\\_eduatt3_7_append.json",
+    "rows": 47,
+    "bytes": 7059
+  },
+  {
+    "id": "_eduatt4_0",
+    "tool": "append_rows",
+    "mode": "append",
+    "sheet": "Education_Attainment_By_District",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_args\\_eduatt4_0_append.json",
+    "rows": 8,
+    "bytes": 1321
+  },
+  {
+    "id": "_ten0_0",
+    "tool": "write_range",
+    "mode": "write",
+    "sheet": "Housing_Tenure_By_District",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_args\\_ten0_0_write.json",
+    "rows": 109,
+    "bytes": 9304
+  },
+  {
+    "id": "_ten0_1",
+    "tool": "append_rows",
+    "mode": "append",
+    "sheet": "Housing_Tenure_By_District",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_args\\_ten0_1_append.json",
+    "rows": 109,
+    "bytes": 9171
+  },
+  {
+    "id": "_ten0_2",
+    "tool": "append_rows",
+    "mode": "append",
+    "sheet": "Housing_Tenure_By_District",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_args\\_ten0_2_append.json",
+    "rows": 109,
+    "bytes": 9290
+  },
+  {
+    "id": "_ten0_3",
+    "tool": "append_rows",
+    "mode": "append",
+    "sheet": "Housing_Tenure_By_District",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_args\\_ten0_3_append.json",
+    "rows": 109,
+    "bytes": 9193
+  },
+  {
+    "id": "_ten0_4",
+    "tool": "append_rows",
+    "mode": "append",
+    "sheet": "Housing_Tenure_By_District",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_args\\_ten0_4_append.json",
+    "rows": 109,
+    "bytes": 9260
+  },
+  {
+    "id": "_ten0_5",
+    "tool": "append_rows",
+    "mode": "append",
+    "sheet": "Housing_Tenure_By_District",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_args\\_ten0_5_append.json",
+    "rows": 109,
+    "bytes": 9203
+  },
+  {
+    "id": "_ten0_6",
+    "tool": "append_rows",
+    "mode": "append",
+    "sheet": "Housing_Tenure_By_District",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_args\\_ten0_6_append.json",
+    "rows": 109,
+    "bytes": 9249
+  },
+  {
+    "id": "_ten0_7",
+    "tool": "append_rows",
+    "mode": "append",
+    "sheet": "Housing_Tenure_By_District",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_args\\_ten0_7_append.json",
+    "rows": 55,
+    "bytes": 5511
+  },
+  {
+    "id": "_ten1_0",
+    "tool": "append_rows",
+    "mode": "append",
+    "sheet": "Housing_Tenure_By_District",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_args\\_ten1_0_append.json",
+    "rows": 109,
+    "bytes": 12739
+  },
+  {
+    "id": "_ten1_1",
+    "tool": "append_rows",
+    "mode": "append",
+    "sheet": "Housing_Tenure_By_District",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_args\\_ten1_1_append.json",
+    "rows": 109,
+    "bytes": 12811
+  },
+  {
+    "id": "_ten1_2",
+    "tool": "append_rows",
+    "mode": "append",
+    "sheet": "Housing_Tenure_By_District",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_args\\_ten1_2_append.json",
+    "rows": 109,
+    "bytes": 12736
+  },
+  {
+    "id": "_ten1_3",
+    "tool": "append_rows",
+    "mode": "append",
+    "sheet": "Housing_Tenure_By_District",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_args\\_ten1_3_append.json",
+    "rows": 109,
+    "bytes": 12814
+  },
+  {
+    "id": "_ten1_4",
+    "tool": "append_rows",
+    "mode": "append",
+    "sheet": "Housing_Tenure_By_District",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_args\\_ten1_4_append.json",
+    "rows": 109,
+    "bytes": 12724
+  },
+  {
+    "id": "_ten1_5",
+    "tool": "append_rows",
+    "mode": "append",
+    "sheet": "Housing_Tenure_By_District",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_args\\_ten1_5_append.json",
+    "rows": 109,
+    "bytes": 12819
+  },
+  {
+    "id": "_ten1_6",
+    "tool": "append_rows",
+    "mode": "append",
+    "sheet": "Housing_Tenure_By_District",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_args\\_ten1_6_append.json",
+    "rows": 109,
+    "bytes": 12730
+  },
+  {
+    "id": "_ten1_7",
+    "tool": "append_rows",
+    "mode": "append",
+    "sheet": "Housing_Tenure_By_District",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_args\\_ten1_7_append.json",
+    "rows": 4,
+    "bytes": 583
+  },
+  {
+    "id": "_hh0_0",
+    "tool": "write_range",
+    "mode": "write",
+    "sheet": "Household_Income_Size_By_District",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_args\\_hh0_0_write.json",
+    "rows": 133,
+    "bytes": 8295
+  },
+  {
+    "id": "_hh0_1",
+    "tool": "append_rows",
+    "mode": "append",
+    "sheet": "Household_Income_Size_By_District",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_args\\_hh0_1_append.json",
+    "rows": 133,
+    "bytes": 8836
+  },
+  {
+    "id": "_hh0_2",
+    "tool": "append_rows",
+    "mode": "append",
+    "sheet": "Household_Income_Size_By_District",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_args\\_hh0_2_append.json",
+    "rows": 133,
+    "bytes": 9373
+  },
+  {
+    "id": "_hh0_3",
+    "tool": "append_rows",
+    "mode": "append",
+    "sheet": "Household_Income_Size_By_District",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_args\\_hh0_3_append.json",
+    "rows": 133,
+    "bytes": 9905
+  },
+  {
+    "id": "_hh0_4",
+    "tool": "append_rows",
+    "mode": "append",
+    "sheet": "Household_Income_Size_By_District",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_args\\_hh0_4_append.json",
+    "rows": 133,
+    "bytes": 10234
+  },
+  {
+    "id": "_hh0_5",
+    "tool": "append_rows",
+    "mode": "append",
+    "sheet": "Household_Income_Size_By_District",
+    "file": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_args\\_hh0_5_append.json",
+    "rows": 128,
+    "bytes": 10169
+  }
+]

@@ -1,0 +1,903 @@
+{
+    "header": {
+        "status": {
+            "name": "Success",
+            "code": 0,
+            "description": "Query success",
+            "apiHelp": "https:\/\/www.censtatd.gov.hk\/en\/web_table.html?id=174-05011&api_popup=1"
+        },
+        "title": "Population Census - Median rent to income ratio of domestic households by District Council district",
+        "tablenote": [
+            "The boundaries of the Wan Chai district and Eastern district adopted since 2016 are different from those adopted in earlier years. Therefore, figures of the Wan Chai and Eastern districts for 2016 and thereafter are not strictly comparable with those for earlier years in this table."
+        ],
+        "source": "Demographic Statistics Section (2), Census and Statistics Department (Enquiry telephone no. : 3863 2645  Enquiry e-mail : census@censtatd.gov.hk)",
+        "count": {
+            "noOfRecords": 88,
+            "started": "2026-11-13T04:05:22+00:00",
+            "finished": "2026-11-13T04:05:22+00:00",
+            "durationSeconds": 0.006377
+        }
+    },
+    "dataSet": [
+        {
+            "DC": "",
+            "DCDesc": "Total",
+            "freq": "Y",
+            "period": "2006",
+            "sv": "MED_RENT_INC_C",
+            "svDesc": "%",
+            "figure": 16,
+            "sd_value": ""
+        },
+        {
+            "DC": "A",
+            "DCDesc": "Central and Western",
+            "freq": "Y",
+            "period": "2006",
+            "sv": "MED_RENT_INC_C",
+            "svDesc": "%",
+            "figure": 25.2,
+            "sd_value": ""
+        },
+        {
+            "DC": "B",
+            "DCDesc": "Wan Chai",
+            "freq": "Y",
+            "period": "2006",
+            "sv": "MED_RENT_INC_C",
+            "svDesc": "%",
+            "figure": 26.7,
+            "sd_value": ""
+        },
+        {
+            "DC": "C",
+            "DCDesc": "Eastern",
+            "freq": "Y",
+            "period": "2006",
+            "sv": "MED_RENT_INC_C",
+            "svDesc": "%",
+            "figure": 18,
+            "sd_value": ""
+        },
+        {
+            "DC": "D",
+            "DCDesc": "Southern",
+            "freq": "Y",
+            "period": "2006",
+            "sv": "MED_RENT_INC_C",
+            "svDesc": "%",
+            "figure": 14.8,
+            "sd_value": ""
+        },
+        {
+            "DC": "E",
+            "DCDesc": "Yau Tsim Mong",
+            "freq": "Y",
+            "period": "2006",
+            "sv": "MED_RENT_INC_C",
+            "svDesc": "%",
+            "figure": 26,
+            "sd_value": ""
+        },
+        {
+            "DC": "F",
+            "DCDesc": "Sham Shui Po",
+            "freq": "Y",
+            "period": "2006",
+            "sv": "MED_RENT_INC_C",
+            "svDesc": "%",
+            "figure": 19.1,
+            "sd_value": ""
+        },
+        {
+            "DC": "G",
+            "DCDesc": "Kowloon City",
+            "freq": "Y",
+            "period": "2006",
+            "sv": "MED_RENT_INC_C",
+            "svDesc": "%",
+            "figure": 20,
+            "sd_value": ""
+        },
+        {
+            "DC": "H",
+            "DCDesc": "Wong Tai Sin",
+            "freq": "Y",
+            "period": "2006",
+            "sv": "MED_RENT_INC_C",
+            "svDesc": "%",
+            "figure": 15,
+            "sd_value": ""
+        },
+        {
+            "DC": "HK",
+            "DCDesc": "Hong Kong Island",
+            "freq": "Y",
+            "period": "2006",
+            "sv": "MED_RENT_INC_C",
+            "svDesc": "%",
+            "figure": 19.3,
+            "sd_value": ""
+        },
+        {
+            "DC": "J",
+            "DCDesc": "Kwun Tong",
+            "freq": "Y",
+            "period": "2006",
+            "sv": "MED_RENT_INC_C",
+            "svDesc": "%",
+            "figure": 16.2,
+            "sd_value": ""
+        },
+        {
+            "DC": "K",
+            "DCDesc": "Tsuen Wan",
+            "freq": "Y",
+            "period": "2006",
+            "sv": "MED_RENT_INC_C",
+            "svDesc": "%",
+            "figure": 16.3,
+            "sd_value": ""
+        },
+        {
+            "DC": "KLN",
+            "DCDesc": "Kowloon",
+            "freq": "Y",
+            "period": "2006",
+            "sv": "MED_RENT_INC_C",
+            "svDesc": "%",
+            "figure": 17.7,
+            "sd_value": ""
+        },
+        {
+            "DC": "L",
+            "DCDesc": "Tuen Mun",
+            "freq": "Y",
+            "period": "2006",
+            "sv": "MED_RENT_INC_C",
+            "svDesc": "%",
+            "figure": 11.1,
+            "sd_value": ""
+        },
+        {
+            "DC": "M",
+            "DCDesc": "Yuen Long",
+            "freq": "Y",
+            "period": "2006",
+            "sv": "MED_RENT_INC_C",
+            "svDesc": "%",
+            "figure": 14.1,
+            "sd_value": ""
+        },
+        {
+            "DC": "N",
+            "DCDesc": "North",
+            "freq": "Y",
+            "period": "2006",
+            "sv": "MED_RENT_INC_C",
+            "svDesc": "%",
+            "figure": 14.4,
+            "sd_value": ""
+        },
+        {
+            "DC": "NT",
+            "DCDesc": "New Territories",
+            "freq": "Y",
+            "period": "2006",
+            "sv": "MED_RENT_INC_C",
+            "svDesc": "%",
+            "figure": 14.1,
+            "sd_value": ""
+        },
+        {
+            "DC": "P",
+            "DCDesc": "Tai Po",
+            "freq": "Y",
+            "period": "2006",
+            "sv": "MED_RENT_INC_C",
+            "svDesc": "%",
+            "figure": 14.1,
+            "sd_value": ""
+        },
+        {
+            "DC": "Q",
+            "DCDesc": "Sai Kung",
+            "freq": "Y",
+            "period": "2006",
+            "sv": "MED_RENT_INC_C",
+            "svDesc": "%",
+            "figure": 15.3,
+            "sd_value": ""
+        },
+        {
+            "DC": "R",
+            "DCDesc": "Sha Tin",
+            "freq": "Y",
+            "period": "2006",
+            "sv": "MED_RENT_INC_C",
+            "svDesc": "%",
+            "figure": 13.5,
+            "sd_value": ""
+        },
+        {
+            "DC": "S",
+            "DCDesc": "Kwai Tsing",
+            "freq": "Y",
+            "period": "2006",
+            "sv": "MED_RENT_INC_C",
+            "svDesc": "%",
+            "figure": 14.7,
+            "sd_value": ""
+        },
+        {
+            "DC": "T",
+            "DCDesc": "Islands",
+            "freq": "Y",
+            "period": "2006",
+            "sv": "MED_RENT_INC_C",
+            "svDesc": "%",
+            "figure": 17,
+            "sd_value": ""
+        },
+        {
+            "DC": "",
+            "DCDesc": "Total",
+            "freq": "Y",
+            "period": "2011",
+            "sv": "MED_RENT_INC_C",
+            "svDesc": "%",
+            "figure": 13.9,
+            "sd_value": ""
+        },
+        {
+            "DC": "A",
+            "DCDesc": "Central and Western",
+            "freq": "Y",
+            "period": "2011",
+            "sv": "MED_RENT_INC_C",
+            "svDesc": "%",
+            "figure": 24.1,
+            "sd_value": ""
+        },
+        {
+            "DC": "B",
+            "DCDesc": "Wan Chai",
+            "freq": "Y",
+            "period": "2011",
+            "sv": "MED_RENT_INC_C",
+            "svDesc": "%",
+            "figure": 25.6,
+            "sd_value": ""
+        },
+        {
+            "DC": "C",
+            "DCDesc": "Eastern",
+            "freq": "Y",
+            "period": "2011",
+            "sv": "MED_RENT_INC_C",
+            "svDesc": "%",
+            "figure": 16.1,
+            "sd_value": ""
+        },
+        {
+            "DC": "D",
+            "DCDesc": "Southern",
+            "freq": "Y",
+            "period": "2011",
+            "sv": "MED_RENT_INC_C",
+            "svDesc": "%",
+            "figure": 12.1,
+            "sd_value": ""
+        },
+        {
+            "DC": "E",
+            "DCDesc": "Yau Tsim Mong",
+            "freq": "Y",
+            "period": "2011",
+            "sv": "MED_RENT_INC_C",
+            "svDesc": "%",
+            "figure": 26,
+            "sd_value": ""
+        },
+        {
+            "DC": "F",
+            "DCDesc": "Sham Shui Po",
+            "freq": "Y",
+            "period": "2011",
+            "sv": "MED_RENT_INC_C",
+            "svDesc": "%",
+            "figure": 17.7,
+            "sd_value": ""
+        },
+        {
+            "DC": "G",
+            "DCDesc": "Kowloon City",
+            "freq": "Y",
+            "period": "2011",
+            "sv": "MED_RENT_INC_C",
+            "svDesc": "%",
+            "figure": 19.5,
+            "sd_value": ""
+        },
+        {
+            "DC": "H",
+            "DCDesc": "Wong Tai Sin",
+            "freq": "Y",
+            "period": "2011",
+            "sv": "MED_RENT_INC_C",
+            "svDesc": "%",
+            "figure": 11.5,
+            "sd_value": ""
+        },
+        {
+            "DC": "HK",
+            "DCDesc": "Hong Kong Island",
+            "freq": "Y",
+            "period": "2011",
+            "sv": "MED_RENT_INC_C",
+            "svDesc": "%",
+            "figure": 18,
+            "sd_value": ""
+        },
+        {
+            "DC": "J",
+            "DCDesc": "Kwun Tong",
+            "freq": "Y",
+            "period": "2011",
+            "sv": "MED_RENT_INC_C",
+            "svDesc": "%",
+            "figure": 13.2,
+            "sd_value": ""
+        },
+        {
+            "DC": "K",
+            "DCDesc": "Tsuen Wan",
+            "freq": "Y",
+            "period": "2011",
+            "sv": "MED_RENT_INC_C",
+            "svDesc": "%",
+            "figure": 15.6,
+            "sd_value": ""
+        },
+        {
+            "DC": "KLN",
+            "DCDesc": "Kowloon",
+            "freq": "Y",
+            "period": "2011",
+            "sv": "MED_RENT_INC_C",
+            "svDesc": "%",
+            "figure": 15.3,
+            "sd_value": ""
+        },
+        {
+            "DC": "L",
+            "DCDesc": "Tuen Mun",
+            "freq": "Y",
+            "period": "2011",
+            "sv": "MED_RENT_INC_C",
+            "svDesc": "%",
+            "figure": 9.2,
+            "sd_value": ""
+        },
+        {
+            "DC": "M",
+            "DCDesc": "Yuen Long",
+            "freq": "Y",
+            "period": "2011",
+            "sv": "MED_RENT_INC_C",
+            "svDesc": "%",
+            "figure": 12.1,
+            "sd_value": ""
+        },
+        {
+            "DC": "N",
+            "DCDesc": "North",
+            "freq": "Y",
+            "period": "2011",
+            "sv": "MED_RENT_INC_C",
+            "svDesc": "%",
+            "figure": 13.1,
+            "sd_value": ""
+        },
+        {
+            "DC": "NT",
+            "DCDesc": "New Territories",
+            "freq": "Y",
+            "period": "2011",
+            "sv": "MED_RENT_INC_C",
+            "svDesc": "%",
+            "figure": 12.1,
+            "sd_value": ""
+        },
+        {
+            "DC": "P",
+            "DCDesc": "Tai Po",
+            "freq": "Y",
+            "period": "2011",
+            "sv": "MED_RENT_INC_C",
+            "svDesc": "%",
+            "figure": 13.4,
+            "sd_value": ""
+        },
+        {
+            "DC": "Q",
+            "DCDesc": "Sai Kung",
+            "freq": "Y",
+            "period": "2011",
+            "sv": "MED_RENT_INC_C",
+            "svDesc": "%",
+            "figure": 14.3,
+            "sd_value": ""
+        },
+        {
+            "DC": "R",
+            "DCDesc": "Sha Tin",
+            "freq": "Y",
+            "period": "2011",
+            "sv": "MED_RENT_INC_C",
+            "svDesc": "%",
+            "figure": 12.2,
+            "sd_value": ""
+        },
+        {
+            "DC": "S",
+            "DCDesc": "Kwai Tsing",
+            "freq": "Y",
+            "period": "2011",
+            "sv": "MED_RENT_INC_C",
+            "svDesc": "%",
+            "figure": 11.3,
+            "sd_value": ""
+        },
+        {
+            "DC": "T",
+            "DCDesc": "Islands",
+            "freq": "Y",
+            "period": "2011",
+            "sv": "MED_RENT_INC_C",
+            "svDesc": "%",
+            "figure": 13.4,
+            "sd_value": ""
+        },
+        {
+            "DC": "",
+            "DCDesc": "Total",
+            "freq": "Y",
+            "period": "2016",
+            "sv": "MED_RENT_INC_C",
+            "svDesc": "%",
+            "figure": 13.6,
+            "sd_value": ""
+        },
+        {
+            "DC": "A",
+            "DCDesc": "Central and Western",
+            "freq": "Y",
+            "period": "2016",
+            "sv": "MED_RENT_INC_C",
+            "svDesc": "%",
+            "figure": 30.6,
+            "sd_value": ""
+        },
+        {
+            "DC": "B",
+            "DCDesc": "Wan Chai",
+            "freq": "Y",
+            "period": "2016",
+            "sv": "MED_RENT_INC_C",
+            "svDesc": "%",
+            "figure": 31.5,
+            "sd_value": ""
+        },
+        {
+            "DC": "C",
+            "DCDesc": "Eastern",
+            "freq": "Y",
+            "period": "2016",
+            "sv": "MED_RENT_INC_C",
+            "svDesc": "%",
+            "figure": 18.5,
+            "sd_value": ""
+        },
+        {
+            "DC": "D",
+            "DCDesc": "Southern",
+            "freq": "Y",
+            "period": "2016",
+            "sv": "MED_RENT_INC_C",
+            "svDesc": "%",
+            "figure": 11.9,
+            "sd_value": ""
+        },
+        {
+            "DC": "E",
+            "DCDesc": "Yau Tsim Mong",
+            "freq": "Y",
+            "period": "2016",
+            "sv": "MED_RENT_INC_C",
+            "svDesc": "%",
+            "figure": 30.6,
+            "sd_value": ""
+        },
+        {
+            "DC": "F",
+            "DCDesc": "Sham Shui Po",
+            "freq": "Y",
+            "period": "2016",
+            "sv": "MED_RENT_INC_C",
+            "svDesc": "%",
+            "figure": 17.1,
+            "sd_value": ""
+        },
+        {
+            "DC": "G",
+            "DCDesc": "Kowloon City",
+            "freq": "Y",
+            "period": "2016",
+            "sv": "MED_RENT_INC_C",
+            "svDesc": "%",
+            "figure": 18.5,
+            "sd_value": ""
+        },
+        {
+            "DC": "H",
+            "DCDesc": "Wong Tai Sin",
+            "freq": "Y",
+            "period": "2016",
+            "sv": "MED_RENT_INC_C",
+            "svDesc": "%",
+            "figure": 10.2,
+            "sd_value": ""
+        },
+        {
+            "DC": "HK",
+            "DCDesc": "Hong Kong Island",
+            "freq": "Y",
+            "period": "2016",
+            "sv": "MED_RENT_INC_C",
+            "svDesc": "%",
+            "figure": 21,
+            "sd_value": ""
+        },
+        {
+            "DC": "J",
+            "DCDesc": "Kwun Tong",
+            "freq": "Y",
+            "period": "2016",
+            "sv": "MED_RENT_INC_C",
+            "svDesc": "%",
+            "figure": 11.4,
+            "sd_value": ""
+        },
+        {
+            "DC": "K",
+            "DCDesc": "Tsuen Wan",
+            "freq": "Y",
+            "period": "2016",
+            "sv": "MED_RENT_INC_C",
+            "svDesc": "%",
+            "figure": 18.3,
+            "sd_value": ""
+        },
+        {
+            "DC": "KLN",
+            "DCDesc": "Kowloon",
+            "freq": "Y",
+            "period": "2016",
+            "sv": "MED_RENT_INC_C",
+            "svDesc": "%",
+            "figure": 14.4,
+            "sd_value": ""
+        },
+        {
+            "DC": "L",
+            "DCDesc": "Tuen Mun",
+            "freq": "Y",
+            "period": "2016",
+            "sv": "MED_RENT_INC_C",
+            "svDesc": "%",
+            "figure": 8.6,
+            "sd_value": ""
+        },
+        {
+            "DC": "M",
+            "DCDesc": "Yuen Long",
+            "freq": "Y",
+            "period": "2016",
+            "sv": "MED_RENT_INC_C",
+            "svDesc": "%",
+            "figure": 11.3,
+            "sd_value": ""
+        },
+        {
+            "DC": "N",
+            "DCDesc": "North",
+            "freq": "Y",
+            "period": "2016",
+            "sv": "MED_RENT_INC_C",
+            "svDesc": "%",
+            "figure": 13.1,
+            "sd_value": ""
+        },
+        {
+            "DC": "NT",
+            "DCDesc": "New Territories",
+            "freq": "Y",
+            "period": "2016",
+            "sv": "MED_RENT_INC_C",
+            "svDesc": "%",
+            "figure": 11.7,
+            "sd_value": ""
+        },
+        {
+            "DC": "P",
+            "DCDesc": "Tai Po",
+            "freq": "Y",
+            "period": "2016",
+            "sv": "MED_RENT_INC_C",
+            "svDesc": "%",
+            "figure": 15.8,
+            "sd_value": ""
+        },
+        {
+            "DC": "Q",
+            "DCDesc": "Sai Kung",
+            "freq": "Y",
+            "period": "2016",
+            "sv": "MED_RENT_INC_C",
+            "svDesc": "%",
+            "figure": 14,
+            "sd_value": ""
+        },
+        {
+            "DC": "R",
+            "DCDesc": "Sha Tin",
+            "freq": "Y",
+            "period": "2016",
+            "sv": "MED_RENT_INC_C",
+            "svDesc": "%",
+            "figure": 11.6,
+            "sd_value": ""
+        },
+        {
+            "DC": "S",
+            "DCDesc": "Kwai Tsing",
+            "freq": "Y",
+            "period": "2016",
+            "sv": "MED_RENT_INC_C",
+            "svDesc": "%",
+            "figure": 10,
+            "sd_value": ""
+        },
+        {
+            "DC": "T",
+            "DCDesc": "Islands",
+            "freq": "Y",
+            "period": "2016",
+            "sv": "MED_RENT_INC_C",
+            "svDesc": "%",
+            "figure": 13.8,
+            "sd_value": ""
+        },
+        {
+            "DC": "",
+            "DCDesc": "Total",
+            "freq": "Y",
+            "period": "2021",
+            "sv": "MED_RENT_INC_C",
+            "svDesc": "%",
+            "figure": 16.8,
+            "sd_value": ""
+        },
+        {
+            "DC": "A",
+            "DCDesc": "Central and Western",
+            "freq": "Y",
+            "period": "2021",
+            "sv": "MED_RENT_INC_C",
+            "svDesc": "%",
+            "figure": 28,
+            "sd_value": ""
+        },
+        {
+            "DC": "B",
+            "DCDesc": "Wan Chai",
+            "freq": "Y",
+            "period": "2021",
+            "sv": "MED_RENT_INC_C",
+            "svDesc": "%",
+            "figure": 28.1,
+            "sd_value": ""
+        },
+        {
+            "DC": "C",
+            "DCDesc": "Eastern",
+            "freq": "Y",
+            "period": "2021",
+            "sv": "MED_RENT_INC_C",
+            "svDesc": "%",
+            "figure": 19.3,
+            "sd_value": ""
+        },
+        {
+            "DC": "D",
+            "DCDesc": "Southern",
+            "freq": "Y",
+            "period": "2021",
+            "sv": "MED_RENT_INC_C",
+            "svDesc": "%",
+            "figure": 15.7,
+            "sd_value": ""
+        },
+        {
+            "DC": "E",
+            "DCDesc": "Yau Tsim Mong",
+            "freq": "Y",
+            "period": "2021",
+            "sv": "MED_RENT_INC_C",
+            "svDesc": "%",
+            "figure": 32,
+            "sd_value": ""
+        },
+        {
+            "DC": "F",
+            "DCDesc": "Sham Shui Po",
+            "freq": "Y",
+            "period": "2021",
+            "sv": "MED_RENT_INC_C",
+            "svDesc": "%",
+            "figure": 19.6,
+            "sd_value": ""
+        },
+        {
+            "DC": "G",
+            "DCDesc": "Kowloon City",
+            "freq": "Y",
+            "period": "2021",
+            "sv": "MED_RENT_INC_C",
+            "svDesc": "%",
+            "figure": 21.8,
+            "sd_value": ""
+        },
+        {
+            "DC": "H",
+            "DCDesc": "Wong Tai Sin",
+            "freq": "Y",
+            "period": "2021",
+            "sv": "MED_RENT_INC_C",
+            "svDesc": "%",
+            "figure": 13.2,
+            "sd_value": ""
+        },
+        {
+            "DC": "HK",
+            "DCDesc": "Hong Kong Island",
+            "freq": "Y",
+            "period": "2021",
+            "sv": "MED_RENT_INC_C",
+            "svDesc": "%",
+            "figure": 21.9,
+            "sd_value": ""
+        },
+        {
+            "DC": "J",
+            "DCDesc": "Kwun Tong",
+            "freq": "Y",
+            "period": "2021",
+            "sv": "MED_RENT_INC_C",
+            "svDesc": "%",
+            "figure": 14.1,
+            "sd_value": ""
+        },
+        {
+            "DC": "K",
+            "DCDesc": "Tsuen Wan",
+            "freq": "Y",
+            "period": "2021",
+            "sv": "MED_RENT_INC_C",
+            "svDesc": "%",
+            "figure": 20.1,
+            "sd_value": ""
+        },
+        {
+            "DC": "KLN",
+            "DCDesc": "Kowloon",
+            "freq": "Y",
+            "period": "2021",
+            "sv": "MED_RENT_INC_C",
+            "svDesc": "%",
+            "figure": 17.7,
+            "sd_value": ""
+        },
+        {
+            "DC": "L",
+            "DCDesc": "Tuen Mun",
+            "freq": "Y",
+            "period": "2021",
+            "sv": "MED_RENT_INC_C",
+            "svDesc": "%",
+            "figure": 11.4,
+            "sd_value": ""
+        },
+        {
+            "DC": "M",
+            "DCDesc": "Yuen Long",
+            "freq": "Y",
+            "period": "2021",
+            "sv": "MED_RENT_INC_C",
+            "svDesc": "%",
+            "figure": 14.6,
+            "sd_value": ""
+        },
+        {
+            "DC": "N",
+            "DCDesc": "North",
+            "freq": "Y",
+            "period": "2021",
+            "sv": "MED_RENT_INC_C",
+            "svDesc": "%",
+            "figure": 16.8,
+            "sd_value": ""
+        },
+        {
+            "DC": "NT",
+            "DCDesc": "New Territories",
+            "freq": "Y",
+            "period": "2021",
+            "sv": "MED_RENT_INC_C",
+            "svDesc": "%",
+            "figure": 14.8,
+            "sd_value": ""
+        },
+        {
+            "DC": "P",
+            "DCDesc": "Tai Po",
+            "freq": "Y",
+            "period": "2021",
+            "sv": "MED_RENT_INC_C",
+            "svDesc": "%",
+            "figure": 19.6,
+            "sd_value": ""
+        },
+        {
+            "DC": "Q",
+            "DCDesc": "Sai Kung",
+            "freq": "Y",
+            "period": "2021",
+            "sv": "MED_RENT_INC_C",
+            "svDesc": "%",
+            "figure": 17.7,
+            "sd_value": ""
+        },
+        {
+            "DC": "R",
+            "DCDesc": "Sha Tin",
+            "freq": "Y",
+            "period": "2021",
+            "sv": "MED_RENT_INC_C",
+            "svDesc": "%",
+            "figure": 14.6,
+            "sd_value": ""
+        },
+        {
+            "DC": "S",
+            "DCDesc": "Kwai Tsing",
+            "freq": "Y",
+            "period": "2021",
+            "sv": "MED_RENT_INC_C",
+            "svDesc": "%",
+            "figure": 12.6,
+            "sd_value": ""
+        },
+        {
+            "DC": "T",
+            "DCDesc": "Islands",
+            "freq": "Y",
+            "period": "2021",
+            "sv": "MED_RENT_INC_C",
+            "svDesc": "%",
+            "figure": 15.3,
+            "sd_value": ""
+        }
+    ]
+}

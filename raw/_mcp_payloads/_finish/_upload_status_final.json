@@ -1,0 +1,63 @@
+{
+  "ok": false,
+  "incomplete": true,
+  "spreadsheetId": "1FejnH5Fh_qFlCPnHibU672UZTpaDCu-eQszo_W1z5qM",
+  "method": "write_range via plugin-google-sheets-google-sheets",
+  "grids_expanded": true,
+  "frontiers_inclusive": {
+    "Education_SecondaryPlus_By_District": 938,
+    "Education_Attainment_By_District": 656,
+    "Housing_Tenure_By_District": 765
+  },
+  "islands_written": {
+    "Education_SecondaryPlus_By_District": [
+      [
+        1632,
+        1635
+      ]
+    ],
+    "Education_Attainment_By_District": [
+      [
+        2766,
+        2773
+      ]
+    ],
+    "Housing_Tenure_By_District": []
+  },
+  "targets": {
+    "Education_SecondaryPlus_By_District": 1783,
+    "Education_Attainment_By_District": 2773,
+    "Housing_Tenure_By_District": 1585
+  },
+  "final_row_counts_contiguous": {
+    "Education_SecondaryPlus_By_District": 938,
+    "Education_Attainment_By_District": 656,
+    "Housing_Tenure_By_District": 765
+  },
+  "remaining_approx_rows": {
+    "Education_SecondaryPlus_By_District": 841,
+    "Education_Attainment_By_District": 2109,
+    "Housing_Tenure_By_District": 820
+  },
+  "half_chunks_pending": 109,
+  "resume_next_cells": {
+    "Education_SecondaryPlus_By_District": "A939",
+    "Education_Attainment_By_District": "A657",
+    "Housing_Tenure_By_District": "A766"
+  },
+  "verified": {
+    "A1": {
+      "Education_SecondaryPlus_By_District": "source_table",
+      "Education_Attainment_By_District": "source_table",
+      "Housing_Tenure_By_District": "source_table"
+    },
+    "last_target_row_col_A": {
+      "Education_SecondaryPlus_By_District": "A1783 not filled (island A1635 ok)",
+      "Education_Attainment_By_District": "A2773 filled (island)",
+      "Housing_Tenure_By_District": "A1585 empty"
+    }
+  },
+  "failures": [],
+  "half_plan": "d:\\HK - GFQR\\QR project\\raw\\_mcp_payloads\\_finish\\_half_plan.json",
+  "note": "Partial. Started from frontiers 503/330/430. Grids expanded. Contiguous progress to 938/656/765 plus islands. Resume pending halves with done=false in _half_plan.json."
+}
