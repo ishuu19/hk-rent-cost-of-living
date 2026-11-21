@@ -3,36 +3,80 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HK Home Finder</title>
-<style>
-  body { font-family: Arial, sans-serif; max-width: 720px; margin: 40px auto; padding: 0 16px; color: #222; line-height: 1.55; }
-  h1 { font-size: 24px; margin-bottom: 4px; } .sub { color: #666; margin-top: 0; }
-  a.card { display: block; padding: 14px 16px; margin: 10px 0; border: 1px solid #dde3ee; border-radius: 8px; text-decoration: none; color: #222; }
-  a.card:hover { border-color: #1f5fbf; background: #f6f9fe; }
-  a.card b { color: #1f5fbf; } small { color: #666; }
-  #health { font-size: 13px; color: #666; }
-</style>
+<title>HK Home Finder: where in Hong Kong should you live?</title>
+<meta name="description" content="Tell us your school, work and budget. We rank Hong Kong districts for you, show real listings and transit times, and test whether the ranking holds up.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-<h1>HK Home Finder</h1>
-<p class="sub">Daily Hong Kong rental listings, cleaned and matched to you.</p>
+<a class="skip" href="#results">Skip to results</a>
+<div class="shell">
+  <aside class="side">
+    <div class="brand">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><path d="M4 24 L13 12 L21 20 L30 8" fill="none" stroke="#C98100" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="4" cy="24" r="3.4" fill="#10222C" stroke="#E9F1F3" stroke-width="2"/><circle cx="13" cy="12" r="3.4" fill="#10222C" stroke="#E9F1F3" stroke-width="2"/><circle cx="21" cy="20" r="3.4" fill="#10222C" stroke="#E9F1F3" stroke-width="2"/><circle cx="30" cy="8" r="3.4" fill="#10222C" stroke="#E9F1F3" stroke-width="2"/></svg>
+      <div><b>HK Home Finder</b><span>Rent smarter, commute shorter</span></div>
+    </div>
+    <button class="formtoggle" id="formtoggle" type="button" aria-expanded="true" aria-controls="form">Edit your search</button>
+    <form id="form" autocomplete="off">
+      <fieldset class="grp" style="border-top:0;padding-top:0">
+        <legend>About you</legend>
+        <label>First name (optional)<input name="name" maxlength="40"></label>
+        <label>Monthly income (HK$)<input name="income" inputmode="numeric" placeholder="15000"></label>
+        <label>Household size<input name="household" type="number" min="1" max="10" value="1"></label>
+      </fieldset>
+      <fieldset class="grp">
+        <legend>Where you go</legend>
+        <label>University or school<select name="school" id="school"></select></label>
+        <label>Working place<input name="work" id="work" list="workplaces" placeholder="Start typing a district or hub"></label>
+        <datalist id="workplaces"></datalist>
+        <div class="row2">
+          <label>Leave for work at<input name="workTime" type="time" value="08:30"></label>
+          <label>Leave school at<input name="schoolTime" type="time" value="08:00"></label>
+        </div>
+        <label>Transit you will use<select name="mode"><option>Both (fastest)</option><option>MTR</option><option>Bus/LRT</option></select></label>
+        <div><span class="hint" style="display:block;margin-bottom:6px">Which trip matters more?</span>
+          <div class="seg" role="radiogroup" aria-label="Commute priority">
+            <input type="radio" name="priority" id="p1" value="School"><label for="p1">School</label>
+            <input type="radio" name="priority" id="p2" value="Both" checked><label for="p2">Both</label>
+            <input type="radio" name="priority" id="p3" value="Work"><label for="p3">Work</label>
+          </div></div>
+      </fieldset>
+      <fieldset class="grp">
+        <legend>Money and space</legend>
+        <div class="row2">
+          <label>Rent budget<input name="rentBudget" inputmode="numeric" placeholder="HK$/month"></label>
+          <label>Grocery budget<input name="groceryBudget" inputmode="numeric" placeholder="HK$/month"></label>
+        </div>
+        <div class="row2">
+          <label>Min bedrooms<input name="minBeds" type="number" min="0" max="6" value="0"></label>
+          <label>Min size (sq ft)<input name="minSize" inputmode="numeric" placeholder="250"></label>
+        </div>
+      </fieldset>
+      <fieldset class="grp">
+        <legend>The feel of the area</legend>
+        <div><span class="hint" style="display:block;margin-bottom:6px">Vibe</span>
+          <div class="seg" role="radiogroup" aria-label="Area vibe">
+            <input type="radio" name="vibe" id="v1" value="Quiet"><label for="v1">Quiet</label>
+            <input type="radio" name="vibe" id="v2" value="Balanced" checked><label for="v2">Balanced</label>
+            <input type="radio" name="vibe" id="v3" value="Busy"><label for="v3">Busy</label>
+          </div></div>
+        <div><span class="hint" style="display:block;margin-bottom:6px">Quality of life (air, parks, safety)</span>
+          <div class="seg" role="radiogroup" aria-label="Quality of life">
+            <input type="radio" name="qol" id="q1" value="Low"><label for="q1">Basic</label>
+            <input type="radio" name="qol" id="q2" value="Balanced" checked><label for="q2">Balanced</label>
+            <input type="radio" name="qol" id="q3" value="High"><label for="q3">High</label>
+          </div></div>
+        <label class="check"><input type="checkbox" name="commute" checked><span>Include live transit times from Google Maps<br><span class="hint">Next weekday at the times above.</span></span></label>
+      </fieldset>
+      <button class="go" id="go" type="submit">Find my area</button>
+    </form>
+  </aside>
 
-<a class="card" href="https://docs.google.com/spreadsheets/d/1HaD1TKymcWaBkZpvP46HO8Ay1DHqHIKWZc_0euifz0I/edit" target="_blank" rel="noopener">
-  <b>Open the Finder sheet →</b><br><small>Fill the yellow cells, then use the Recalculate link in cell D19.</small></a>
-
-<a class="card" href="/collect.html">
-  <b>Collect 28Hse / Squarefoot / Spacious listings →</b><br><small>Install the Send to Finder bookmark and browse those sites yourself.</small></a>
-
-<h3>What runs automatically (Hong Kong time)</h3>
-<ul>
-  <li>~03:00: Midland, Centaline and Ricacorp are scraped.</li>
-  <li>~05:00: listings are cleaned and de-duplicated, the Backend tabs and Finder are updated, and a summary goes to Telegram (@rentparserhkbot).</li>
-  <li>Any failure or block also sends a Telegram alert.</li>
-</ul>
-<p id="health">Checking service…</p>
-<script>
-fetch('/api/health').then(r => r.json()).then(j => { document.getElementById('health').textContent = 'Service is up (' + new Date(j.time).toLocaleString('en-HK', { timeZone: 'Asia/Hong_Kong' }) + ' HKT).'; })
-  .catch(() => { document.getElementById('health').textContent = 'Service check failed.'; });
-</script>
+  <main class="main" id="results" aria-live="polite" aria-busy="false">
+    <div id="out"><div class="skeleton" style="height:220px"></div><div class="skeleton"></div></div>
+  </main>
+</div>
+<script src="/app.js" defer></script>
 </body>
 </html>

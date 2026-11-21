@@ -112,7 +112,7 @@ export function recommend(inp, ctx) {
     const el = eligible(listings, inp, s.cap);
     const res = rankAreas(inp, el, { profiles, centroid, dest, ws, ww });
     const ok = res.filter(a => a.eligible >= s.minPer);
-    if (ok.length >= DEFAULTS.areas || s === steps[steps.length - 1]) { chosen = { s, el, areas: ok.slice(0, DEFAULTS.areas) }; break; }
+    if (ok.length >= DEFAULTS.areas || s === steps[steps.length - 1]) { chosen = { s, el, areas: ok.slice(0, DEFAULTS.areas), all: res, minPer: s.minPer }; break; }
   }
   if (chosen.s.label) warnings.push(chosen.s.label);
   const el = chosen.el;
@@ -135,7 +135,7 @@ export function recommend(inp, ctx) {
     }
     return { rank: i + 1, ...a, listings: picks };
   });
-  return { inputs: inp, ladderStep: chosen.s.step, warnings, areas: results, eligibleTotal: el.length, weights: { area: areaWeights(inp.qol), commute: { ws, ww } } };
+  return { inputs: inp, ladderStep: chosen.s.step, warnings, areas: results, ranking: chosen.all.map(a => ({ district: a.district, score: a.score, eligible: a.eligible, enough: a.eligible >= chosen.minPer, components: a.components })), eligibleTotal: el.length, weights: { area: areaWeights(inp.qol), commute: { ws, ww } } };
 }
 
 function rankAreas(inp, el, { profiles, centroid, dest, ws, ww }) {

@@ -15,12 +15,15 @@ export function haversineKm(a, b) {
   return 2 * R * Math.asin(Math.sqrt(h));
 }
 
+// A blank coordinate cell must be NaN, not 0 (0 puts the neighbourhood in the Atlantic and wrecks district centroids).
+const coord = v => (v === '' || v == null ? NaN : Number(v));
+
 export class Gazetteer {
   /** rows: [{neighbourhood, district, latitude, longitude}] */
   constructor(rows) {
     this.hoods = rows
       .filter(r => r.neighbourhood && r.district)
-      .map(r => ({ id: String(r.neighbourhood_id || ''), name: r.neighbourhood.trim(), key: key(r.neighbourhood), district: r.district.trim(), lat: Number(r.latitude), lon: Number(r.longitude) }));
+      .map(r => ({ id: String(r.neighbourhood_id || ''), name: r.neighbourhood.trim(), key: key(r.neighbourhood), district: r.district.trim(), lat: coord(r.latitude), lon: coord(r.longitude) }));
     this.byId = new Map(this.hoods.filter(h => h.id).map(h => [h.id, h]));
     this.byKey = new Map();
     for (const h of this.hoods) {

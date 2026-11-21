@@ -72,3 +72,9 @@ Fill in the Finder: school (B7), work (B8), commute mode (B17), time to go to wo
 4. It also runs in the daily `/api/cron/finalize` when `GOOGLE_MAPS_API_KEY` is set.
 
 Time in B18 is the departure time for trips that start at work; B19 for trips that start at school (next weekday, Hong Kong time). Each run makes 7 Routes API requests.
+
+## The website (public/index.html)
+
+Open the Vercel URL. The page (`public/index.html`, `styles.css`, `app.js`, no build step) calls `POST /api/finder`, which runs the same scorer as the repo (`src/score/score.js`) over the live listings in Neon and the reference tabs in the Sheet, and returns the top 3 areas, listings, trends and the statistical checks (`src/web/stats.js`). Live transit times use `GOOGLE_MAPS_API_KEY` (8 searches per IP per hour, results cached 6 hours). The old operations page is `/ops.html`.
+
+Vercel Deployment Protection must be off for the production URL (Settings, Deployment Protection) or visitors will be asked to log in to Vercel. Apps Script calls keep working either way when they send the bypass header.

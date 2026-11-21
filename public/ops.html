@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HK Home Finder</title>
+<style>
+  body { font-family: Arial, sans-serif; max-width: 720px; margin: 40px auto; padding: 0 16px; color: #222; line-height: 1.55; }
+  h1 { font-size: 24px; margin-bottom: 4px; } .sub { color: #666; margin-top: 0; }
+  a.card { display: block; padding: 14px 16px; margin: 10px 0; border: 1px solid #dde3ee; border-radius: 8px; text-decoration: none; color: #222; }
+  a.card:hover { border-color: #1f5fbf; background: #f6f9fe; }
+  a.card b { color: #1f5fbf; } small { color: #666; }
+  #health { font-size: 13px; color: #666; }
+</style>
+</head>
+<body>
+<h1>HK Home Finder</h1>
+<p class="sub">Daily Hong Kong rental listings, cleaned and matched to you.</p>
+
+<a class="card" href="https://docs.google.com/spreadsheets/d/1HaD1TKymcWaBkZpvP46HO8Ay1DHqHIKWZc_0euifz0I/edit" target="_blank" rel="noopener">
+  <b>Open the Finder sheet →</b><br><small>Fill the yellow cells, then use the Recalculate link in cell D19.</small></a>
+
+<a class="card" href="/collect.html">
+  <b>Collect 28Hse / Squarefoot / Spacious listings →</b><br><small>Install the Send to Finder bookmark and browse those sites yourself.</small></a>
+
+<h3>What runs automatically (Hong Kong time)</h3>
+<ul>
+  <li>~03:00: Midland, Centaline and Ricacorp are scraped.</li>
+  <li>~05:00: listings are cleaned and de-duplicated, the Backend tabs and Finder are updated, and a summary goes to Telegram (@rentparserhkbot).</li>
+  <li>Any failure or block also sends a Telegram alert.</li>
+</ul>
+<p id="health">Checking service…</p>
+<script>
+fetch('/api/health').then(r => r.json()).then(j => { document.getElementById('health').textContent = 'Service is up (' + new Date(j.time).toLocaleString('en-HK', { timeZone: 'Asia/Hong_Kong' }) + ' HKT).'; })
+  .catch(() => { document.getElementById('health').textContent = 'Service check failed.'; });
+</script>
+</body>
+</html>
