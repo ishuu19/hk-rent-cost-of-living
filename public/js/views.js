@@ -75,7 +75,7 @@ export function trendsSection(d) {
   const cell = (title, svg) => `<div class="card"><h3>${esc(title)}</h3>${svg}</div>`;
   const delta = d.areas.map((a, i) => `<span class="chip dot" style="--c:${LINE[i]}">${esc(a.district)} ${(() => { const v = change(t.rent[i].points); return v == null ? '–' : `${v >= 0 ? '+' : '−'}${Math.abs(Math.round(v * 100))}%`; })()}</span>`).join('');
   return `<section id="trends"><div class="row"><h2>Trends</h2><div class="chips">${delta}</div></div>
-    <div class="grid2">${cell('Rent, HK$ per sq ft', lineChart(S(t.rent)))}${cell('Air quality, AQHI', lineChart(S(aq)))}${cell('Rent to income, %', lineChart(S(t.rentToIncome)))}
+    <div class="grid2 trends">${cell('Rent, HK$ per sq ft', lineChart(S(t.rent)))}${cell('Air quality, AQHI', lineChart(S(aq)))}${cell('Rent to income, %', lineChart(S(t.rentToIncome)))}
     <div class="card"><h3>Against all 18 districts</h3><div style="display:grid;gap:14px">${[
       ['Income', 'median_hh_income', fmt], ['Air quality', 'aqhi_12m', f1], ['Density', 'density_per_km2', fmt], ['Facilities', 'facilities_per_10k', f1], ['Rent to income', 'rent_to_income_pct', f1],
     ].map(([n, k, f]) => `<div style="display:grid;grid-template-columns:110px 1fr;align-items:center;gap:12px"><span class="sub">${n}</span>${strip(by(k), top, f)}</div>`).join('')}</div></div></div></section>`;
@@ -102,8 +102,8 @@ export function testsSection(d) {
   const prows = pr.map(r => { const i = d.areas.findIndex(a => a.district === r.district); return { name: r.district, color: LINE[i], lo: r.ci.lo, hi: r.ci.hi, mid: r.ci.median, label: `HK$${f1(r.ci.median)}`, title: `n=${r.ci.n}` }; });
   const pchips = pr.map(r => { const i = d.areas.findIndex(a => a.district === r.district), m = r.vsRest; return `<span class="chip dot" style="--c:${LINE[i]}">${esc(r.district)} ${m ? `${m.effect < 0 ? 'cheaper' : 'dearer'} · ${pfmt(m.p)}` : ''}</span>`; }).join('');
   return `<section id="tests"><h2>Tests</h2>
-    <div class="grid2">
+    <div class="grid3 tests">
     <div class="card"><h3>Weights ${verdict(few ? wr.pFirst : wr.pTop3, 0.8, 0.5, ['Stable', 'Mostly stable', 'Fragile'])}</h3><div class="stat"><div class="big num">${pct(wr.pFirst)}</div><div class="sub">${esc(win)} first · ${fmt(st.draws)} re-weightings · ${keep}/${st.leaveOut.length} without one criterion</div></div><div style="height:16px"></div><svg class="chart" viewBox="0 0 ${W} ${rows.length * ROW + 4}" role="img" aria-label="How often each district ranks first">${bars}</svg></div>
-    <div class="card"><h3>Budget ${fit && fit.top ? verdict(fit.top.p, 0.6, 0.25, ['Plenty', 'Some', 'Few']) : ''}</h3>${fitCard}</div></div>
-    <div class="card"><h3>Price per sq ft</h3>${prows.length ? intervalPlot(prows, { min: Math.min(...allv) * 0.9, max: Math.max(...allv) * 1.08, ref: e.price.restMedian, refLabel: `Others HK$${f1(e.price.restMedian)}`, left: 130 }) : ''}<div style="height:12px"></div><div class="chips">${pchips}</div></div></section>`;
+    <div class="card"><h3>Budget ${fit && fit.top ? verdict(fit.top.p, 0.6, 0.25, ['Plenty', 'Some', 'Few']) : ''}</h3>${fitCard}</div>
+    <div class="card"><h3>Price per sq ft</h3>${prows.length ? intervalPlot(prows, { min: Math.min(...allv) * 0.9, max: Math.max(...allv) * 1.08, ref: e.price.restMedian, refLabel: `Others HK$${f1(e.price.restMedian)}`, left: 130 }) : ''}<div style="height:12px"></div><div class="chips">${pchips}</div></div></div></section>`;
 }

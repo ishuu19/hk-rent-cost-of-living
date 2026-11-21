@@ -25,7 +25,7 @@ svg{display:block;max-width:100%}
 .skip{position:absolute;left:12px;top:-60px;background:var(--primary);color:var(--primary-fg);padding:8px 14px;border-radius:var(--r-sm);z-index:100}.skip:focus{top:12px}
 
 /* layout */
-.wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 24px}
+.wrap{width:100%;max-width:1680px;margin:0 auto;padding:0 clamp(16px,3vw,48px)}
 .bar{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--border)}
 .bar .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:-.01em;text-decoration:none}
@@ -146,3 +146,27 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .card>svg.chart{max-width:720px;width:100%;height:auto;display:block}
 .table{overflow-x:auto}
 @media (max-width:640px){.table table{min-width:560px}.chart{min-width:0}}
+#out{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:48px 24px;align-items:start}
+#out>*{grid-column:1/-1;min-width:0}
+#out section{display:grid;gap:16px;align-content:start}
+.tests,.trends{align-items:stretch}
+@media (min-width:1100px){
+  #out>#score{grid-column:span 7}
+  #out>#transit{grid-column:span 5}
+  #out>#score .card,#out>#transit .table{height:auto}
+  .trends{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .tests{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .line{padding:48px 64px 36px}
+  .fields{grid-template-columns:repeat(6,minmax(0,1fr))}
+}
+@media (min-width:1100px) and (max-width:1399px){.trends{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:1099px){.tests,.trends{grid-template-columns:1fr}.trends{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.trends{grid-template-columns:1fr}}
+.card>svg.chart{max-width:none}
+.line svg{max-height:200px}
+@media (min-width:1100px){.line{padding:32px 64px 24px}}
+@media (min-width:1100px){
+  #out>#score{grid-column:1/8;grid-row:2}
+  #out>#listings{grid-column:1/8;grid-row:3}
+  #out>#transit{grid-column:8/-1;grid-row:2/4}
+}
