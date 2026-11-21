@@ -8,14 +8,15 @@ export const LAYOUT = {
   inputs: 'B7:B19',        // B7 school, B8 work, B17 mode, B18 time to go to work, B19 time to go to school
   areas: 'B24:B26',        // names of the 3 top areas
   statusCell: 'C18',
-  workToHome:   { first: 54 },  // result rows, columns B to G: Trip, Departs, Arrives, Changes, Time Needed (min), Route
-  workToSchool: { first: 59 },
-  schoolToHome: { first: 64 },
-  headers: [53, 58, 63],
+  workToHome:   { first: 53 },  // 3 result rows each. A = rank, B:E (merged) = trip and route text, F = Time Needed (min)
+  workToSchool: { first: 58 },
+  schoolToHome: { first: 63 },
+  headers: [52, 57, 62],
   topN: 3,
 };
 const at = a1 => `'${TAB}'!${a1}`;
-const blank = () => ['', '', '', '', '', ''];
+const blank = () => ['', '', '', '', ''];
+const changesText = n => (n ? `${n} change${n > 1 ? 's' : ''}` : 'direct');
 
 // A time-formatted cell can come back as a day fraction (0.75 = 18:00); text like "8:30" is kept.
 export function asHHMM(v, fallback) {
@@ -51,13 +52,13 @@ export async function runCommute({ now = new Date(), fetchImpl = fetch, key = pr
       requests++;
       const routes = (await transitRoutes({ key, from, to, modes, departureTime, alternatives, fetchImpl }))
         .map(summariseRoute).sort((x, y) => x.minutes - y.minutes).slice(0, alternatives ? LAYOUT.topN : 1);
-      return routes.length ? routes.map(r => [label, r.departs, r.arrives, r.changes, r.minutes, r.text]) : [[label, '', '', '', '', 'No transit route found']];
+      return routes.length ? routes.map(r => [`${label}: ${r.text}. Leaves ${r.departs}, arrives ${r.arrives}, ${changesText(r.changes)}.`, '', '', '', r.minutes]) : [[`${label}: no transit route found`, '', '', '', '']];
     } catch (e) {
       failures.push(`${name}: ${e.message}`);
-      return [[label, '', '', '', '', `Error: ${e.message}`]];
+      return [[`${label}: Error: ${e.message}`, '', '', '', '']];
     }
   }
-  const put = (first, rows) => { while (rows.length < LAYOUT.topN) rows.push(blank()); return writeRange(at(`B${first}:G${first + LAYOUT.topN - 1}`), rows); };
+  const put = (first, rows) => { while (rows.length < LAYOUT.topN) rows.push(blank()); return writeRange(at(`B${first}:F${first + LAYOUT.topN - 1}`), rows); };
 
   // WORK to HOME and SCHOOL to HOME: one best route per area (row 1, 2, 3 = area 1, 2, 3). WORK to SCHOOL does not depend on the area: 3 best routes.
   const w2h = [], s2h = [];

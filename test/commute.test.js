@@ -67,10 +67,11 @@ test('runCommute: 3 areas -> 9 results on the Finder', async () => {
   assert.deepEqual(f.calls[0].body.transitPreferences.allowedTravelModes, ['BUS', 'LIGHT_RAIL']);
   assert.equal(f.calls[0].opts.headers['X-Goog-Api-Key'], KEY);
   assert.deepEqual([0, 1, 2].map(i => cells.get(`F${LAYOUT.workToHome.first + i}`)), [33, 33, 33]);  // best route per area
-  assert.deepEqual([0, 1, 2].map(i => cells.get(`B${LAYOUT.workToHome.first + i}`)), ['Lok Fu > Fo Tan', 'Lok Fu > Tai Po', 'Lok Fu > Tuen Mun']);
-  assert.deepEqual([0, 1, 2].map(i => cells.get(`B${LAYOUT.schoolToHome.first + i}`)), ['HKBU > Fo Tan', 'HKBU > Tai Po', 'HKBU > Tuen Mun']);
+  assert.deepEqual([0, 1, 2].map(i => cells.get(`B${LAYOUT.workToHome.first + i}`).split(':')[0]), ['Lok Fu > Fo Tan', 'Lok Fu > Tai Po', 'Lok Fu > Tuen Mun']);
+  assert.deepEqual([0, 1, 2].map(i => cells.get(`B${LAYOUT.schoolToHome.first + i}`).split(':')[0]), ['HKBU > Fo Tan', 'HKBU > Tai Po', 'HKBU > Tuen Mun']);
   assert.deepEqual([0, 1, 2].map(i => cells.get(`F${LAYOUT.workToSchool.first + i}`)), [33, 37, 41]);  // 3 alternatives, sorted
-  assert.equal(cells.get(`G${LAYOUT.workToHome.first}`), 'MTR Kwun Tong Line (X > Y)');
+  assert.equal(cells.get(`B${LAYOUT.workToHome.first}`), 'Lok Fu > Fo Tan: MTR Kwun Tong Line (X > Y). Leaves 18:05, arrives 18:40, direct.');
+  assert.deepEqual([LAYOUT.workToHome.first, LAYOUT.workToSchool.first, LAYOUT.schoolToHome.first], [53, 58, 63]);
   assert.match(cells.get('C18'), /^Commute last run 2026-11-22 18:00 HKT\. From work 2026-11-23 09:00, from school 2026-11-23 17:00 HKT\. Mode: Bus\/LRT\. 7 requests\.$/);
   assert.ok(![...cells.values()].some(v => String(v).includes(KEY)), 'the key is never written to the sheet');
 });
@@ -106,7 +107,7 @@ test('runCommute: API error is shown, other trips still run, key is redacted', a
   const r = await runCommute({ now: new Date('2026-11-22T10:00:00Z'), fetchImpl: f, key: KEY });
   assert.equal(r.ok, false);
   assert.equal(cells.get(`F${LAYOUT.workToHome.first}`), 20);
-  assert.match(cells.get(`G${LAYOUT.workToHome.first + 1}`), /^Error: Routes API HTTP 403: API key \[key\] is not allowed$/);
+  assert.match(cells.get(`B${LAYOUT.workToHome.first + 1}`), /^Lok Fu > Tai Po: Error: Routes API HTTP 403: API key \[key\] is not allowed$/);
   assert.match(cells.get('C18'), /1 failed\.$/);
   assert.ok(![...cells.values()].some(v => String(v).includes(KEY)));
 });
