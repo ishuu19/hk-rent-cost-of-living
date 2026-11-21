@@ -9,6 +9,7 @@ import { readTable } from '../sheets/client.js';
 import { pickRepresentatives } from '../clean/dedupe.js';
 import { sourceKey } from '../clean/normalize.js';
 import { toHKTString } from '../clean/parse.js';
+import { runCommute } from './commute.js';
 
 const today = (d = new Date()) => toHKTString(d).slice(0, 10); // run_id = HK date
 
@@ -71,7 +72,13 @@ export async function finalize() {
     `${runs.map(r => `${r.status === 'ok' ? '✅' : r.status === 'failed' ? '❌' : '⚠️'} ${esc(r.site)}: ${r.cards} listings`).join('\n') || 'No site scraped today.'}\n` +
     `Collect by hand (they block automated access): ${SITES.filter(s => s.blocked).map(s => esc(s.name)).join(', ')}\n` +
     `Listings_History: ${h.rows} rows (${h.added} new flats added, ${h.updated} updated, ${h.duplicatesNotAdded} duplicates not added). Active: ${h.active}, new in 24h: ${h.newIn24h}`);
-  return { ...h, retired, runs: runs.length };
+  // Refresh the Commute_Test tab with the day's transit times. Needs GOOGLE_MAPS_API_KEY; a failure never stops the daily run.
+  let commute = null;
+  if (process.env.GOOGLE_MAPS_API_KEY) {
+    try { commute = await runCommute({ now }); }
+    catch (e) { commute = { ok: false, message: e.message }; await notify(`⚠️ <b>Commute check</b> failed: ${esc(e.message).slice(0, 300)}`); }
+  }
+  return { ...h, retired, runs: runs.length, commute };
 }
 
 /** Server job = listings only: clean, dedupe, freshness, then write Listings_History. The Finder is sheet formulas. */

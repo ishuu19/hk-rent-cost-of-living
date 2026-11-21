@@ -61,3 +61,16 @@ On the free Hobby plan, cron jobs run **once a day** (**TO VERIFY**: sources dis
 1. Open the sheet → **Extensions → Apps Script**. Delete the sample code and paste `Relay.gs` (the copy Claude sent you, with `RELAY_KEY` filled in).
 2. **Deploy → New deployment → Select type: Web app**. Execute as: **Me**. Who has access: **Anyone**. Click **Deploy**, then approve the permissions.
 3. Copy the **Web app URL** (ends in `/exec`) into Vercel as `SHEETS_RELAY_URL`, then redeploy.
+
+## Commute check (Commute_Test tab)
+
+Type a work place, a home and a school in the **Commute_Test** tab. The app asks the Google Routes API for transit routes and shows the 3 fastest for WORK to HOME, WORK to SCHOOL and SCHOOL to HOME.
+
+1. In Google Cloud, enable the **Routes API** and create an API key restricted to the Routes API (billing must be on).
+2. In Vercel, Settings, Environment Variables, add `GOOGLE_MAPS_API_KEY` (the key) and `COMMUTE_KEY` (any random string). Redeploy.
+3. In the tab, put the link `https://<app>.vercel.app/api/commute?key=<COMMUTE_KEY>` in cell B11 and click it to run.
+4. It also runs by itself in the daily `/api/cron/finalize` (about 05:00 HKT) when `GOOGLE_MAPS_API_KEY` is set. A failure there only sends a Telegram alert.
+
+Departure time is the next weekday at the time in B9 (Hong Kong time, public holidays not checked). B10 can link to the Finder's Commute mode (MTR, Bus/LRT or both).
+Each run makes 3 Routes API requests.
+
