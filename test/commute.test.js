@@ -7,8 +7,7 @@ import { runCommute, LAYOUT } from '../src/jobs/commute.js';
 
 const KEY = 'AIza' + 'k'.repeat(35);
 function fakeSheet(inputs) {
-  const cells = new Map(); // "B6" -> value
-  inputs.forEach((v, i) => cells.set(`B${6 + i}`, v));
+  const cells = new Map(Object.entries(inputs)); // "B8" -> value
   const col = c => c.charCodeAt(0) - 65;
   const parse = ref => { const m = ref.match(/!([A-Z])(\d+)(?::([A-Z])(\d+))?$/); return { c1: col(m[1]), r1: +m[2], c2: col(m[3] || m[1]), r2: +(m[4] || m[2]) }; };
   useFakeSheets({
@@ -56,46 +55,51 @@ test('summariseRoute', () => {
   assert.equal(summariseRoute({ duration: '600s', legs: [{ steps: [{ travelMode: 'WALK' }] }] }).text, 'Walking only');
 });
 
-test('runCommute: 3 trips, best 3 routes each, sorted, written to the tab', async () => {
-  const cells = fakeSheet(['Lok Fu', 'Fo Tan', 'HKBU', 0.75, 'Bus/LRT']);
-  const f = fakeFetch(body => ({ json: { routes: [route(41, [step('BUS', '104', 'A', 'B', T0, T1)]), route(33, [step('SUBWAY', 'Kwun Tong Line', 'X', 'Y', T0, T1)]),
+test('runCommute: 3 areas -> 9 results on the Finder', async () => {
+  const cells = fakeSheet({ B7: 'HKBU', B8: 'Lok Fu', B17: 'Bus/LRT', B18: 0.375, B19: '17:00', B24: 'Fo Tan', B25: 'Tai Po', B26: 'Tuen Mun' });
+  const f = fakeFetch(() => ({ json: { routes: [route(41, [step('BUS', '104', 'A', 'B', T0, T1)]), route(33, [step('SUBWAY', 'Kwun Tong Line', 'X', 'Y', T0, T1)]),
     route(37, [step('BUS', '1', 'C', 'D', T0, T1)]), route(60, [])] } }));
   const r = await runCommute({ now: new Date('2026-11-22T10:00:00Z'), fetchImpl: f, key: KEY });
   assert.equal(r.ok, true);
-  assert.equal(f.calls.length, 3);
-  assert.deepEqual(f.calls.map(c => [c.body.origin.address ?? 'point', c.body.destination.address ?? 'point']), [['Lok Fu, Hong Kong', 'Fo Tan, Hong Kong'], ['Lok Fu, Hong Kong', 'point'], ['point', 'Fo Tan, Hong Kong']]);
-  assert.equal(f.calls[0].body.departureTime, '2026-11-23T10:00:00.000Z');       // 0.75 = 18:00 HKT, next weekday
+  assert.equal(f.calls.length, 7); // 3 areas x 2 trips + 1 work-to-school
+  assert.equal(f.calls[0].body.departureTime, '2026-11-23T01:00:00.000Z');   // 0.375 = 09:00 HKT
+  assert.equal(f.calls[1].body.departureTime, '2026-11-23T09:00:00.000Z');   // school 17:00 HKT
   assert.deepEqual(f.calls[0].body.transitPreferences.allowedTravelModes, ['BUS', 'LIGHT_RAIL']);
   assert.equal(f.calls[0].opts.headers['X-Goog-Api-Key'], KEY);
-  for (const b of LAYOUT.blocks) {
-    assert.deepEqual([0, 1, 2].map(i => cells.get(`F${b.first + i}`)), [33, 37, 41]); // sorted, only 3 kept
-    assert.equal(cells.get(`C${b.first}`), '18:05');
-    assert.equal(cells.get(`G${b.first}`), 'MTR Kwun Tong Line (X > Y)');
-  }
-  assert.equal(cells.get('B15'), 'Lok Fu > Fo Tan');
-  assert.equal(cells.get('B20'), 'Lok Fu > HKBU');
-  assert.equal(cells.get('B25'), 'HKBU > Fo Tan');
-  assert.match(cells.get('B3'), /^Last run 2026-11-22 18:00 HKT\. Departure 2026-11-23 18:00 HKT\. Mode: Bus\/LRT\. 3 Routes API requests\.$/);
+  assert.deepEqual([0, 1, 2].map(i => cells.get(`F${LAYOUT.workToHome.first + i}`)), [33, 33, 33]);  // best route per area
+  assert.deepEqual([0, 1, 2].map(i => cells.get(`B${LAYOUT.workToHome.first + i}`)), ['Lok Fu > Fo Tan', 'Lok Fu > Tai Po', 'Lok Fu > Tuen Mun']);
+  assert.deepEqual([0, 1, 2].map(i => cells.get(`B${LAYOUT.schoolToHome.first + i}`)), ['HKBU > Fo Tan', 'HKBU > Tai Po', 'HKBU > Tuen Mun']);
+  assert.deepEqual([0, 1, 2].map(i => cells.get(`F${LAYOUT.workToSchool.first + i}`)), [33, 37, 41]);  // 3 alternatives, sorted
+  assert.equal(cells.get(`G${LAYOUT.workToHome.first}`), 'MTR Kwun Tong Line (X > Y)');
+  assert.match(cells.get('C18'), /^Commute last run 2026-11-22 18:00 HKT\. From work 2026-11-23 09:00, from school 2026-11-23 17:00 HKT\. Mode: Bus\/LRT\. 7 requests\.$/);
   assert.ok(![...cells.values()].some(v => String(v).includes(KEY)), 'the key is never written to the sheet');
 });
 
-test('runCommute: missing input stops before any API call', async () => {
-  const cells = fakeSheet(['Mong Kok', '', 'HKBU', 0.75, '']);
+test('runCommute: fewer than 3 areas works; blank rows stay blank', async () => {
+  const cells = fakeSheet({ B7: 'HKBU', B8: 'Lok Fu', B24: 'Fo Tan' });
+  const f = fakeFetch(() => ({ json: { routes: [route(20, [step('BUS', '1', 'A', 'B', T0, T1)])] } }));
+  await runCommute({ now: new Date('2026-11-22T10:00:00Z'), fetchImpl: f, key: KEY });
+  assert.equal(f.calls.length, 3);
+  assert.equal(cells.get(`F${LAYOUT.workToHome.first}`), 20);
+  assert.equal(cells.get(`F${LAYOUT.workToHome.first + 1}`), '');
+});
+
+test('runCommute: missing area stops before any API call', async () => {
+  const cells = fakeSheet({ B7: 'HKBU', B8: 'Lok Fu' });
   const f = fakeFetch(() => assert.fail('no API call expected'));
   const r = await runCommute({ fetchImpl: f, key: KEY });
   assert.equal(r.ok, false);
-  assert.equal(cells.get('B3'), 'Fill in Home first.');
+  assert.match(cells.get('C18'), /the 3 area names/);
 });
 
-test('runCommute: API error is shown in the tab, other trips still run, key is redacted', async () => {
-  const cells = fakeSheet(['Lok Fu', 'Fo Tan', 'HKBU', '18:00', 'Both (fastest)']);
-  const f = fakeFetch((body, n) => (n === 2 ? { status: 403, json: { error: { message: `API key ${KEY} is not allowed` } } } : { json: { routes: [route(20, [step('BUS', '1', 'A', 'B', T0, T1)])] } }));
+test('runCommute: API error is shown, other trips still run, key is redacted', async () => {
+  const cells = fakeSheet({ B7: 'HKBU', B8: 'Lok Fu', B24: 'Fo Tan', B25: 'Tai Po', B26: 'Tuen Mun', B17: 'Both (fastest)' });
+  const f = fakeFetch((body, n) => (n === 3 ? { status: 403, json: { error: { message: `API key ${KEY} is not allowed` } } } : { json: { routes: [route(20, [step('BUS', '1', 'A', 'B', T0, T1)])] } }));
   const r = await runCommute({ now: new Date('2026-11-22T10:00:00Z'), fetchImpl: f, key: KEY });
   assert.equal(r.ok, false);
-  assert.equal(cells.get('F15'), 20);
-  assert.match(cells.get('G20'), /^Error: Routes API HTTP 403: API key \[key\] is not allowed$/);
-  assert.equal(cells.get('F25'), 20);
-  assert.match(cells.get('B3'), /1 failed\.$/);
+  assert.equal(cells.get(`F${LAYOUT.workToHome.first}`), 20);
+  assert.match(cells.get(`G${LAYOUT.workToHome.first + 1}`), /^Error: Routes API HTTP 403: API key \[key\] is not allowed$/);
+  assert.match(cells.get('C18'), /1 failed\.$/);
   assert.ok(![...cells.values()].some(v => String(v).includes(KEY)));
 });
 

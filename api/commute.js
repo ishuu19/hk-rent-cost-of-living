@@ -1,4 +1,4 @@
-// GET /api/commute?key=<COMMUTE_KEY>  — linked from the Commute_Test tab. Also callable by the Vercel cron (CRON_SECRET).
+// GET /api/commute?key=<COMMUTE_KEY>  — called by the Apps Script auto-run (apps-script/CommuteAuto.gs). Also callable by the Vercel cron (CRON_SECRET).
 import { hasKey, isCron, send } from './_auth.js';
 import { runCommute } from '../src/jobs/commute.js';
 

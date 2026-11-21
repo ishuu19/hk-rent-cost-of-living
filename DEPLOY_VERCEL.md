@@ -62,15 +62,13 @@ On the free Hobby plan, cron jobs run **once a day** (**TO VERIFY**: sources dis
 2. **Deploy → New deployment → Select type: Web app**. Execute as: **Me**. Who has access: **Anyone**. Click **Deploy**, then approve the permissions.
 3. Copy the **Web app URL** (ends in `/exec`) into Vercel as `SHEETS_RELAY_URL`, then redeploy.
 
-## Commute check (Commute_Test tab)
+## Commute check (Finder COMMUTE section)
 
-Type a work place, a home and a school in the **Commute_Test** tab. The app asks the Google Routes API for transit routes and shows the 3 fastest for WORK to HOME, WORK to SCHOOL and SCHOOL to HOME.
+Fill in the Finder: school (B7), work (B8), commute mode (B17), time to go to work (B18), time to go to school (B19), and the 3 top area names (B24:B26). The app asks the Google Routes API for transit routes and fills the COMMUTE blocks: WORK to HOME and SCHOOL to HOME (row 1, 2, 3 = area 1, 2, 3) and the 3 fastest WORK to SCHOOL routes. 9 results.
 
 1. In Google Cloud, enable the **Routes API** and create an API key restricted to the Routes API (billing must be on).
-2. In Vercel, Settings, Environment Variables, add `GOOGLE_MAPS_API_KEY` (the key) and `COMMUTE_KEY` (any random string). Redeploy.
-3. In the tab, put the link `https://<app>.vercel.app/api/commute?key=<COMMUTE_KEY>` in cell B11 and click it to run.
-4. It also runs by itself in the daily `/api/cron/finalize` (about 05:00 HKT) when `GOOGLE_MAPS_API_KEY` is set. A failure there only sends a Telegram alert.
+2. In Vercel, add `GOOGLE_MAPS_API_KEY` and `COMMUTE_KEY` (any random string). Redeploy.
+3. Auto-run: paste `apps-script/CommuteAuto.gs` as a new Apps Script file, edit the two PASTE_ lines (COMMUTE_KEY and the Vercel bypass token), run `installCommuteAuto()` once. It then runs whenever the watched Finder cells change.
+4. It also runs in the daily `/api/cron/finalize` when `GOOGLE_MAPS_API_KEY` is set.
 
-Departure time is the next weekday at the time in B9 (Hong Kong time, public holidays not checked). B10 can link to the Finder's Commute mode (MTR, Bus/LRT or both).
-Each run makes 3 Routes API requests.
-
+Time in B18 is the departure time for trips that start at work; B19 for trips that start at school (next weekday, Hong Kong time). Each run makes 7 Routes API requests.

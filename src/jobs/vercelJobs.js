@@ -72,7 +72,7 @@ export async function finalize() {
     `${runs.map(r => `${r.status === 'ok' ? '✅' : r.status === 'failed' ? '❌' : '⚠️'} ${esc(r.site)}: ${r.cards} listings`).join('\n') || 'No site scraped today.'}\n` +
     `Collect by hand (they block automated access): ${SITES.filter(s => s.blocked).map(s => esc(s.name)).join(', ')}\n` +
     `Listings_History: ${h.rows} rows (${h.added} new flats added, ${h.updated} updated, ${h.duplicatesNotAdded} duplicates not added). Active: ${h.active}, new in 24h: ${h.newIn24h}`);
-  // Refresh the Commute_Test tab with the day's transit times. Needs GOOGLE_MAPS_API_KEY; a failure never stops the daily run.
+  // Refresh the Finder COMMUTE section with the day's transit times. Needs GOOGLE_MAPS_API_KEY; a failure never stops the daily run.
   let commute = null;
   if (process.env.GOOGLE_MAPS_API_KEY) {
     try { commute = await runCommute({ now }); }
