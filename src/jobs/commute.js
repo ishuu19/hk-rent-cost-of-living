@@ -20,7 +20,8 @@ const blank = () => ['', '', '', '', '', ''];
 // A time-formatted cell can come back as a day fraction (0.75 = 18:00); text like "8:30" is kept.
 export function asHHMM(v, fallback) {
   if (typeof v === 'number' && v >= 0 && v < 1) { const m = Math.round(v * 1440); return `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`; }
-  return String(v ?? '').trim() || fallback;
+  const m = String(v ?? '').match(/(\d{1,2}):(\d{2})/); // "8:30", "08:30:00", or the relay's "1899-12-30 08:30"
+  return m ? `${m[1].padStart(2, '0')}:${m[2]}` : fallback;
 }
 const hkt = iso => new Date(new Date(iso).getTime() + 8 * 3600e3).toISOString().slice(0, 16).replace('T', ' ');
 

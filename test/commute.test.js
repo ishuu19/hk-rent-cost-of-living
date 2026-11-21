@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { useFakeSheets } from '../src/sheets/client.js';
 import { nextDeparture, modesFor, resolvePlace, summariseRoute, transitRoutes } from '../src/commute/routes.js';
-import { runCommute, LAYOUT } from '../src/jobs/commute.js';
+import { runCommute, LAYOUT, asHHMM } from '../src/jobs/commute.js';
 
 const KEY = 'AIza' + 'k'.repeat(35);
 function fakeSheet(inputs) {
@@ -73,6 +73,14 @@ test('runCommute: 3 areas -> 9 results on the Finder', async () => {
   assert.equal(cells.get(`G${LAYOUT.workToHome.first}`), 'MTR Kwun Tong Line (X > Y)');
   assert.match(cells.get('C18'), /^Commute last run 2026-11-22 18:00 HKT\. From work 2026-11-23 09:00, from school 2026-11-23 17:00 HKT\. Mode: Bus\/LRT\. 7 requests\.$/);
   assert.ok(![...cells.values()].some(v => String(v).includes(KEY)), 'the key is never written to the sheet');
+});
+
+test('asHHMM reads every shape a time cell can come back as', () => {
+  assert.equal(asHHMM(0.375, 'x'), '09:00');
+  assert.equal(asHHMM('1899-12-30 08:30', 'x'), '08:30');
+  assert.equal(asHHMM('8:30:00', 'x'), '08:30');
+  assert.equal(asHHMM('', '18:00'), '18:00');
+  assert.equal(asHHMM('soon', '18:00'), '18:00');
 });
 
 test('runCommute: fewer than 3 areas works; blank rows stay blank', async () => {
