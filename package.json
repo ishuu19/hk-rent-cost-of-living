@@ -14,7 +14,7 @@
     "rescore:poll": "node src/jobs/rescore.js --poll",
     "import-history": "node src/jobs/importHistory.js",
     "demo": "node src/jobs/demo.js",
-    "test": "node --test test/*.test.js",
+    "test": "node --experimental-vm-modules --test test/*.test.js",
     "setup-sheet": "node src/jobs/setupSheet.js",
     "backup": "bash ops/backup.sh"
   },
