@@ -40,6 +40,6 @@ function commuteTick() {
     SpreadsheetApp.flush();
     const res = UrlFetchApp.fetch(COMMUTE_URL, { headers: { 'x-vercel-protection-bypass': COMMUTE_BYPASS }, muteHttpExceptions: true });
     if (res.getResponseCode() === 200 || res.getResponseCode() === 422) props.setProperty('commuteSig', sig);
-    else sh.getRange('C18').setValue('Commute failed (HTTP ' + res.getResponseCode() + '). Will retry.');
+    else sh.getRange('C18').setValue('Commute failed (HTTP ' + res.getResponseCode() + '): ' + res.getContentText().replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').slice(0, 200));
   } finally { lock.releaseLock(); }
 }
