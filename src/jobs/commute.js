@@ -69,6 +69,8 @@ export async function runCommute({ now = new Date(), fetchImpl = fetch, key = pr
   const missing = [!work && 'Working place (B8)', !school && 'University / School (B7)', !areaNames.length && 'the 3 area names (B24:B26)'].filter(Boolean);
   if (missing.length) {
     const message = `Commute: fill in ${missing.join(', ')} first.`;
+    // Nothing to show without the inputs: empty all 9 result rows so no stale routes stay on the sheet.
+    for (const first of [LAYOUT.workToHome.first, LAYOUT.workToSchool.first, LAYOUT.schoolToHome.first]) await writeRange(at(`B${first}:F${first + LAYOUT.topN - 1}`), Array.from({ length: LAYOUT.topN }, blank));
     await writeRange(at(LAYOUT.statusCell), [[message]]);
     return { ok: false, message };
   }

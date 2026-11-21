@@ -34,8 +34,7 @@ function commuteTick() {
   try {
     if (sig === props.getProperty('commuteSig')) return;
     const sh = SpreadsheetApp.getActive().getSheetByName('Finder');
-    // wait until at least work, school and area 1 are filled in
-    if (!sig.split('|').slice(0, 2).every(Boolean) || !sig.split('|')[5]) return;
+    // also runs when the areas are cleared: the server then empties the commute rows
     sh.getRange('C18').setValue('Commute: calculating…');
     SpreadsheetApp.flush();
     const res = UrlFetchApp.fetch(COMMUTE_URL, { headers: { 'x-vercel-protection-bypass': COMMUTE_BYPASS }, muteHttpExceptions: true });

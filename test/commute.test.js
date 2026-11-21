@@ -93,12 +93,13 @@ test('runCommute: fewer than 3 areas works; blank rows stay blank', async () => 
   assert.equal(cells.get(`F${LAYOUT.workToHome.first + 1}`), '');
 });
 
-test('runCommute: missing area stops before any API call', async () => {
-  const cells = fakeSheet({ B7: 'HKBU', B8: 'Lok Fu' });
+test('runCommute: missing area stops before any API call and empties the commute rows', async () => {
+  const cells = fakeSheet({ B7: 'HKBU', B8: 'Lok Fu', B53: 'old', F53: 30, B59: 'old', F60: 20, B64: 'old', F65: 10 });
   const f = fakeFetch(() => assert.fail('no API call expected'));
   const r = await runCommute({ fetchImpl: f, key: KEY });
   assert.equal(r.ok, false);
   assert.match(cells.get('C18'), /the 3 area names/);
+  for (const a of ['B53', 'F53', 'B59', 'F60', 'B64', 'F65']) assert.equal(cells.get(a), '', a);
 });
 
 test('runCommute: API error is shown, other trips still run, key is redacted', async () => {
