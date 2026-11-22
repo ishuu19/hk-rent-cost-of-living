@@ -13,7 +13,7 @@ export function areaCards(areas) {
     ${chips((a.why || '').split(/,\s+(?=weakest|budget|money)/i))}
     <dl class="kv"><dt>Matching listings</dt><dd class="num">${a.matching ?? '–'}</dd><dt>Typical rent</dt><dd class="num">${esc(a.rentText || '–')}</dd><dt>Groceries</dt><dd class="num">${money(a.groceries)}</dd>
     <dt>To school</dt><dd class="num">${mins(a.commuteSchool)}</dd><dt>To work</dt><dd class="num">${mins(a.commuteWork)}</dd><dt>AQHI</dt><dd class="num">${a.aqhi != null ? f1(a.aqhi) : '–'}</dd></dl>
-    ${a.routeSchool || a.routeWork ? `<div class="sub">${a.routeSchool ? 'School: ' + esc(a.routeSchool) : ''}${a.routeSchool && a.routeWork ? '<br>' : ''}${a.routeWork ? 'Work: ' + esc(a.routeWork) : ''}</div>` : ''}</article>`).join('')}</div>`;
+    ${a.liveSchool || a.liveWork ? `<div class="sub">${a.liveSchool ? '<b>School</b> ' + esc(a.liveSchool.replace(/^[^:]*:\s*/, '')) : ''}${a.liveSchool && a.liveWork ? '<br><br>' : ''}${a.liveWork ? '<b>Work</b> ' + esc(a.liveWork.replace(/^[^:]*:\s*/, '')) : ''}</div>` : ''}</article>`).join('')}</div>`;
 }
 
 export const areaNames = d => [...new Set(d.listings.map(l => l.area))];
