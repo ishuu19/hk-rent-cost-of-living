@@ -50,7 +50,7 @@ test('website files: assets exist and modules parse', async () => {
   const html = fs.readFileSync(new URL('../public/index.html', import.meta.url), 'utf8');
   for (const f of ['css/app.css', 'js/main.js', 'js/views.js', 'js/charts.js', 'js/util.js', 'js/theme.js', 'ops.html']) assert.ok(fs.existsSync(new URL(`../public/${f}`, import.meta.url)), f);
   assert.match(html, /href="\/css\/app\.css"/); assert.match(html, /src="\/js\/main\.js"/);
-  for (const f of ['main', 'views', 'charts', 'util']) assert.doesNotThrow(() => new vm.SourceTextModule(fs.readFileSync(new URL(`../public/js/${f}.js`, import.meta.url), 'utf8')), f);
+  for (const f of ['main', 'sheetview', 'views', 'charts', 'util']) assert.doesNotThrow(() => new vm.SourceTextModule(fs.readFileSync(new URL(`../public/js/${f}.js`, import.meta.url), 'utf8')), f);
   // every form field the API reads exists in the form
-  for (const n of ['name', 'income', 'school', 'work', 'vibe', 'qol', 'rentBudget', 'groceryBudget', 'household', 'minBeds', 'minSize', 'priority', 'mode', 'workTime', 'schoolTime', 'commute']) assert.ok(html.includes(`name="${n}"`), n);
+  for (const n of ['name', 'income', 'school', 'work', 'vibe', 'qol', 'rentBudget', 'groceryBudget', 'household', 'minBeds', 'minSize', 'priority', 'mode', 'workTime', 'schoolTime']) assert.ok(html.includes(`name="${n}"`), n);
 });

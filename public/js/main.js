@@ -1,64 +1,56 @@
-import { $, esc, LINE } from './util.js';
-import * as v from './views.js';
+import { $, esc } from './util.js';
+import * as v from './sheetview.js';
 
-let hooks = null, DATA = null, ui = { sort: 'score', type: '', inBudget: false }, saved = new Map();
+let D = null, ui = { sort: '', type: '' }, cur = '', saved = new Map();
 try { saved = new Map(JSON.parse(localStorage.getItem('shortlist') || '[]')); } catch { /* ignore */ }
 const persist = () => { try { localStorage.setItem('shortlist', JSON.stringify([...saved])); } catch { /* ignore */ } };
 const form = $('#form'), out = $('#out'), search = $('#search'), go = $('#go');
-const EXAMPLE = { name: '', income: '15000', household: '1', school: 'HKBU', work: 'Mong Kok', workTime: '08:30', schoolTime: '08:00', mode: 'Both (fastest)', priority: 'School', rentBudget: '8000', groceryBudget: '3000', minBeds: '0', minSize: '250', vibe: 'Quiet', qol: 'High', commute: true };
 
-/* ---- form state (shareable through the URL hash) ---- */
-const read = () => { const o = Object.fromEntries(new FormData(form)); o.commute = form.elements.commute.checked; return o; };
-const write = o => { for (const [k, val] of Object.entries(o)) { const el = form.elements[k]; if (!el) continue; if (el instanceof RadioNodeList) el.value = val; else if (el.type === 'checkbox') el.checked = !!val; else el.value = val; } };
-const saveHash = o => { try { history.replaceState(null, '', '#' + encodeURIComponent(btoa(unescape(encodeURIComponent(JSON.stringify(o)))))); } catch { /* ignore */ } };
-const loadHash = () => { try { return JSON.parse(decodeURIComponent(escape(atob(decodeURIComponent(location.hash.slice(1)))))); } catch { return null; } };
+/* sheet value <-> form field */
+const hhmm = x => { const n = Number(x); if (!Number.isFinite(n)) return String(x || ''); const m = Math.round(n * 1440); return `${String(Math.floor(m / 60) % 24).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`; };
+const read = () => Object.fromEntries(new FormData(form));
+const write = o => { for (const [k, val] of Object.entries(o)) { const el = form.elements[k]; if (!el) continue; const x = k.endsWith('Time') ? hhmm(val) : val; if (el instanceof RadioNodeList) el.value = x; else el.value = x; } };
 
-/* ---- rendering ---- */
 const skeleton = () => { out.innerHTML = '<div class="sk" style="height:220px"></div><div class="grid3"><div class="sk" style="height:300px"></div><div class="sk" style="height:300px"></div><div class="sk" style="height:300px"></div></div>'; };
 
+function drawList() {
+  const panel = $('#listpanel'); if (!panel) return;
+  panel.innerHTML = v.listings(D, cur, ui, new Set(saved.keys()));
+  const t = $('#ftype'); const types = v.typesIn(D, cur); t.innerHTML = '<option value="">All types</option>' + types.map(x => `<option value="${esc(x)}">${esc(x.replace('_', ' '))}</option>`).join(''); t.value = types.includes(ui.type) ? ui.type : (ui.type = '');
+}
+const drawShort = () => { const el = $('#shortbody'); if (el) el.innerHTML = v.shortlist([...saved.values()]); };
+
 function render(d) {
-  if (!d.areas.length) { out.innerHTML = '<div class="empty">No matching areas</div>'; return; }
-  const warn = d.warnings.length ? `<div class="alert">${d.warnings.map(w => `<span class="chip warn">${esc(w)}</span>`).join('')}</div>` : '';
-  out.innerHTML = `<section id="areas" style="gap:20px">${warn}${v.hero(d.areas)}${v.areaCards(d.areas, d.inputs.income)}</section>${v.scoreSection(d)}${v.listingsSection(d)}<section id="shortlist"><div class="row"><h2>Shortlist</h2></div><div id="shortbody"></div></section>${v.transitSection(d)}${v.trendsSection(d)}${v.testsSection(d)}`;
-  DATA = d; let cur = 0;
-  const panel = $('#listpanel'), tabs = [...out.querySelectorAll('[role=tab]')], ftype = $('#ftype');
-  const drawShort = () => { $('#shortbody').innerHTML = v.shortlist([...saved.values()], d.inputs.income); };
-  const drawList = () => { const a = d.areas[cur]; panel.innerHTML = v.listTable(a, ui, new Set(saved.keys())); $('#fcount').textContent = `${v.sortFilter(a.listings, ui).length} of ${a.listings.length}`; };
-  const show = i => { cur = i; tabs.forEach((b, j) => { b.setAttribute('aria-selected', String(i === j)); b.tabIndex = i === j ? 0 : -1; }); panel.setAttribute('aria-labelledby', `tab${i}`);
-    ftype.innerHTML = '<option value="">All types</option>' + v.listingTypes(d.areas[i]).map(t => `<option value="${esc(t)}">${esc(t.replace('_', ' '))}</option>`).join(''); ftype.value = ui.type = v.listingTypes(d.areas[i]).includes(ui.type) ? ui.type : ''; drawList(); };
-  tabs.forEach((b, i) => {
-    b.addEventListener('click', () => show(i));
-    b.addEventListener('keydown', e => { const n = e.key === 'ArrowRight' ? (i + 1) % tabs.length : e.key === 'ArrowLeft' ? (i + tabs.length - 1) % tabs.length : null; if (n != null) { e.preventDefault(); show(n); tabs[n].focus(); } });
-  });
-  $('#sort').value = ui.sort; $('#fbudget').checked = ui.inBudget;
-  $('#sort').addEventListener('change', e => { ui.sort = e.target.value; drawList(); });
-  ftype.addEventListener('change', e => { ui.type = e.target.value; drawList(); });
-  $('#fbudget').addEventListener('change', e => { ui.inBudget = e.target.checked; drawList(); });
-  hooks = { drawList, drawShort, d };
-  drawShort(); show(0);
-  $('#stamp').textContent = `${d.listingsTotal.toLocaleString('en-HK')} listings · ${new Date(d.dataAsOf).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}`;
-  document.title = `${d.areas[0].district} · HK Home Finder`;
+  D = d;
+  const names = v.areaNames(d); cur = names.includes(cur) ? cur : names[0] || '';
+  const warn = d.status ? `<div class="alert"><span class="chip warn">${esc(d.status)}</span></div>` : '';
+  out.innerHTML = `<section id="areas" style="gap:20px">${warn}${v.areaCards(d.areas)}</section>
+    <section id="listings"><div class="row"><h2>Listings</h2><div class="tabs" role="tablist" aria-label="Area">${names.map((n, i) => `<button type="button" role="tab" id="tab${i}" aria-selected="${n === cur}" data-area="${esc(n)}">${esc(n)}</button>`).join('')}</div></div>
+    <div class="toolbar"><label>Sort<select id="sort"><option value="">Sheet order</option><option value="rent">Lowest rent</option><option value="psf">Lowest HK$/sq ft</option><option value="size">Largest</option><option value="new">Newest</option></select></label><label>Type<select id="ftype"></select></label></div>
+    <div id="listpanel" role="tabpanel"></div></section>
+    <section id="shortlist"><div class="row"><h2>Shortlist</h2></div><div id="shortbody"></div></section>${v.commute(d)}${v.removed(d)}`;
+  $('#sort').value = ui.sort;
+  drawList(); drawShort();
+  $('#stamp').textContent = `Live from Google Sheet · ${new Date(d.readAt).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })}`;
+  if (d.areas[0]) document.title = `${d.areas[0].label} · HK Home Finder`;
 }
 
-const collapse = on => { search.classList.toggle('collapsed', on); if (on) $('#summaryChips').innerHTML = v.summary({ name: form.elements.name.value, school: form.elements.school.value, work: form.elements.work.value, rentBudget: form.elements.rentBudget.value, vibe: form.elements.vibe.value }); };
+const collapse = on => { search.classList.toggle('collapsed', on); if (on) $('#summaryChips').innerHTML = [form.elements.name.value, form.elements.school.value, form.elements.work.value, form.elements.rentBudget.value && `HK$${Number(form.elements.rentBudget.value).toLocaleString('en-HK')}`, form.elements.vibe.value].filter(Boolean).map(t => `<span class="chip">${esc(t)}</span>`).join(''); };
 
-/* ---- run ---- */
 let busy = false;
+async function call(body) {
+  const r = await fetch('/api/sheet', body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : undefined);
+  const d = await r.json();
+  if (!r.ok) throw new Error(d.error || 'Failed');
+  return d;
+}
 async function run(ev) {
   ev?.preventDefault();
   if (busy) return; busy = true;
-  const body = read(); saveHash(body);
-  go.disabled = true; go.textContent = 'Finding…'; out.setAttribute('aria-busy', 'true'); skeleton();
-  try {
-    const r = await fetch('/api/finder', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
-    const d = await r.json();
-    if (!r.ok) throw new Error(d.error || 'Failed');
-    render(d); collapse(true);
-    $('#areas')?.scrollIntoView({ block: 'start' });
-  } catch (e) {
-    out.innerHTML = `<div class="empty" role="alert">${esc(e.message)}<div style="margin-top:12px"><button class="btn" type="button" id="retry">Try again</button></div></div>`;
-    $('#retry')?.addEventListener('click', () => run());
-  } finally { busy = false; go.disabled = false; go.textContent = 'Find areas'; out.setAttribute('aria-busy', 'false'); }
+  go.disabled = true; go.textContent = 'Updating the sheet…'; out.setAttribute('aria-busy', 'true'); skeleton();
+  try { const d = await call(read()); write(d.inputs); render(d); collapse(true); $('#areas')?.scrollIntoView({ block: 'start' }); }
+  catch (e) { out.innerHTML = `<div class="empty" role="alert">${esc(e.message)}<div style="margin-top:12px"><button class="btn" type="button" id="retry">Try again</button></div></div>`; $('#retry')?.addEventListener('click', () => run()); }
+  finally { busy = false; go.disabled = false; go.textContent = 'Find areas'; out.setAttribute('aria-busy', 'false'); }
 }
 
 async function init() {
@@ -68,26 +60,28 @@ async function init() {
     try { localStorage.setItem('theme', document.documentElement.dataset.theme); } catch { /* ignore */ }
   });
   $('#edit').addEventListener('click', () => { collapse(false); form.elements.income.focus(); });
+  $('#share').addEventListener('click', e => { navigator.clipboard?.writeText(location.origin + '/').then(() => { e.target.textContent = 'Link copied'; setTimeout(() => { e.target.textContent = 'Copy link'; }, 2000); }); });
   form.addEventListener('submit', run);
-  out.addEventListener('click', e => {                          // one delegated handler for the shortlist hearts and the copy button
-    if (!hooks) return;
+  out.addEventListener('click', e => {
+    const tab = e.target.closest('[role=tab]');
+    if (tab && D) { cur = tab.dataset.area; out.querySelectorAll('[role=tab]').forEach(b => b.setAttribute('aria-selected', String(b === tab))); drawList(); return; }
     const h = e.target.closest('.heart');
-    if (h) {
+    if (h && D) {
       const id = h.dataset.id;
       if (saved.has(id)) saved.delete(id);
-      else for (const a of hooks.d.areas) { const l = a.listings.find(x => x.id === id); if (l) saved.set(id, { id, title: l.title, url: l.url, rent: l.rent, sqft: l.sqft, area: a.district }); }
-      persist(); hooks.drawList(); hooks.drawShort(); return;
+      else { const l = D.listings.find(x => (x.url || x.title) === id); if (l) saved.set(id, { id, title: l.title, url: l.url, rent: l.rent, area: l.area }); }
+      persist(); drawList(); drawShort(); return;
     }
     if (e.target.id === 'copyshort') navigator.clipboard?.writeText([...saved.values()].map(l => `${l.title} | ${l.area} | HK$${l.rent} | ${l.url}`).join('\n')).then(() => { e.target.textContent = 'Copied'; });
   });
-  $('#share').addEventListener('click', e => { navigator.clipboard?.writeText(location.href).then(() => { e.target.textContent = 'Link copied'; setTimeout(() => { e.target.textContent = 'Copy link'; }, 2000); }); });
+  out.addEventListener('change', e => { if (e.target.id === 'sort') { ui.sort = e.target.value; drawList(); } if (e.target.id === 'ftype') { ui.type = e.target.value; drawList(); } });
   skeleton();
   try {
     const m = await (await fetch('/api/finder')).json();
     $('#school').innerHTML = m.schools.map(s => `<option value="${esc(s.short)}">${esc(s.short)}</option>`).join('') + '<option value="">None</option>';
     $('#workplaces').innerHTML = m.workplaces.map(w => `<option value="${esc(w)}">`).join('');
   } catch { $('#school').innerHTML = '<option value="HKBU">HKBU</option>'; }
-  write({ ...EXAMPLE, ...(loadHash() || {}) });
-  run();
+  try { const d = await call(); write(d.inputs); render(d); collapse(true); }       // first view: exactly what the sheet shows now, nothing written
+  catch (e) { out.innerHTML = `<div class="empty" role="alert">${esc(e.message)}</div>`; }
 }
 init();
