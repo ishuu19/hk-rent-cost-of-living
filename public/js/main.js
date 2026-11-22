@@ -23,6 +23,7 @@ const drawShort = () => { const el = $('#shortbody'); if (el) el.innerHTML = v.s
 function render(d) {
   D = d;
   const names = v.areaNames(d); cur = names.includes(cur) ? cur : names[0] || '';
+  const friendly = t => /GOOGLE_MAPS_API_KEY/.test(t) ? 'Live routes are off here, showing the sheet\u2019s own estimates' : t;
   const warn = d.status ? `<div class="alert"><span class="chip warn">${esc(d.status)}</span></div>` : '';
   out.innerHTML = `<section id="areas" style="gap:20px">${warn}${v.areaCards(d.areas)}</section>
     <section id="listings"><div class="row"><h2>Listings</h2><div class="tabs" role="tablist" aria-label="Area">${names.map((n, i) => `<button type="button" role="tab" id="tab${i}" aria-selected="${n === cur}" data-area="${esc(n)}">${esc(n)}</button>`).join('')}</div></div>
@@ -47,7 +48,7 @@ async function liveRoutes(d) {
   try {
     const r = await fetch('/api/finder?sheet=1&commute=1', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' });
     const n = await r.json();
-    if (r.ok) { render(n); if (n.commuteNote) $('#areas')?.insertAdjacentHTML('afterbegin', `<div class="alert"><span class="chip warn">${esc(n.commuteNote)}</span></div>`); }
+    if (r.ok) { render(n); if (n.commuteNote) $('#areas')?.insertAdjacentHTML('afterbegin', `<div class="alert"><span class="chip warn">${esc(/GOOGLE_MAPS_API_KEY/.test(n.commuteNote) ? 'Live routes are off here, showing the sheet\u2019s own estimates' : n.commuteNote)}</span></div>`); }
     else $('#routing')?.replaceChildren(Object.assign(document.createElement('span'), { className: 'chip warn', textContent: n.error || 'Live routes unavailable' }));
   } catch { $('#routing')?.remove(); }
   finally { routing = false; }

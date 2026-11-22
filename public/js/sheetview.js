@@ -41,15 +41,20 @@ export function listings(d, area, ui = {}, saved = new Set()) {
 export const typesIn = (d, area) => [...new Set(d.listings.filter(l => l.area === area && !l.none).map(l => l.type).filter(Boolean))];
 
 export function commute(d) {
-  const rows = d.commute.filter(r => r.some(Boolean));
-  if (!rows.length) return '';
-  return `<section id="transit"><h2>Commute from the sheet</h2><div class="table"><table><tbody>${rows.map(r => `<tr>${r.filter((c, i) => c !== '' || i < 2).map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></section>`;
+  const rows = d.commute || [];
+  const block = (title, rs) => {
+    rs = rs.filter(r => r && r[1]);
+    if (!rs.length) return '';
+    return `<h3 class="sub-h">${title}</h3><div class="table"><table><caption class="sr">${title}</caption><thead><tr><th>#</th><th>Route</th><th class="r">Min</th></tr></thead><tbody>${rs.map(r => { const m = [...r].slice(2).reverse().find(c => c !== '' && c != null && !isNaN(Number(c))); return `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td class="r num">${m != null ? esc(m) : '<span class="sub">…</span>'}</td></tr>`; }).join('')}</tbody></table></div>`;
+  };
+  const html = block('Commute to work', rows.slice(1, 4)) + block('Commute to school', rows.slice(6, 9));
+  return html ? `<section id="transit"><h2>Commute from the sheet</h2>${html}</section>` : '';
 }
 
 export function removed(d) {
   const rows = d.removed;
   if (rows.length < 3) return '';
-  return `<section id="removed"><details class="card"><summary>${esc(rows[0].find(Boolean) || 'Areas removed')} ${esc(rows[0].slice(1).find(Boolean) || '')}</summary><div class="table" style="margin-top:12px"><table><tbody>${rows.slice(1).map((r, i) => `<tr>${r.slice(0, 6).map(c => i === 0 ? `<th>${esc(c)}</th>` : `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></details></section>`;
+  return `<section id="removed"><details class="card"><summary>${esc(rows[0].slice(1).find(Boolean) || 'Areas removed')}</summary><div class="table" style="margin-top:12px"><table><tbody>${rows.slice(1).map((r, i) => `<tr>${r.slice(0, 6).map(c => i === 0 ? `<th>${esc(c)}</th>` : `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></details></section>`;
 }
 
 export function shortlist(items) {

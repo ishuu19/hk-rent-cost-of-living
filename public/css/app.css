@@ -180,3 +180,18 @@ th.sv,td.sv{width:44px;padding-right:0}
 .heart{border:0;background:transparent;font-size:22px;line-height:1;color:var(--mfg);padding:4px;border-radius:var(--r-sm)}
 .heart.on{color:#e11d48}
 .heart:hover{background:var(--muted)}
+
+/* structure fixes */
+#out section{grid-template-columns:minmax(0,1fr)}
+.sub-h{font-size:14px;font-weight:600;margin:8px 0 0;color:var(--mfg)}
+#transit .table table{min-width:0}
+#transit td:nth-child(2){white-space:normal}
+.card.area{display:flex;flex-direction:column;gap:14px}
+.card.area .kv{margin-top:auto}
+@media (max-width:640px){
+  .tabs{display:flex;width:100%;overflow-x:auto;flex-wrap:nowrap}
+  .tabs button{white-space:nowrap;flex:0 0 auto}
+  #listings .table table{min-width:0}
+  #listings thead th:nth-child(3),#listings tbody td:nth-child(3),#listings thead th:nth-child(5),#listings tbody td:nth-child(5){display:none}
+  .toolbar{gap:10px}
+}
