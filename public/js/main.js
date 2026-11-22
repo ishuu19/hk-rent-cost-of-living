@@ -7,7 +7,7 @@ const persist = () => { try { localStorage.setItem('shortlist', JSON.stringify([
 const form = $('#form'), out = $('#out'), search = $('#search'), go = $('#go');
 
 /* sheet value <-> form field */
-const hhmm = x => { const n = Number(x); if (!Number.isFinite(n)) return String(x || ''); const m = Math.round(n * 1440); return `${String(Math.floor(m / 60) % 24).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`; };
+const hhmm = x => { const t = String(x).match(/(\d{1,2}):(\d{2})/); if (t) return `${t[1].padStart(2, '0')}:${t[2]}`; const n = Number(x); if (!Number.isFinite(n)) return String(x || ''); const m = Math.round(n * 1440); return `${String(Math.floor(m / 60) % 24).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`; };
 const read = () => Object.fromEntries(new FormData(form));
 const write = o => { for (const [k, val] of Object.entries(o)) { const el = form.elements[k]; if (!el) continue; const x = k.endsWith('Time') ? hhmm(val) : val; if (el instanceof RadioNodeList) el.value = x; else el.value = x; } };
 

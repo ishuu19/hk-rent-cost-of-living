@@ -17,7 +17,7 @@ test('the site shows exactly what the sheet shows; running writes inputs to Find
     'Finder!C17': [['']],
     'Finder!A24:M26': [[1, 'Causeway Bay (Wan Chai)', 43, '', '', 'HK$5200 (64.5/sq ft)', 'HK$3,531', 3.67, 1, 'Best: Commute (100)', 'Stable', 'KTL', 'KMB'], [2, '', '', '', '', '', '', '', '', '', '', '', ''], []],
     'Finder!A31:N39': [['Causeway Bay', '★ Recommended', 'Wan Chai', 'Capsule & Room', 'Causeway Bay', 'bedspace', 3100, 100, 1, '2026-11-21', 31, 0.2, 80, 'https://x.com/1'], ['Causeway Bay', '', 'No more matching listings']],
-    'Finder!A51:G59': [['COMMUTE']], 'Finder!A42:F70': [['AREAS REMOVED', '', '150 areas removed']],
+    'Finder!A51:G59': [['COMMUTE']], 'Finder!A42:F48': [['AREAS REMOVED', '', '150 areas removed']],
   };
   const writes = [];
   useFakeSheets({ readRange: async r => sheet[r], writeRange: async (r, v) => writes.push([r, v]) });

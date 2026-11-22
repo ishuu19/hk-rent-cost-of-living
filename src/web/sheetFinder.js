@@ -25,7 +25,7 @@ const n = v => (v === '' || v == null || Number.isNaN(Number(v)) ? null : Number
 /** Read everything the sheet's Finder shows. */
 export async function readFinder() {
   const [inputs, status, top, picks, commute, removed] = await Promise.all([
-    readRange('Finder!B4:B18'), readRange('Finder!C17'), readRange('Finder!A24:M26'), readRange('Finder!A31:N39'), readRange('Finder!A51:G59'), readRange('Finder!A42:F70'),
+    readRange('Finder!B4:B18'), readRange('Finder!C17'), readRange('Finder!A24:M26'), readRange('Finder!A31:N39'), readRange('Finder!A51:G59'), readRange('Finder!A42:F48'),
   ]);
   const inp = Object.fromEntries(INPUT_ROWS.map((k, i) => [k, s(inputs[i]?.[0])]));
   const areas = top.filter(r => s(r[1]) !== '').map(r => ({
