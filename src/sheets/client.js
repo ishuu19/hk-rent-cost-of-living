@@ -99,6 +99,21 @@ export async function writeRange(range, values, raw = true) {
   await s.spreadsheets.values.update({ spreadsheetId: CONFIG.spreadsheetId, range, valueInputOption: raw ? 'RAW' : 'USER_ENTERED', requestBody: { values } });
 }
 
+/**
+ * Write a tab's FACT columns without touching columns to the right (helper formulas the sheet keeps beside them).
+ * writeTable clears the whole tab; this writes only A1:<last column><last row>. Rows must already exist in the tab.
+ */
+export async function writeTableKeepRight(tab, rows) {
+  if (_fake) return _fake.writeTable(tab, rows);
+  const width = Math.max(1, ...rows.map(r => r.length));
+  const colName = n => { let s = ''; for (; n > 0; n = Math.floor((n - 1) / 26)) s = String.fromCharCode(65 + ((n - 1) % 26)) + s; return s; };
+  const range = `'${tab}'!A1:${colName(width)}${rows.length}`;
+  const values = rows.map(r => { const x = r.map(v => (v == null ? '' : v)); while (x.length < width) x.push(''); return x; });
+  if (useRelay()) return relay('writeRange', { range: range.replace(/'/g, ''), values });
+  const s = await api();
+  await s.spreadsheets.values.update({ spreadsheetId: CONFIG.spreadsheetId, range, valueInputOption: 'RAW', requestBody: { values } });
+}
+
 export async function appendRows(tab, values) {
   if (_fake) return _fake.appendRows(tab, values);
   if (useRelay()) return relay('appendRows', { tab, values: values.map(r => r.map(v => (v == null ? '' : v))) });

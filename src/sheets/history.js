@@ -2,7 +2,7 @@
 // Rules: old rows are never dropped; a flat already in the tab is updated in place; a new flat is added once.
 // Duplicate copies (same flat on another site / reposted) are not added as new rows: they are named in also_listed_at
 // on the main row, and an old row that turns out to be a copy is marked duplicate_of + usable 0.
-import { readTable, writeTable } from './client.js';
+import { readTable, writeTableKeepRight } from './client.js';
 import { hasBlocking } from '../clean/normalize.js';
 import { pickRepresentatives } from '../clean/dedupe.js';
 
@@ -29,7 +29,9 @@ function facts(r, { usable, duplicateOf, also }) {
 
 /** all = every DB row; active = the active rows AFTER postProcess (canonical_id + is_new_24h set). */
 export async function publishHistory(all, active) {
+  // the tab may carry sheet formulas beside the facts (helper columns): trailing rows with no id are not listings
   const existing = await readTable('Listings_History');
+  while (existing.length && !String(existing[existing.length - 1].id ?? '').trim()) existing.pop();
   const index = new Map(existing.map((row, i) => [keyOf(row.id), i]));
   const reps = new Map(pickRepresentatives(active).map(r => [r.canonical_id, r]));
   const copies = new Map();
@@ -54,6 +56,6 @@ export async function publishHistory(all, active) {
   fresh.sort((a, b) => String(a.first_seen).localeCompare(String(b.first_seen)));
   const grid = [COLS, ...[...rows, ...fresh].map(o => COLS.map(c => o[c] ?? ''))];
   if (grid.length - 1 < existing.length) throw new Error('refusing to write Listings_History with fewer rows than before');
-  await writeTable('Listings_History', grid);
+  await writeTableKeepRight('Listings_History', grid);   // keeps the helper formulas to the right of the facts (columns X onward)
   return { rows: grid.length - 1, kept: existing.length, updated, added, duplicatesNotAdded: skippedCopies };
 }

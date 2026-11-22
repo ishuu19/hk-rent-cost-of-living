@@ -7,7 +7,7 @@
  */
 const COMMUTE_URL = 'https://hk-home-finder-ishuu19s-projects.vercel.app/api/commute?key=PASTE_COMMUTE_KEY';
 const COMMUTE_BYPASS = 'PASTE_VERCEL_BYPASS';           // same value as in Relay.gs
-const COMMUTE_WATCH = ['B7', 'B8', 'B17', 'B18', 'B19', 'B24', 'B25', 'B26'];
+const COMMUTE_WATCH = ['B6', 'B7', 'B16', 'B17', 'B18', 'P24', 'P25', 'P26'];
 
 function installCommuteAuto() {
   ScriptApp.getProjectTriggers().filter(t => ['commuteOnEdit', 'commuteTick'].indexOf(t.getHandlerFunction()) >= 0).forEach(t => ScriptApp.deleteTrigger(t));
@@ -35,10 +35,10 @@ function commuteTick() {
     if (sig === props.getProperty('commuteSig')) return;
     const sh = SpreadsheetApp.getActive().getSheetByName('Finder');
     // also runs when the areas are cleared: the server then empties the commute rows
-    sh.getRange('C18').setValue('Commute: calculating…');
+    SpreadsheetApp.getActive().getSheetByName('Live_Routes').getRange('P2').setValue('Commute: calculating…');
     SpreadsheetApp.flush();
     const res = UrlFetchApp.fetch(COMMUTE_URL, { headers: { 'x-vercel-protection-bypass': COMMUTE_BYPASS }, muteHttpExceptions: true });
     if (res.getResponseCode() === 200 || res.getResponseCode() === 422) props.setProperty('commuteSig', sig);
-    else sh.getRange('C18').setValue('Commute failed (HTTP ' + res.getResponseCode() + '): ' + res.getContentText().replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').slice(0, 200));
+    else SpreadsheetApp.getActive().getSheetByName('Live_Routes').getRange('P2').setValue('Commute failed (HTTP ' + res.getResponseCode() + '): ' + res.getContentText().replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').slice(0, 200));
   } finally { lock.releaseLock(); }
 }
