@@ -151,8 +151,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 #out section{display:grid;gap:16px;align-content:start}
 .tests,.trends{align-items:stretch}
 @media (min-width:1100px){
-  #out>#score{grid-column:span 7}
-  #out>#transit{grid-column:span 5}
+
   #out>#score .card,#out>#transit .table{height:auto}
   .trends{grid-template-columns:repeat(4,minmax(0,1fr))}
   .tests{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -166,9 +165,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .line svg{max-height:200px}
 @media (min-width:1100px){.line{padding:32px 64px 24px}}
 @media (min-width:1100px){
-  #out>#score{grid-column:1/8;grid-row:2}
-  #out>#listings{grid-column:1/8;grid-row:3}
-  #out>#transit{grid-column:8/-1;grid-row:2/4}
+
 }
 
 /* listing toolbar + shortlist */
@@ -187,11 +184,19 @@ th.sv,td.sv{width:44px;padding-right:0}
 #transit .table table{min-width:0}
 #transit td:nth-child(2){white-space:normal}
 .card.area{display:flex;flex-direction:column;gap:14px}
-.card.area .kv{margin-top:auto}
+
 @media (max-width:640px){
   .tabs{display:flex;width:100%;overflow-x:auto;flex-wrap:nowrap}
   .tabs button{white-space:nowrap;flex:0 0 auto}
   #listings .table table{min-width:0}
   #listings thead th:nth-child(3),#listings tbody td:nth-child(3),#listings thead th:nth-child(5),#listings tbody td:nth-child(5){display:none}
   .toolbar{gap:10px}
+}
+
+@media (min-width:1100px){
+  #out>#areas{grid-column:1/-1;grid-row:1}
+  #out>#listings{grid-column:1/8;grid-row:2}
+  #out>#shortlist{grid-column:1/8;grid-row:3}
+  #out>#transit{grid-column:8/-1;grid-row:2/4;align-self:start}
+  #out>#removed{grid-column:1/-1;grid-row:4}
 }
