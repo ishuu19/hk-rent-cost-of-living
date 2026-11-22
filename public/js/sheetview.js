@@ -3,7 +3,7 @@ import { esc, fmt, f1, safeUrl, LINE } from './util.js';
 
 const chips = a => `<div class="chips">${a.filter(Boolean).map(t => `<span class="chip">${esc(t)}</span>`).join('')}</div>`;
 const money = v => (typeof v === 'number' ? 'HK$' + fmt(v) : esc(v || '–'));
-const mins = v => (v != null ? `${v} min` : '<span class="sub">waiting for live route</span>');
+const mins = v => (v != null ? `${v} min` : '<span class="sub">fetching…</span>');
 
 export function areaCards(areas) {
   if (!areas.length) return '<div class="empty">The sheet shows no matching areas</div>';

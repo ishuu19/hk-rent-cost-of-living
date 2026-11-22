@@ -1,6 +1,7 @@
 // The website shows the Google Sheet's own Finder results, so the site and the sheet can never disagree.
 // Inputs are written into Finder!B4:B18; the sheet recalculates; the results are read back from Finder.
 import { readRange, writeRange } from '../sheets/client.js';
+import { runCommute } from '../jobs/commute.js';
 
 export const INPUT_ROWS = ['name', 'income', 'school', 'work', 'vibe', 'qol', 'rentBudget', 'groceryBudget', 'household', 'minBeds', 'minSize', 'priority', 'mode', 'workTime', 'schoolTime'];   // Finder B4..B18
 const num = v => { const n = Number(String(v ?? '').replace(/[^\d.]/g, '')); return Number.isFinite(n) && String(v ?? '').trim() !== '' ? n : ''; };
@@ -43,4 +44,16 @@ export async function runFinder(body) {
   await writeRange('Finder!B4:B18', toSheetInputs(body));
   await new Promise(r => setTimeout(r, 1500));     // let the sheet recalculate
   return readFinder();
+}
+
+let lastCommute = 0;
+/** Fill Live_Routes with real Google Maps routes for the 3 recommended areas, then return the sheet's refreshed Finder. */
+export async function refreshCommute({ force = false } = {}) {
+  if (!process.env.GOOGLE_MAPS_API_KEY) return { ...(await readFinder()), commuteNote: 'GOOGLE_MAPS_API_KEY is not set' };
+  if (!force && Date.now() - lastCommute < 60e3) return readFinder();            // one run a minute at most
+  lastCommute = Date.now();
+  let note = '';
+  try { const r = await runCommute(); note = r.ok ? '' : String(r.message || 'some routes failed').slice(0, 160); } catch (e) { note = String(e.message || e).slice(0, 160); }
+  await new Promise(r => setTimeout(r, 1500));
+  return { ...(await readFinder()), commuteNote: note };
 }

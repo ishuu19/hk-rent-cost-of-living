@@ -37,6 +37,21 @@ function render(d) {
 
 const collapse = on => { search.classList.toggle('collapsed', on); if (on) $('#summaryChips').innerHTML = [form.elements.name.value, form.elements.school.value, form.elements.work.value, form.elements.rentBudget.value && `HK$${Number(form.elements.rentBudget.value).toLocaleString('en-HK')}`, form.elements.vibe.value].filter(Boolean).map(t => `<span class="chip">${esc(t)}</span>`).join(''); };
 
+const setSchoolOption = val => { const sel = $('#school'); if (val && ![...sel.options].some(o => o.value === val)) sel.insertAdjacentHTML('afterbegin', `<option value="${esc(val)}">${esc(val)}</option>`); };
+let routing = false;
+/** Areas without live routes: ask the server to fetch them from Google Maps into the sheet, then show the sheet again. */
+async function liveRoutes(d) {
+  if (routing || !d.areas.some(a => a.commuteSchool == null || a.commuteWork == null)) return;
+  routing = true;
+  const note = $('#areas'); note?.insertAdjacentHTML('afterbegin', '<div class="alert" id="routing"><span class="chip">Fetching live routes from Google Maps…</span></div>');
+  try {
+    const r = await fetch('/api/finder?sheet=1&commute=1', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' });
+    const n = await r.json();
+    if (r.ok) { render(n); if (n.commuteNote) $('#areas')?.insertAdjacentHTML('afterbegin', `<div class="alert"><span class="chip warn">${esc(n.commuteNote)}</span></div>`); }
+    else $('#routing')?.replaceChildren(Object.assign(document.createElement('span'), { className: 'chip warn', textContent: n.error || 'Live routes unavailable' }));
+  } catch { $('#routing')?.remove(); }
+  finally { routing = false; }
+}
 let busy = false;
 async function call(body) {
   const r = await fetch('/api/finder?sheet=1', body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : undefined);
@@ -48,7 +63,7 @@ async function run(ev) {
   ev?.preventDefault();
   if (busy) return; busy = true;
   go.disabled = true; go.textContent = 'Updating the sheet…'; out.setAttribute('aria-busy', 'true'); skeleton();
-  try { const d = await call(read()); write(d.inputs); render(d); collapse(true); $('#areas')?.scrollIntoView({ block: 'start' }); }
+  try { const d = await call(read()); setSchoolOption(d.inputs.school); write(d.inputs); render(d); collapse(true); $('#areas')?.scrollIntoView({ block: 'start' }); liveRoutes(d); }
   catch (e) { out.innerHTML = `<div class="empty" role="alert">${esc(e.message)}<div style="margin-top:12px"><button class="btn" type="button" id="retry">Try again</button></div></div>`; $('#retry')?.addEventListener('click', () => run()); }
   finally { busy = false; go.disabled = false; go.textContent = 'Find areas'; out.setAttribute('aria-busy', 'false'); }
 }
@@ -76,12 +91,14 @@ async function init() {
   });
   out.addEventListener('change', e => { if (e.target.id === 'sort') { ui.sort = e.target.value; drawList(); } if (e.target.id === 'ftype') { ui.type = e.target.value; drawList(); } });
   skeleton();
-  try {
-    const m = await (await fetch('/api/finder')).json();
-    $('#school').innerHTML = m.schools.map(s => `<option value="${esc(s.short)}">${esc(s.short)}</option>`).join('') + '<option value="">None</option>';
-    $('#workplaces').innerHTML = m.workplaces.map(w => `<option value="${esc(w)}">`).join('');
-  } catch { $('#school').innerHTML = '<option value="HKBU">HKBU</option>'; }
-  try { const d = await call(); write(d.inputs); render(d); collapse(true); }       // first view: exactly what the sheet shows now, nothing written
+  const loadMeta = fetch('/api/finder').then(r => r.json()).then(m => {            // the lists load in the background; the sheet results do not wait for them
+    const keepS = form.elements.school.value, keepW = form.elements.work.value;
+    const opts = m.schools.map(x => x.short); if (keepS && !opts.includes(keepS)) opts.unshift(keepS);
+    $('#school').innerHTML = opts.map(x => `<option value="${esc(x)}">${esc(x)}</option>`).join('') + '<option value="">None</option>'; $('#school').value = keepS;
+    $('#workplaces').innerHTML = m.workplaces.map(w => `<option value="${esc(w)}">`).join(''); form.elements.work.value = keepW;
+  }).catch(() => {});
+  try { const d = await call(); setSchoolOption(d.inputs.school); write(d.inputs); render(d); collapse(true); liveRoutes(d); }       // first view: exactly what the sheet shows now, nothing written
   catch (e) { out.innerHTML = `<div class="empty" role="alert">${esc(e.message)}</div>`; }
+  await loadMeta;
 }
 init();

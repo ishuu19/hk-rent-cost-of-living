@@ -1,7 +1,7 @@
 // Public website API.  GET /api/finder?meta=1  -> dropdown lists.   POST /api/finder {inputs..., commute?: true}  -> ranked areas, listings, evidence.
 import { send } from './_auth.js';
 import { analyse, loadData, meta, computeCommute } from '../src/web/finder.js';
-import { readFinder, runFinder } from '../src/web/sheetFinder.js';
+import { readFinder, runFinder, refreshCommute } from '../src/web/sheetFinder.js';
 
 const hits = new Map();               // ip -> [timestamps]; in memory, per warm function instance (a soft limit, not a guarantee)
 const limited = (ip, max, windowMs) => { const now = Date.now(), v = (hits.get(ip) || []).filter(t => now - t < windowMs); v.push(now); hits.set(ip, v); return v.length > max; };
@@ -22,6 +22,10 @@ export default async function handler(req, res) {
       if (req.method === 'GET') return send(res, 200, await readFinder());
       if (req.method !== 'POST') return send(res, 405, { error: 'GET or POST only' });
       if (limited(ip, 60, 3600e3)) return send(res, 429, { error: 'Too many searches. Try again in an hour.' });
+      if (new URL(req.url, 'http://x').searchParams.get('commute')) {      // fill the live Google Maps routes for the current areas
+        if (limited(`c:${ip}`, 20, 3600e3)) return send(res, 429, { error: 'Live routes are limited to 20 refreshes an hour.' });
+        return send(res, 200, await refreshCommute());
+      }
       return send(res, 200, await runFinder(await readBody(req)));
     }
     if (req.method === 'GET') return send(res, 200, meta(await loadData()));
