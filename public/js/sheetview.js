@@ -3,7 +3,7 @@ import { esc, fmt, f1, safeUrl, LINE } from './util.js';
 
 const chips = a => `<div class="chips">${a.filter(Boolean).map(t => `<span class="chip">${esc(t)}</span>`).join('')}</div>`;
 const money = v => (typeof v === 'number' ? 'HK$' + fmt(v) : esc(v || '–'));
-const mins = v => (v != null ? `${v} min` : '<span class="sub">fetching…</span>');
+const mins = (v, live) => (v != null ? `${v} min${live ? '' : ' <span class="sub">est.</span>'}` : '<span class="sub">–</span>');
 
 export function areaCards(areas) {
   if (!areas.length) return '<div class="empty">The sheet shows no matching areas</div>';
@@ -12,7 +12,7 @@ export function areaCards(areas) {
     <div class="meter" role="meter" aria-valuenow="${a.score ?? 0}" aria-valuemin="0" aria-valuemax="100" aria-label="Match score"><i style="width:${Math.min(100, a.score ?? 0)}%"></i></div>
     ${chips((a.why || '').split(/,\s+(?=weakest|budget|money)/i))}
     <dl class="kv"><dt>Matching listings</dt><dd class="num">${a.matching ?? '–'}</dd><dt>Typical rent</dt><dd class="num">${esc(a.rentText || '–')}${a.matching === 0 ? '<span class="sub" style="display:block">district estimate, no live listing</span>' : ''}</dd><dt>Groceries</dt><dd class="num">${money(a.groceries)}</dd>
-    <dt>To school</dt><dd class="num">${mins(a.commuteSchool)}</dd><dt>To work</dt><dd class="num">${mins(a.commuteWork)}</dd><dt>AQHI</dt><dd class="num">${a.aqhi != null ? f1(a.aqhi) : '–'}</dd></dl>
+    <dt>To school</dt><dd class="num">${mins(a.commuteSchool, a.liveSchool)}</dd><dt>To work</dt><dd class="num">${mins(a.commuteWork, a.liveWork)}</dd><dt>AQHI</dt><dd class="num">${a.aqhi != null ? f1(a.aqhi) : '–'}</dd></dl>
     ${a.liveSchool || a.liveWork ? `<div class="sub">${a.liveSchool ? '<b>School</b> ' + esc(a.liveSchool.replace(/^[^:]*:\s*/, '')) : ''}${a.liveSchool && a.liveWork ? '<br><br>' : ''}${a.liveWork ? '<b>Work</b> ' + esc(a.liveWork.replace(/^[^:]*:\s*/, '')) : ''}</div>` : ''}</article>`).join('')}</div>`;
 }
 

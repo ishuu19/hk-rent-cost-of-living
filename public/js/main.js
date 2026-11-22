@@ -42,7 +42,7 @@ const setSchoolOption = val => { const sel = $('#school'); if (val && ![...sel.o
 let routing = false;
 /** Areas without live routes: ask the server to fetch them from Google Maps into the sheet, then show the sheet again. */
 async function liveRoutes(d) {
-  if (routing || !d.areas.some(a => a.commuteSchool == null || a.commuteWork == null)) return;
+  if (routing || !d.areas.some(a => !a.liveSchool || !a.liveWork)) return;
   routing = true;
   const note = $('#areas'); note?.insertAdjacentHTML('afterbegin', '<div class="alert" id="routing"><span class="chip">Fetching live routes from Google Maps…</span></div>');
   try {
