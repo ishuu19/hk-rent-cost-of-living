@@ -2,7 +2,7 @@
  * Commute auto-run for the Finder sheet. Paste as a NEW file in Extensions > Apps Script (next to Relay.gs).
  * Edit the two PASTE_ lines, then run installCommuteAuto() ONCE (Run button, allow access).
  * After that the commute table fills by itself whenever any of these change:
- *   Finder B7 school, B8 work, B17 commute mode, B18 time to go to work, B19 time to go to school, B24:B26 the 3 area names.
+ *   Finder B6 school, B7 work, B16 mode, B17 time to work, B18 time to school, P24:P26 the 3 area names.
  * It reacts to typed edits at once and also checks every minute, so areas filled in by formulas are caught too.
  */
 const COMMUTE_URL = 'https://hk-home-finder-ishuu19s-projects.vercel.app/api/commute?key=PASTE_COMMUTE_KEY';

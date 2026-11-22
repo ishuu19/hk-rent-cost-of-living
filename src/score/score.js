@@ -8,7 +8,8 @@ import { RVD_CLASS_BY_SQFT } from '../reference/profile.js';
 const clip = (x, lo = 0, hi = 1) => Math.max(lo, Math.min(hi, x));
 
 export const DEFAULTS = {
-  areaWeights: { A: 0.30, C: 0.25, S: 0.10, V: 0.10, Q: 0.15, G: 0.10 },
+  // Priorities: listings first, then commute, then quality of life, then vibe. Same weights as the sheet (Settings E2:J2); they add up to 1.
+  areaWeights: { S: 0.30, C: 0.25, Q: 0.20, V: 0.10, A: 0.10, G: 0.05 },
   listingWeights: { price: 0.30, value: 0.20, commute: 0.20, space: 0.10, fresh: 0.10, complete: 0.10 },
   vibeTarget: { Quiet: 0.15, Balanced: 0.5, Busy: 0.85 },
   groceryK: 1.6,          // ASSUMPTION: basket x 30 days x household x k = monthly food spend (confirm basket unit)
@@ -36,9 +37,9 @@ export function parseInputs(raw) {
 }
 
 export function areaWeights(qol) {
-  const w = { ...DEFAULTS.areaWeights };
-  if (qol === 'Low') { w.Q = 0.05; w.A += 0.10; }
-  if (qol === 'High') { w.Q = 0.25; w.A -= 0.05; w.S -= 0.05; }
+  // QoL level sets the QoL weight; the other five weights move together by a fifth of the change, so the total stays 1.
+  const q = qol === 'Low' ? 0.10 : qol === 'High' ? 0.30 : 0.20, d = (q - 0.20) / 5, w = { ...DEFAULTS.areaWeights };
+  for (const k of Object.keys(w)) w[k] = Math.round((k === 'Q' ? q : w[k] - d) * 1e6) / 1e6;
   return w;
 }
 
@@ -155,7 +156,7 @@ function rankAreas(inp, el, { profiles, centroid, dest, ws, ww }) {
     const c = centroid.get(p.district);
     const ms = commuteFor(c, dest.school), mw = commuteFor(c, dest.work);
     const C = commuteScore(ms, mw, ws, ww);
-    const S = Math.min(1, pool.length / 15);
+    const S = Math.min(1, pool.length / DEFAULTS.perAreaListings);   // 5 or more matching listings = full marks
     const V = 1 - Math.abs((p.vibe_index ?? 0.5) - target);
     const Q = p.qol_index ?? 0.5;
     const groc = p.food_basket_hkd ? p.food_basket_hkd * 30 * inp.household * DEFAULTS.groceryK : null;

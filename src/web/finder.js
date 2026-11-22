@@ -17,7 +17,8 @@ let cache = { at: 0, data: null };
 export async function loadData({ now = new Date(), source = 'sheet', listings = null } = {}) {
   if (cache.data && now - cache.at < 600e3 && !listings) return cache.data;
   const { gaz, tables } = await loadReference(source);
-  const reps = listings || pickRepresentatives(await pg.allActive());
+  const fresh = r => { const t = Date.parse(r.last_seen_at || ''); return !Number.isFinite(t) || now - t < 10 * 864e5; };   // not seen for 10 days: probably gone
+  const reps = listings || pickRepresentatives((await pg.allActive()).filter(fresh));
   const profiles = buildProfiles(tables, reps);
   const data = { gaz, tables, listings: reps, profiles, loadedAt: now.toISOString() };
   if (!listings) cache = { at: +now, data };
@@ -30,7 +31,7 @@ export function meta(data) {
   return { schools: SCHOOLS.map(s => ({ short: s.short, name: s.name })), workplaces: [...WORK_HUBS.map(w => w.name), ...hoods], districts: DISTRICTS, defaults: { areaWeights: DEFAULTS.areaWeights } };
 }
 
-const keep = l => ({ title: l.title, url: l.url, source: l.source, type: l.listing_type, rent: l.rent_hkd, sqft: l.area_sqft_est, beds: l.bedrooms, psf: l.hkd_per_sqft,
+const keep = (l, med = {}) => ({ id: l.uid, posted: l.posted_at || l.first_seen_at || null, furnished: l.furnished || null, vsArea: med[l.listing_type] && l.hkd_per_sqft ? Math.round(100 * (med[l.listing_type] - l.hkd_per_sqft) / med[l.listing_type]) : null, title: l.title, url: l.url, source: l.source, type: l.listing_type, rent: l.rent_hkd, sqft: l.area_sqft_est, beds: l.bedrooms, psf: l.hkd_per_sqft,
   hood: l.neighbourhood, score: l.score, over: l.overBudget || 0, isNew: !!l.is_new_24h, commuteSchool: l.commuteSchool, commuteWork: l.commuteWork });
 
 const series = (rows, keyFn, valFn, last) => rows.slice(-last).map(r => ({ x: keyFn(r), y: valFn(r) }));
@@ -79,10 +80,12 @@ export async function analyse(raw, data, { now = new Date() } = {}) {
   const P = ['district', 'median_hh_income', 'aqhi_12m', 'density_per_km2', 'facilities_per_10k', 'rent_to_income_pct', 'degree_share_pct', 'arrests_per_10k_region', 'vibe_index', 'qol_index', 'active_listings', 'food_basket_hkd'];
   const city = profiles.map(p => Object.fromEntries(P.map(k => [k, p[k] ?? null])));
 
+  const medOf = d => { const o = {}; for (const t of new Set(listings.filter(l => l.district === d).map(l => l.listing_type))) o[t] = median(listings.filter(l => l.district === d && l.listing_type === t && l.hkd_per_sqft > 0 && l.hkd_per_sqft < 500).map(l => l.hkd_per_sqft)); return o; };
+  const stats = d => { const v = matching.filter(l => l.district === d).map(l => l.rent_hkd).sort((a, b) => a - b); return { n: v.length, cheapest: v[0] ?? null, median: v.length ? median(v) : null, inBudget: inp.rentBudget ? v.filter(r => r <= inp.rentBudget).length : null }; };
   return {
     inputs: inp, warnings: result.warnings, ladderStep: result.ladderStep, eligibleTotal: result.eligibleTotal, weights: result.weights,
     areas: result.areas.map(a => ({ rank: a.rank, district: a.district, score: a.score, components: a.components, commuteSchool: a.commuteSchool, commuteWork: a.commuteWork,
-      typicalRent: a.typicalRent, typicalSrc: a.typicalSrc, estGroceries: a.estGroceries, aqhi: a.aqhi, why: a.why, eligible: a.eligible, listings: a.listings.map(keep) })),
+      typicalRent: a.typicalRent, typicalSrc: a.typicalSrc, estGroceries: a.estGroceries, aqhi: a.aqhi, why: a.why, eligible: a.eligible, stats: stats(a.district), listings: a.listings.map(l => keep(l, medOf(a.district))) })),
     ranking: result.ranking, city,
     destinations: { school: dest.school && { label: dest.school.label }, work: dest.work && { label: dest.work.label } },
     trends, evidence: { stability, price: { rows: price, restMedian: median(rest), restN: rest.length }, fit },

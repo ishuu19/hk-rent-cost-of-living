@@ -20,14 +20,18 @@ export function hero(areas) {
   return `<div class="card line"><svg viewBox="0 0 ${W} 190" role="img" aria-label="Top areas: ${esc(areas.map(a => a.district).join(', '))}"><line x1="40" y1="${y}" x2="${W - 40}" y2="${y}" stroke="var(--border)" stroke-width="8" stroke-linecap="round"/>${seg(xs[0], xs[1], LINE[0])}${seg(xs[1], xs[2], LINE[1])}${stops}</svg><ol class="stack" aria-label="Top areas">${list}</ol></div>`;
 }
 
-export function areaCards(areas) {
+export function areaCards(areas, income) {
   return `<div class="grid3">${areas.map((a, i) => `<article class="card area" style="--c:${LINE[i]}">
     <header><div><div class="rank">#${i + 1}</div><h3>${esc(a.district)}</h3></div><div class="score num">${sc1(a.score)}</div></header>
     <div class="meter" role="meter" aria-valuenow="${a.score}" aria-valuemin="0" aria-valuemax="100" aria-label="Match score"><i style="width:${Math.min(100, a.score)}%"></i></div>
     ${chips((a.why || '').split(';').map(s => cap(s.trim())).filter(Boolean))}
     <dl class="kv"><dt>Rent</dt><dd class="num">${a.typicalRent ? 'HK$' + fmt(a.typicalRent) : '–'}</dd><dt>Groceries</dt><dd class="num">${a.estGroceries ? 'HK$' + fmt(a.estGroceries) : '–'}</dd>
     <dt>To school</dt><dd class="num">${a.commuteSchool != null ? a.commuteSchool + ' min' : '–'}</dd><dt>To work</dt><dd class="num">${a.commuteWork != null ? a.commuteWork + ' min' : '–'}</dd>
-    <dt>AQHI</dt><dd class="num">${a.aqhi != null ? f1(a.aqhi) : '–'}</dd><dt>Listings</dt><dd class="num">${a.eligible}</dd></dl></article>`).join('')}</div>`;
+    <dt>AQHI</dt><dd class="num">${a.aqhi != null ? f1(a.aqhi) : '–'}</dd>
+    <dt>Listings</dt><dd class="num">${a.eligible}${a.stats && a.stats.inBudget != null ? ` <span class="sub">(${a.stats.inBudget} in budget)</span>` : ''}</dd>
+    <dt>Cheapest</dt><dd class="num">${a.stats && a.stats.cheapest != null ? 'HK$' + fmt(a.stats.cheapest) : '–'}</dd>
+    <dt>Rent + groceries</dt><dd class="num">${a.typicalRent && a.estGroceries ? 'HK$' + fmt(a.typicalRent + a.estGroceries) : '–'}</dd>
+    ${income && a.typicalRent && a.estGroceries ? `<dt>Left from income</dt><dd class="num">HK$${fmt(income - a.typicalRent - a.estGroceries)}</dd>` : ''}</dl></article>`).join('')}</div>`;
 }
 
 export function scoreSection(d) {
@@ -42,14 +46,36 @@ export function scoreSection(d) {
 }
 
 export function listingsSection(d) {
-  return `<section id="listings"><div class="row"><h2>Listings</h2><div class="tabs" role="tablist" aria-label="Area">${d.areas.map((a, i) => `<button type="button" role="tab" id="tab${i}" aria-controls="listpanel" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}" data-i="${i}">${esc(a.district)}</button>`).join('')}</div></div><div id="listpanel" role="tabpanel" aria-labelledby="tab0"></div></section>`;
+  return `<section id="listings"><div class="row"><h2>Listings</h2><div class="tabs" role="tablist" aria-label="Area">${d.areas.map((a, i) => `<button type="button" role="tab" id="tab${i}" aria-controls="listpanel" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}" data-i="${i}">${esc(a.district)}</button>`).join('')}</div></div>
+    <div class="toolbar" id="toolbar"><label>Sort<select id="sort"><option value="score">Best match</option><option value="rent">Lowest rent</option><option value="psf">Lowest HK$/sq ft</option><option value="size">Largest</option><option value="new">Newest</option></select></label>
+    <label>Type<select id="ftype"><option value="">All types</option></select></label><label class="check"><input type="checkbox" id="fbudget">In budget only</label><span class="sub" id="fcount"></span></div>
+    <div id="listpanel" role="tabpanel" aria-labelledby="tab0"></div></section>`;
 }
-export function listTable(a) {
-  if (!a.listings.length) return '<div class="empty">No listings</div>';
-  return `<div class="table"><table><caption class="sr">Listings in ${esc(a.district)}</caption><thead><tr><th>Listing</th><th>Type</th><th class="r">Sq ft</th><th class="r">Beds</th><th class="r">HK$/sq ft</th><th class="r">Rent</th></tr></thead><tbody>${a.listings.map(l => {
-    const u = safeUrl(l.url), t = esc(l.title || 'Listing');
-    return `<tr><td>${u ? `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${t}</a>` : t}<div class="chips" style="margin-top:6px">${l.isNew ? '<span class="chip good">New</span>' : ''}${l.over > 0 ? `<span class="chip warn">+HK$${fmt(l.over)}</span>` : ''}<span class="sub">${esc(l.hood || '')}${l.hood ? ' · ' : ''}${esc(l.source)}</span></div></td>
+const ago = iso => { const t = Date.parse(iso || ''); if (!Number.isFinite(t)) return ''; const d = Math.floor((Date.now() - t) / 864e5); return d <= 0 ? 'today' : d === 1 ? 'yesterday' : d < 30 ? `${d} days ago` : ''; };
+export const listingTypes = a => [...new Set(a.listings.map(l => l.type).filter(Boolean))];
+export function sortFilter(list, ui, budget) {
+  let v = list.filter(l => (!ui.type || l.type === ui.type) && (!ui.inBudget || !(l.over > 0)));
+  const by = { rent: (x, y) => x.rent - y.rent, psf: (x, y) => (x.psf ?? 1e9) - (y.psf ?? 1e9), size: (x, y) => (y.sqft ?? 0) - (x.sqft ?? 0), new: (x, y) => (Date.parse(y.posted || '') || 0) - (Date.parse(x.posted || '') || 0), score: (x, y) => y.score - x.score }[ui.sort || 'score'];
+  return v.sort(by);
+}
+export function listTable(a, ui = {}, saved = new Set()) {
+  const rows = sortFilter(a.listings, ui);
+  if (!rows.length) return `<div class="empty">${a.listings.length ? 'No listings match these filters' : 'No listings'}</div>`;
+  return `<div class="table"><table><caption class="sr">Listings in ${esc(a.district)}</caption><thead><tr><th class="sv"><span class="sr">Save</span></th><th>Listing</th><th>Type</th><th class="r">Sq ft</th><th class="r">Beds</th><th class="r">HK$/sq ft</th><th class="r">Rent</th></tr></thead><tbody>${rows.map(l => {
+    const u = safeUrl(l.url), t = esc(l.title || 'Listing'), on = saved.has(l.id), when = ago(l.posted);
+    const map = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${l.title || ''} ${l.hood || ''} ${a.district} Hong Kong`)}`;
+    const cm = [l.commuteSchool != null ? `school ~${l.commuteSchool} min` : '', l.commuteWork != null ? `work ~${l.commuteWork} min` : ''].filter(Boolean).join(' · ');
+    return `<tr><td class="sv"><button type="button" class="heart${on ? ' on' : ''}" data-id="${esc(l.id)}" aria-pressed="${on}" aria-label="${on ? 'Remove from' : 'Add to'} shortlist">${on ? '♥' : '♡'}</button></td>
+      <td>${u ? `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${t}</a>` : t}<div class="chips" style="margin-top:6px">${l.isNew ? '<span class="chip good">New</span>' : ''}${l.over > 0 ? `<span class="chip warn">+HK$${fmt(l.over)} over budget</span>` : ''}${l.vsArea != null && l.vsArea >= 10 ? `<span class="chip good">${l.vsArea}% below area price</span>` : l.vsArea != null && l.vsArea <= -15 ? `<span class="chip warn">${-l.vsArea}% above area price</span>` : ''}${l.furnished ? `<span class="chip">${esc(l.furnished)}</span>` : ''}</div>
+      <div class="sub" style="margin-top:6px">${esc(l.hood || '')}${l.hood ? ' · ' : ''}${esc(l.source)}${when ? ' · listed ' + when : ''}${cm ? ' · ' + cm : ''} · <a href="${esc(map)}" target="_blank" rel="noopener noreferrer">Map</a></div></td>
       <td>${esc((l.type || '').replace('_', ' '))}</td><td class="r num">${fmt(l.sqft)}</td><td class="r num">${l.beds ?? '–'}</td><td class="r num">${l.psf ? f1(l.psf) : '–'}</td><td class="r num"><b>${fmt(l.rent)}</b></td></tr>`; }).join('')}</tbody></table></div>`;
+}
+
+export function shortlist(items, income) {
+  if (!items.length) return '<div class="empty">Tap ♡ on a listing to save it here</div>';
+  const total = items.reduce((s, l) => s + (l.rent || 0), 0);
+  return `<div class="table"><table><caption class="sr">Saved listings</caption><thead><tr><th class="sv"></th><th>Listing</th><th>Area</th><th class="r">Sq ft</th><th class="r">Rent</th></tr></thead><tbody>${items.map(l => { const u = safeUrl(l.url); return `<tr><td class="sv"><button type="button" class="heart on" data-id="${esc(l.id)}" aria-label="Remove from shortlist">♥</button></td><td>${u ? `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(l.title || 'Listing')}</a>` : esc(l.title || 'Listing')}</td><td>${esc(l.area)}</td><td class="r num">${fmt(l.sqft)}</td><td class="r num"><b>${fmt(l.rent)}</b></td></tr>`; }).join('')}</tbody></table></div>
+  <div class="row"><span class="sub">${items.length} saved · cheapest HK$${fmt(Math.min(...items.map(l => l.rent)))} · total if all HK$${fmt(total)}${income ? ` · ${Math.round(100 * Math.min(...items.map(l => l.rent)) / income)}% of income at the cheapest` : ''}</span><button class="btn" type="button" id="copyshort">Copy list</button></div>`;
 }
 
 const trip = t => {
