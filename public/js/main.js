@@ -39,7 +39,7 @@ const collapse = on => { search.classList.toggle('collapsed', on); if (on) $('#s
 
 let busy = false;
 async function call(body) {
-  const r = await fetch('/api/sheet', body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : undefined);
+  const r = await fetch('/api/finder?sheet=1', body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : undefined);
   const d = await r.json();
   if (!r.ok) throw new Error(d.error || 'Failed');
   return d;
