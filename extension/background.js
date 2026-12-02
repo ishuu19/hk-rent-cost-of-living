@@ -1,5 +1,6 @@
 // Receives listing cards from the content script and posts them to your Home Finder (/api/ingest).
-importScripts('defaults.js');
+try { importScripts('defaults.js'); } catch (e) { /* missing defaults.js: set server and key in the extension options instead */ }
+self.HKHF_DEFAULTS = self.HKHF_DEFAULTS || { server: '', key: '', bypass: '', auto: true };
 
 async function settings() {
   const s = await chrome.storage.sync.get(['server', 'key', 'bypass', 'auto']);
