@@ -24,10 +24,10 @@ const fact = (k, v, sub) => `<div class="fact"><dt>${k}</dt><dd class="num">${v}
 
 export function areaCards(areas) {
   if (!areas.length) return '<div class="empty">The sheet has no area that fits these details. Try a higher rent budget or fewer minimums.</div>';
-  return `<div class="podium">${areas.map((a, i) => `<article class="area${i === 0 ? ' first' : ''}" style="--c:${LINE[i]}">
+  return `<div class="podium">${areas.map((a, i) => `<article class="area" style="--c:${LINE[i]}">
     <header class="sign"><span class="rank" aria-label="Rank ${a.rank ?? i + 1}">${a.rank ?? i + 1}</span><div class="name"><h3>${esc(a.label)}</h3>${a.district ? `<span>${esc(a.district)}</span>` : ''}</div><div class="match"><b class="num">${a.score ?? '–'}</b><span>match</span></div></header>
     <div class="body">
-      ${chips([...(a.why || '').split(/,\s+(?=weakest|budget|money)/i), a.stable])}
+      <div class="why">${chips([...(a.why || '').split(/,\s+(?=weakest|budget|money)/i), a.stable])}</div>
       <div class="cols">
         <div class="bars" aria-label="Score by factor">${SCORE_LABELS.map(([k, t]) => { const v = a.scores?.[k]; return `<div class="bar"><span>${t}</span><span class="track"><i style="width:${Math.max(0, Math.min(100, v ?? 0))}%"></i></span><b class="num">${v ?? '–'}</b></div>`; }).join('')}</div>
         <dl class="facts">
@@ -40,7 +40,7 @@ export function areaCards(areas) {
           ${fact('Listings per 1,000 homes', a.listingsPer1000 != null ? f1(a.listingsPer1000) : '–')}${fact('Rent, last 12 months', pc1(a.rentChange))}
         </dl>
       </div>
-      ${a.liveSchool || a.liveWork || a.routeSchool || a.routeWork ? `<div class="routes">${a.liveSchool || a.routeSchool ? `<p><b>To school</b> ${esc(firstRoute(a.liveSchool || a.routeSchool))}</p>` : ''}${a.liveWork || a.routeWork ? `<p><b>To work</b> ${esc(firstRoute(a.liveWork || a.routeWork))}</p>` : ''}</div>` : ''}
+      <div class="routes"><p><b>To school</b> ${esc(firstRoute(a.liveSchool || a.routeSchool) || 'No route yet')}</p><p><b>To work</b> ${esc(firstRoute(a.liveWork || a.routeWork) || 'No route yet')}</p></div>
     </div></article>`).join('')}</div>`;
 }
 
