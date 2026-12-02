@@ -16,7 +16,7 @@ let pages = 0, site = '', busy = false;
 let picked = null;      // { css, text } chosen with "Select next button"
 let crawling = false, stopReq = false;
 // Sites that block automated browsing: Next stays one click per page there (no auto-crawl).
-const NO_AUTO = /(^|\.)(28hse\.com|squarefoot\.com\.hk|spacious\.hk)$/;
+const NO_AUTO = /(?!)/;   // auto-crawl allowed on every site (the person chose this); crawl delay and max pages still apply
 
 function status(msg, cls = '') { $('status').innerHTML = cls ? `<span class="${cls}">${msg}</span>` : msg; }
 
