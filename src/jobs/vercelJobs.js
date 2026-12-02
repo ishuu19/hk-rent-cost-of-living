@@ -116,7 +116,7 @@ export async function ingestCards(payload) {
   const site = String(payload.site || '').replace(/^www\./, '');
   const source = INGEST_HOSTS[site];
   if (!source) throw new Error(`site not accepted: ${site}`);
-  const cards = Array.isArray(payload.cards) ? payload.cards.slice(0, 200) : [];
+  const cards = Array.isArray(payload.cards) ? payload.cards.slice(0, 500) : [];
   const at = payload.at && !Number.isNaN(Date.parse(payload.at)) ? new Date(payload.at) : new Date();
   const clean = [];
   for (const c of cards) {

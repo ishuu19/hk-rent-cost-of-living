@@ -96,12 +96,16 @@ async function load(first) {
 async function sendListings(onlyNew) {
   const cards = cardsAll.filter(c => !onlyNew || !sentIds.has(c.siteId));
   if (!cards.length) { status('Nothing new to send.'); return; }
-  status(`Sending ${cards.length} listings…`);
-  const res = await chrome.runtime.sendMessage({ type: 'hkhf-send', payload: { v: 1, site, page: '', at: new Date().toISOString(), cards } });
-  if (res && res.ok) {
-    cards.forEach(c => sentIds.add(c.siteId));
-    status(`Saved ${res.r.kept}: ${res.r.inserted} new, ${res.r.updated} already known${res.r.newIn24h ? `, ${res.r.newIn24h} posted in the last 24 h` : ''}. The sheet and Finder update about 1 minute after your last send (or press Update sheet now).`, 'ok');
-  } else status(`Send failed: ${(res && res.error) || 'no response'}`, 'err');
+  const tot = { kept: 0, inserted: 0, updated: 0, newIn24h: 0 };
+  for (let i = 0; i < cards.length; i += 100) {          // 100 per request, so a big crawl is never cut off
+    const part = cards.slice(i, i + 100);
+    status(`Sending ${Math.min(i + 100, cards.length)} of ${cards.length} listings…`);
+    const res = await chrome.runtime.sendMessage({ type: 'hkhf-send', payload: { v: 1, site, page: '', at: new Date().toISOString(), cards: part } });
+    if (!(res && res.ok)) { status(`Send failed after ${i} of ${cards.length}: ${(res && res.error) || 'no response'}`, 'err'); return; }
+    part.forEach(c => sentIds.add(c.siteId));
+    for (const k of Object.keys(tot)) tot[k] += res.r[k] || 0;
+  }
+  status(`Saved ${tot.kept} of ${cards.length}: ${tot.inserted} new, ${tot.updated} already known${tot.newIn24h ? `, ${tot.newIn24h} posted in the last 24 h` : ''}. The sheet and Finder update about 1 minute after your last send (or press Update sheet now).`, 'ok');
 }
 
 function waitForLoad() {
