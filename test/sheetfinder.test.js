@@ -12,7 +12,7 @@ test('web inputs become the 15 Finder values, cleaned (times are day fractions, 
 });
 
 test('the site shows exactly what the sheet shows; running writes inputs to Finder!B4:B18 and re-reads', async () => {
-  const grid = Array.from({ length: 56 }, () => Array(14).fill(''));           // Finder!A4:N59
+  const grid = Array.from({ length: 56 }, () => Array(31).fill(''));           // Finder!A4:AF59
   const put = (row, vals) => vals.forEach((v, i) => { grid[row - 4][i] = v; });
   [['Rhyss'], [35000], ['HKBU'], ['Science Park'], ['Quiet'], ['Low'], [3500], [3000], [1], [1], [100], ['School'], ['Both (fastest)'], [0.354167], [0.333333]].forEach((v, i) => { grid[i][1] = v[0]; });
   put(24, [1, 'Causeway Bay (Wan Chai)', 43, '', '', 'HK$5200 (64.5/sq ft)', 'HK$3,531', 3.67, 1, 'Best: Commute (100)', 'Stable']);
@@ -22,7 +22,7 @@ test('the site shows exactly what the sheet shows; running writes inputs to Find
   put(42, ['AREAS REMOVED', '', '150 areas removed']);
   put(52, [1, 'Causeway Bay > Science Park: MTR Island Line. Leaves 08:40, arrives 09:34.', '', '', '', 57]);
   put(57, [1, 'Causeway Bay > HKBU: waiting for live routes']);
-  const sheet = { 'Finder!A4:N59': grid };
+  const sheet = { 'Finder!A4:AF59': grid };
   const writes = [];
   useFakeSheets({ readRange: async r => sheet[r], writeRange: async (r, v) => writes.push([r, v]) });
   const d = await readFinder();

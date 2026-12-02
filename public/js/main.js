@@ -25,7 +25,7 @@ function render(d) {
   const names = v.areaNames(d); cur = names.includes(cur) ? cur : names[0] || '';
   const friendly = t => /GOOGLE_MAPS_API_KEY/.test(t) ? 'Live routes are off here, showing the sheet\u2019s own estimates' : t;
   const warn = d.status ? `<div class="alert"><span class="chip warn">${esc(d.status)}</span></div>` : '';
-  out.innerHTML = `<section id="areas" style="gap:20px">${warn}${v.areaCards(d.areas)}</section>
+  out.innerHTML = `<section id="areas" style="gap:20px">${warn}${v.inputsStrip(d)}${v.areaCards(d.areas)}</section>
     <section id="listings"><div class="row"><h2>Listings</h2><div class="tabs" role="tablist" aria-label="Area">${names.map((n, i) => `<button type="button" role="tab" id="tab${i}" aria-selected="${n === cur}" data-area="${esc(n)}">${esc(n)}</button>`).join('')}</div></div>
     <div class="toolbar"><label>Sort<select id="sort"><option value="">Sheet order</option><option value="rent">Lowest rent</option><option value="psf">Lowest HK$/sq ft</option><option value="size">Largest</option><option value="new">Newest</option></select></label><label>Type<select id="ftype"></select></label></div>
     <div id="listpanel" role="tabpanel"></div></section>
@@ -66,7 +66,7 @@ async function run(ev) {
   go.disabled = true; go.textContent = 'Updating the sheet…'; out.setAttribute('aria-busy', 'true'); skeleton();
   try { const d = await call(read()); setSchoolOption(d.inputs.school); write(d.inputs); render(d); collapse(true); $('#areas')?.scrollIntoView({ block: 'start' }); liveRoutes(d); }
   catch (e) { out.innerHTML = `<div class="empty" role="alert">${esc(e.message)}<div style="margin-top:12px"><button class="btn" type="button" id="retry">Try again</button></div></div>`; $('#retry')?.addEventListener('click', () => run()); }
-  finally { busy = false; go.disabled = false; go.textContent = 'Find areas'; out.setAttribute('aria-busy', 'false'); }
+  finally { busy = false; go.disabled = false; go.textContent = 'Update the sheet'; out.setAttribute('aria-busy', 'false'); }
 }
 
 async function init() {

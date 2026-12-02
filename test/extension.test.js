@@ -83,3 +83,12 @@ test('28Hse fallback keeps the current URL and filters: /page-N+1', () => {
   assert.equal(went, 'https://www.28hse.com/en/rent/apartment/page-2');
   delete globalThis.location;
 });
+
+test('28Hse: monthly rent is not the per-sq-ft price; unknown card class still read by the link fallback', () => {
+  const { document } = parseHTML(`<div class="property_item"><div class="district_area"><a>Kai Tak</a></div>
+    <a class="detail_page" href="/en/rent/apartment/property-9001">Park Nova</a><span>HK$ 25/sq ft</span><span>HK$ 18,500</span>
+    <span>Saleable Area: 520 ft²</span><span>2 Bedrooms</span><span>3 hours ago</span></div>
+    <div class="other"><a href="/en/rent/apartment/property-9002">Studio</a><p>HK$ 9,800</p></div>`);
+  const p = hkhfCollect(document, new URL('https://www.28hse.com/en/rent/a1'));
+  assert.deepEqual(p.cards.map(c => [c.siteId, c.rent, c.saleable, c.bedrooms]), [['9001', 'HK$ 18,500', '520', '2'], ['9002', 'HK$ 9,800', '', '0']]);
+});

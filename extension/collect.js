@@ -11,6 +11,27 @@ function hkhfCollect(doc, loc) {
     return parts.join(' | ');
   };
   const abs = href => new URL(href, loc.origin).href.split('?')[0].split('#')[0];
+
+  // Monthly rent = the HK$ amount that is not a per-sq-ft price ("HK$20/sq ft", "@HK$18") and not a tiny number.
+  const pickRent = text => {
+    const re = /HK\$\s*([\d,]+(?:\.\d+)?)(\s*(?:\/|per\s)\s*(?:sq|ft|m|month)[^|]{0,6})?/gi;
+    let m, best = '';
+    while ((m = re.exec(text))) {
+      const v = Number(m[1].replace(/,/g, ''));
+      const perFt = m[2] && /sq|ft|m²|m2/i.test(m[2]);
+      if (perFt || !Number.isFinite(v)) continue;
+      if (v >= 500) { best = m[0].match(/HK\$\s*[\d,.]+/)[0]; break; }          // first real monthly amount
+      if (!best) best = m[0].match(/HK\$\s*[\d,.]+/)[0];
+    }
+    return best;
+  };
+  const pickPosted = text => (text.match(/\d+\s+(?:minute|min|hour|hr|day|week)s?\s+ago|(?:an?|one)\s+(?:minute|hour|day|week)\s+ago|just now|today|yesterday|\d{4}-\d{2}-\d{2}(?:[ T]\d{2}:\d{2})?/i) || [])[0] || '';
+  const pickBeds = text => {
+    const m = text.match(/(\d+)\s*(?:Bedrooms?|BR\b|Beds?\b)/i);
+    if (m) return m[1];
+    return /\b(studio|open layout|bedspace|room)\b/i.test(text) ? '0' : '';
+  };
+  const pickSize = text => ((text.match(/(?:Saleable|Net|Actual)\s*Area:?\s*([\d,]+)\s*(?:ft|sq)/i) || text.match(/([\d,]+)\s*(?:ft²|sq\.?\s*ft|ft2)/i) || text.match(/Gross\s*Area:?\s*([\d,]+)/i) || [])[1] || '').replace(/,/g, '');
   const cards = [];
   const room = /housetype-(subdivided_room|share_rental)|flatshare|room/i.test(loc.pathname);
 
@@ -38,11 +59,12 @@ function hkhfCollect(doc, loc) {
         const header = item.querySelector('.header');
         if (header) for (const n of header.childNodes) if (n.nodeType === 3 && n.nodeValue.trim()) { hood = n.nodeValue.trim(); break; }
       }
-      const rent = (text.match(/HK\$\s*[\d,]+/) || [])[0] || '';
-      const size = (text.match(/Saleable Area:\s*([\d,]+)\s*ft/) || text.match(/([\d,]+)\s*ft²/) || [])[1] || '';
-      const beds = (text.match(/(\d+)\s*Bedrooms?/i) || [])[1] || '';
-      const posted = (text.match(/\d+\s+(?:minute|hour|day|week)s?\s+ago|yesterday/i) || [])[0] || '';
-      cards.push({ source, siteId: id, url, title: (title || hood).slice(0, 180), rent, saleable: size.replace(/,/g, ''),
+      if (cards.some(c => c.siteId === id)) return;
+      const rent = pickRent(text);
+      const size = pickSize(text);
+      const beds = pickBeds(text);
+      const posted = pickPosted(text);
+      cards.push({ source, siteId: id, url, title: (title || hood).slice(0, 180), rent, saleable: size,
         bedrooms: beds, neighbourhood: hood.slice(0, 80), posted, section: room ? 'room' : '', areaText: text.slice(0, 600) });
     });
   } else if (host === 'spacious.hk') {
@@ -63,9 +85,9 @@ function hkhfCollect(doc, loc) {
         section: room ? 'room' : '', areaText: text.slice(0, 600) });
     });
   }
-  if (!cards.length && (host === '28hse.com' || host === 'squarefoot.com.hk')) {
+  if (host === '28hse.com' || host === 'squarefoot.com.hk') {
     // Fallback: any link to a rental listing, read from its nearest block that shows a HK$ price.
-    const seen = new Set();
+    const seen = new Set(cards.map(c => c.siteId));
     doc.querySelectorAll('a[href*="property-"]').forEach(a => {
       const href = a.getAttribute('href') || '';
       if (!/\/rent\//.test(href) || href.includes('i1.')) return;
@@ -77,8 +99,8 @@ function hkhfCollect(doc, loc) {
       if (!/HK\$/.test(text)) return;
       seen.add(id);
       cards.push({ source: host === '28hse.com' ? '28Hse' : 'Squarefoot', siteId: id, url, title: (textOf(a) || '').slice(0, 180),
-        rent: (text.match(/HK\$\s*[\d,]+/) || [])[0] || '', saleable: ((text.match(/Saleable Area:\s*([\d,]+)/) || text.match(/([\d,]+)\s*ft²/) || [])[1] || '').replace(/,/g, ''),
-        bedrooms: (text.match(/(\d+)\s*Bedrooms?/i) || [])[1] || '', neighbourhood: '', posted: (text.match(/\d+\s+(?:minute|hour|day|week)s?\s+ago|yesterday/i) || [])[0] || '',
+        rent: pickRent(text), saleable: pickSize(text),
+        bedrooms: pickBeds(text), neighbourhood: '', posted: pickPosted(text),
         section: room ? 'room' : '', areaText: text.slice(0, 600) });
     });
   }

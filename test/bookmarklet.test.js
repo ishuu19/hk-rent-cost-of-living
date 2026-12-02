@@ -64,3 +64,10 @@ test('ingest stores bookmark cards, rejects foreign urls, keeps 28Hse ids compat
   assert.equal(rows.find(x => x.uid === 'HSE-4077930').district, 'Yau Tsim Mong');
   await assert.rejects(ingestCards({ site: 'evil.example', cards: [] }), /not accepted/);
 });
+
+test('a card whose area name is a district still gets that district', async () => {
+  const { Gazetteer } = await import('../src/clean/district.js');
+  const g = new Gazetteer([{ neighbourhood: 'Tai Wai', district: 'Sha Tin', latitude: 22.37, longitude: 114.18 }]);
+  assert.equal(g.resolve({ neighbourhood: 'Yuen Long', text: '' }).district, 'Yuen Long');
+  assert.equal(g.resolve({ neighbourhood: 'Tuen Mun Town Centre', text: '' }).district, 'Tuen Mun');
+});

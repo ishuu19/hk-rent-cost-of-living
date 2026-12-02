@@ -8,11 +8,14 @@ async function settings() {
 
 async function send(payload) {
   const s = await settings();
+  const placeholder = v => !v || /^__.*__$/.test(v);
+  if (placeholder(s.server)) throw new Error('Server address is not set: open the extension options and fill it in');
+  if (placeholder(s.key)) throw new Error('Collect key is not set: open the extension options and paste your collect key');
   const headers = { 'Content-Type': 'application/json' };
-  if (s.bypass) headers['x-vercel-protection-bypass'] = s.bypass;
+  if (!placeholder(s.bypass)) headers['x-vercel-protection-bypass'] = s.bypass;
   const r = await fetch(`${s.server.replace(/\/$/, '')}/api/ingest`, { method: 'POST', headers, body: JSON.stringify({ key: s.key, ...payload }) });
   const text = await r.text();
-  let j; try { j = JSON.parse(text); } catch { throw new Error(r.status === 401 || r.status === 403 ? 'Vercel blocked the request (check the bypass secret in the popup)' : `HTTP ${r.status}`); }
+  let j; try { j = JSON.parse(text); } catch { throw new Error(r.status === 401 || r.status === 403 ? 'The server blocked the request (HTTP ' + r.status + '). Check the server address in the extension options' : `HTTP ${r.status}`); }
   if (!r.ok) throw new Error(j.error || `HTTP ${r.status}`);
   const stats = (await chrome.storage.local.get('stats')).stats || { sent: 0, inserted: 0 };
   stats.sent += j.kept || 0; stats.inserted += j.inserted || 0; stats.last = new Date().toISOString(); stats.lastSite = payload.site;
@@ -24,7 +27,7 @@ async function send(payload) {
 
 async function refreshSheet() {
   const s = await settings();
-  const headers = s.bypass ? { 'x-vercel-protection-bypass': s.bypass } : {};
+  const headers = s.bypass && !/^__.*__$/.test(s.bypass) ? { 'x-vercel-protection-bypass': s.bypass } : {};
   try {
     const r = await fetch(`${s.server.replace(/\/$/, '')}/api/refresh?key=${encodeURIComponent(s.key)}`, { headers });
     const j = await r.json().catch(() => ({ error: `HTTP ${r.status}` }));

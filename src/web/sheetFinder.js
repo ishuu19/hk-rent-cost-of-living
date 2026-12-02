@@ -25,21 +25,25 @@ const n = v => (v === '' || v == null || Number.isNaN(Number(v)) ? null : Number
 
 /** Read everything the sheet's Finder shows. */
 export async function readFinder() {
-  const grid = await readRange('Finder!A4:N59');                       // one read for everything: the relay is slow per call
+  const grid = await readRange('Finder!A4:AF59');                       // one read for everything: the relay is slow per call
   const at = (row, col = 0) => grid[row - 4]?.[col];                     // row numbers are the sheet's own
   const slice = (r1, r2, c2) => { const o = []; for (let r = r1; r <= r2; r++) o.push((grid[r - 4] || []).slice(0, c2).concat(Array(c2).fill('')).slice(0, c2)); return o; };
   const inp = Object.fromEntries(INPUT_ROWS.map((k, i) => [k, s(at(4 + i, 1))]));
+  const labels = Object.fromEntries(INPUT_ROWS.map((k, i) => [k, s(at(4 + i, 0))]));
   const commute = slice(51, 59, 7).map(r => r.map(s));
   const live = (hdr, i) => { const t = String(s(commute[hdr + i]?.[1])); return t && !/waiting for live routes/i.test(t) ? t : ''; };     // commute rows: work 52-54, school 57-59
-  const areas = slice(24, 26, 13).filter(r => s(r[1]) !== '').map((r, i) => ({
-    rank: n(r[0]), label: s(r[1]), score: n(r[2]), commuteSchool: n(r[3]), commuteWork: n(r[4]), rentText: s(r[5]), groceries: s(r[6]), aqhi: n(r[7]),
-    matching: n(r[8]), why: s(r[9]), stable: s(r[10]), liveSchool: live(6, i), liveWork: live(1, i),
+  // Columns S..AE of the same rows carry the sheet's detail for each area (scores, income, rent change, ...).
+  const areas = slice(24, 26, 31).filter(r => s(r[1]) !== '').map((r, i) => ({
+    rank: n(r[0]), label: s(r[1]), district: s(r[16]), score: n(r[2]), commuteSchool: n(r[3]), commuteWork: n(r[4]), rentText: s(r[5]), groceries: s(r[6]), aqhi: n(r[7]),
+    matching: n(r[8]), why: s(r[9]), stable: s(r[10]), routeSchool: s(r[11]), routeWork: s(r[12]), liveSchool: live(6, i), liveWork: live(1, i),
+    scores: { vibe: n(r[18]), qol: n(r[19]), rent: n(r[20]), groceries: n(r[21]), commute: n(r[22]) },
+    costIncome: n(r[23]), budget: s(r[24]), rentBasis: s(r[25]), medianIncome: n(r[26]), rentToIncome: n(r[27]), renting: n(r[28]), listingsPer1000: n(r[29]), rentChange: n(r[30]),
   }));
   const listings = slice(31, 39, 14).filter(r => s(r[0]) !== '').map(r => ({
     area: s(r[0]), pick: s(r[1]), district: s(r[2]), title: s(r[3]), hood: s(r[4]), type: s(r[5]), rent: s(r[6]), sqft: n(r[7]), beds: n(r[8]), posted: s(r[9]), psf: n(r[10]), cheaper: n(r[11]), score: n(r[12]), url: s(r[13]),
     none: !s(r[3]) && /no more|no matching/i.test(s(r[2])),
   }));
-  return { inputs: inp, status: s(at(17, 2)), areas, listings, commute, removed: slice(42, 48, 6).map(r => r.map(s)).filter(r => r.some(Boolean)), readAt: new Date().toISOString() };
+  return { inputs: inp, labels, removedCount: s(at(42, 2)), status: s(at(17, 2)), areas, listings, commute, removed: slice(42, 48, 6).map(r => r.map(s)).filter(r => r.some(Boolean)), readAt: new Date().toISOString() };
 }
 
 export async function runFinder(body) {

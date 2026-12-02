@@ -24,42 +24,42 @@
 </header>
 
 <main class="wrap" id="main">
-  <h1 class="sr">Find where to live in Hong Kong</h1>
+  <h1>Hong Kong Home Finder: where should you live?</h1><p class="lede">Everything below is read live from your Google Sheet, so it always matches the sheet. Change an input and the sheet recalculates.</p>
   <div class="card search" id="search">
     <div class="summary" id="summary"><div class="chips" id="summaryChips"></div><div class="chips"><button class="btn" id="share" type="button">Copy link</button><button class="btn" id="edit" type="button">Edit</button></div></div>
     <form id="form" autocomplete="off" novalidate>
       <div class="fields">
         <label class="field">Name<input name="name" maxlength="40" autocomplete="off"></label>
-        <label class="field">Income (HK$/mo)<input name="income" inputmode="numeric" placeholder="15,000"></label>
-        <label class="field">Household<input name="household" type="number" min="1" max="10" value="1" inputmode="numeric"></label>
+        <label class="field">Monthly income (HK$)<input name="income" inputmode="numeric"></label>
+        <label class="field">Household size (people)<input name="household" type="number" min="1" max="10" value="1" inputmode="numeric"></label>
         <label class="field">Min bedrooms<input name="minBeds" type="number" min="0" max="6" value="0" inputmode="numeric"></label>
 
-        <label class="field">School<select name="school" id="school"></select></label>
-        <label class="field">Work<input name="work" id="work" list="workplaces" placeholder="District or hub"></label>
+        <label class="field">University / School<select name="school" id="school"></select></label>
+        <label class="field">Working place (hub or any neighbourhood)<input name="work" id="work" list="workplaces"></label>
         <datalist id="workplaces"></datalist>
-        <label class="field">Leave for work<input name="workTime" type="time" value="08:30"></label>
-        <label class="field">Leave school<input name="schoolTime" type="time" value="08:00"></label>
+        <label class="field">Time to go to work<input name="workTime" type="time" value="08:30"></label>
+        <label class="field">Time to go to school<input name="schoolTime" type="time" value="08:00"></label>
 
-        <label class="field">Rent (HK$/mo)<input name="rentBudget" inputmode="numeric" placeholder="8,000"></label>
-        <label class="field">Groceries (HK$/mo)<input name="groceryBudget" inputmode="numeric" placeholder="3,000"></label>
-        <label class="field">Min size (sq ft)<input name="minSize" inputmode="numeric" placeholder="250"></label>
-        <label class="field">Transit<select name="mode"><option>Both (fastest)</option><option>MTR</option><option>Bus/LRT</option></select></label>
+        <label class="field">Rent budget (HK$/month)<input name="rentBudget" inputmode="numeric"></label>
+        <label class="field">Grocery budget (HK$/month)<input name="groceryBudget" inputmode="numeric"></label>
+        <label class="field">Min flat size (sq ft, saleable)<input name="minSize" inputmode="numeric"></label>
+        <label class="field">Commute mode<select name="mode"><option>Both (fastest)</option><option>MTR</option><option>Bus/LRT</option></select></label>
 
         <div class="field" role="group" aria-labelledby="l-pri">
-          <span id="l-pri">Priority</span>
+          <span id="l-pri">Commute priority</span>
           <div class="seg"><input type="radio" name="priority" id="p1" value="School"><label for="p1">School</label><input type="radio" name="priority" id="p2" value="Both" checked><label for="p2">Both</label><input type="radio" name="priority" id="p3" value="Work"><label for="p3">Work</label></div>
         </div>
         <div class="field" role="group" aria-labelledby="l-vibe">
-          <span id="l-vibe">Vibe</span>
-          <div class="seg"><input type="radio" name="vibe" id="v1" value="Quiet"><label for="v1">Quiet</label><input type="radio" name="vibe" id="v2" value="Balanced" checked><label for="v2">Mixed</label><input type="radio" name="vibe" id="v3" value="Busy"><label for="v3">Busy</label></div>
+          <span id="l-vibe">Area vibe</span>
+          <div class="seg"><input type="radio" name="vibe" id="v1" value="Quiet"><label for="v1">Quiet</label><input type="radio" name="vibe" id="v2" value="Balanced" checked><label for="v2">Balanced</label><input type="radio" name="vibe" id="v3" value="Busy"><label for="v3">Busy</label></div>
         </div>
         <div class="field" role="group" aria-labelledby="l-qol">
-          <span id="l-qol">Quality</span>
-          <div class="seg"><input type="radio" name="qol" id="q1" value="Low"><label for="q1">Basic</label><input type="radio" name="qol" id="q2" value="Balanced" checked><label for="q2">Mixed</label><input type="radio" name="qol" id="q3" value="High"><label for="q3">High</label></div>
+          <span id="l-qol">Quality of life</span>
+          <div class="seg"><input type="radio" name="qol" id="q1" value="Low"><label for="q1">Low</label><input type="radio" name="qol" id="q2" value="Balanced" checked><label for="q2">Balanced</label><input type="radio" name="qol" id="q3" value="High"><label for="q3">High</label></div>
         </div>
-        <div class="field"><span>Source</span><span class="sub" style="height:40px;display:flex;align-items:center">Your Google Sheet</span></div>
+        <div class="field"><span>Source</span><span class="sub" style="height:40px;display:flex;align-items:center">Your Google Sheet, live</span></div>
       </div>
-      <div class="actions"><button class="btn primary" id="go" type="submit">Find areas</button></div>
+      <div class="actions"><button class="btn primary" id="go" type="submit">Update the sheet</button></div>
     </form>
   </div>
 

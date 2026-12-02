@@ -74,6 +74,10 @@ export class Gazetteer {
     if (d) return { district: d, neighbourhood: h?.name ?? (neighbourhood || null), method: 'district' };
     const h2 = this.findHood(text);
     if (h2) return { district: h2.district, neighbourhood: h2.name, method: 'text' };
+    // the card's area name is itself a district ("Yuen Long", "Tuen Mun", "Sai Kung ...")
+    const dn = this.normDistrict(neighbourhood)
+      || (neighbourhood ? DISTRICTS.find(x => String(neighbourhood).toLowerCase().startsWith(x.toLowerCase())) : null);
+    if (dn) return { district: dn, neighbourhood: neighbourhood || null, method: 'district_name' };
     return { district: null, neighbourhood: neighbourhood || null, method: null };
   }
   centroid(name) {
