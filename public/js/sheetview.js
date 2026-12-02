@@ -13,30 +13,35 @@ const SCORE_LABELS = [['vibe', 'Vibe'], ['qol', 'Quality of life'], ['rent', 'Re
 export function inputsStrip(d) {
   const L = d.labels || {}, I = d.inputs || {};
   const hhmm = x => { const t = String(x).match(/(\d{1,2}):(\d{2})/); if (t) return `${t[1].padStart(2, '0')}:${t[2]}`; const n = Number(x); if (!Number.isFinite(n) || n > 1) return String(x); const m = Math.round(n * 1440); return `${String(Math.floor(m / 60) % 24).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`; };
+  const NAMES = { school: 'School', work: 'Work', rentBudget: 'Rent budget', groceryBudget: 'Grocery budget', minBeds: 'Min bedrooms', minSize: 'Min size', priority: 'Priority', mode: 'Travel by', vibe: 'Vibe', qol: 'Quality of life' };
   const keys = ['school', 'work', 'rentBudget', 'groceryBudget', 'minBeds', 'minSize', 'priority', 'mode', 'vibe', 'qol'];
   const fmtv = (k, v) => (/Budget$/.test(k) ? money(Number(String(v).replace(/[^\d.]/g, ''))) : v);
-  return `<div class="inputs" aria-label="Inputs in the sheet">${keys.filter(k => I[k] !== '' && I[k] != null).map(k => `<span class="inp"><b>${esc((L[k] || k).replace(/\s*\(.*\)/, ''))}</b> ${esc(fmtv(k, I[k]))}</span>`).join('')}<span class="inp"><b>Leave for work</b> ${esc(hhmm(I.workTime))}</span><span class="inp"><b>Leave school</b> ${esc(hhmm(I.schoolTime))}</span></div>`;
+  return `<div class="inputs" aria-label="Inputs in the sheet">${keys.filter(k => I[k] !== '' && I[k] != null).map(k => `<span class="inp"><b>${esc(NAMES[k] || k)}</b> ${esc(fmtv(k, I[k]))}</span>`).join('')}<span class="inp"><b>Leave for work</b> ${esc(hhmm(I.workTime))}</span><span class="inp"><b>Leave school</b> ${esc(hhmm(I.schoolTime))}</span></div>`;
 }
 
+const firstRoute = t => String(t || '').replace(/^[^:]*:\s*/, '');
+const fact = (k, v, sub) => `<div class="fact"><dt>${k}</dt><dd class="num">${v}${sub ? `<small>${sub}</small>` : ''}</dd></div>`;
+
 export function areaCards(areas) {
-  if (!areas.length) return '<div class="empty">The sheet shows no matching areas</div>';
-  return `<div class="grid3">${areas.map((a, i) => `<article class="card area" style="--c:${LINE[i]}">
-    <header><div><div class="rank">#${a.rank ?? i + 1}</div><h3>${esc(a.label)}</h3>${a.district ? `<div class="sub">${esc(a.district)}</div>` : ''}</div><div class="score num">${a.score ?? '–'}</div></header>
-    <div class="meter" role="meter" aria-valuenow="${a.score ?? 0}" aria-valuemin="0" aria-valuemax="100" aria-label="Match score"><i style="width:${Math.min(100, a.score ?? 0)}%"></i></div>
-    ${chips([...(a.why || '').split(/,\s+(?=weakest|budget|money)/i), a.stable])}
-    <div class="bars" aria-label="Score by factor">${SCORE_LABELS.map(([k, t]) => { const v = a.scores?.[k]; return `<div class="bar"><span>${t}</span><span class="track"><i style="width:${Math.max(0, Math.min(100, v ?? 0))}%"></i></span><b class="num">${v ?? '–'}</b></div>`; }).join('')}</div>
-    <dl class="kv"><dt>Matching listings</dt><dd class="num">${a.matching ?? '–'}</dd>
-    <dt>Typical rent</dt><dd class="num">${esc(a.rentText || '–')}${a.matching === 0 ? '<span class="sub" style="display:block">district estimate, no live listing</span>' : ''}${a.rentBasis ? `<span class="sub" style="display:block">${esc(a.rentBasis)}</span>` : ''}</dd>
-    <dt>Groceries</dt><dd class="num">${money(a.groceries)}</dd>
-    <dt>To school</dt><dd class="num">${mins(a.commuteSchool, a.liveSchool)}</dd><dt>To work</dt><dd class="num">${mins(a.commuteWork, a.liveWork)}</dd>
-    <dt>Air quality (AQHI)</dt><dd class="num">${a.aqhi != null ? f1(a.aqhi) : '–'}</dd>
-    <dt>Cost / income</dt><dd class="num">${pc(a.costIncome)}${a.budget ? ` <span class="sub">${esc(a.budget)}</span>` : ''}</dd>
-    <dt>Local median income</dt><dd class="num">${a.medianIncome != null ? 'HK$' + fmt(a.medianIncome) : '–'}</dd>
-    <dt>Local rent-to-income</dt><dd class="num">${a.rentToIncome != null ? f1(a.rentToIncome) + '%' : '–'}</dd>
-    <dt>Households renting</dt><dd class="num">${pc(a.renting)}</dd>
-    <dt>Listings per 1,000 homes</dt><dd class="num">${a.listingsPer1000 != null ? f1(a.listingsPer1000) : '–'}</dd>
-    <dt>Rent change, 12 months</dt><dd class="num">${pc1(a.rentChange)}</dd></dl>
-    ${a.liveSchool || a.liveWork || a.routeSchool || a.routeWork ? `<div class="sub">${a.liveSchool || a.routeSchool ? '<b>School</b> ' + esc((a.liveSchool || a.routeSchool).replace(/^[^:]*:\s*/, '')) : ''}${(a.liveSchool || a.routeSchool) && (a.liveWork || a.routeWork) ? '<br><br>' : ''}${a.liveWork || a.routeWork ? '<b>Work</b> ' + esc((a.liveWork || a.routeWork).replace(/^[^:]*:\s*/, '')) : ''}</div>` : ''}</article>`).join('')}</div>`;
+  if (!areas.length) return '<div class="empty">The sheet has no area that fits these details. Try a higher rent budget or fewer minimums.</div>';
+  return `<div class="podium">${areas.map((a, i) => `<article class="area${i === 0 ? ' first' : ''}" style="--c:${LINE[i]}">
+    <header class="sign"><span class="rank" aria-label="Rank ${a.rank ?? i + 1}">${a.rank ?? i + 1}</span><div class="name"><h3>${esc(a.label)}</h3>${a.district ? `<span>${esc(a.district)}</span>` : ''}</div><div class="match"><b class="num">${a.score ?? '–'}</b><span>match</span></div></header>
+    <div class="body">
+      ${chips([...(a.why || '').split(/,\s+(?=weakest|budget|money)/i), a.stable])}
+      <div class="cols">
+        <div class="bars" aria-label="Score by factor">${SCORE_LABELS.map(([k, t]) => { const v = a.scores?.[k]; return `<div class="bar"><span>${t}</span><span class="track"><i style="width:${Math.max(0, Math.min(100, v ?? 0))}%"></i></span><b class="num">${v ?? '–'}</b></div>`; }).join('')}</div>
+        <dl class="facts">
+          ${fact('Listings that match', a.matching ?? '–')}
+          ${fact('Typical rent', esc(String(a.rentText || '–').replace(/\s*\(.*$/, '')), [String(a.rentText || '').match(/\((.*)\)/)?.[1], a.matching === 0 ? 'district estimate, no live listing' : a.rentBasis].filter(Boolean).map(esc).join(' · '))}
+          ${fact('To school', mins(a.commuteSchool, a.liveSchool))}${fact('To work', mins(a.commuteWork, a.liveWork))}
+          ${fact('Groceries', money(a.groceries))}${fact('Air quality (AQHI)', a.aqhi != null ? f1(a.aqhi) : '–')}
+          ${fact('Cost against income', pc(a.costIncome), esc(a.budget || ''))}${fact('Local median income', a.medianIncome != null ? 'HK$' + fmt(a.medianIncome) : '–')}
+          ${fact('Local rent to income', a.rentToIncome != null ? f1(a.rentToIncome) + '%' : '–')}${fact('Households renting', pc(a.renting))}
+          ${fact('Listings per 1,000 homes', a.listingsPer1000 != null ? f1(a.listingsPer1000) : '–')}${fact('Rent, last 12 months', pc1(a.rentChange))}
+        </dl>
+      </div>
+      ${a.liveSchool || a.liveWork || a.routeSchool || a.routeWork ? `<div class="routes">${a.liveSchool || a.routeSchool ? `<p><b>To school</b> ${esc(firstRoute(a.liveSchool || a.routeSchool))}</p>` : ''}${a.liveWork || a.routeWork ? `<p><b>To work</b> ${esc(firstRoute(a.liveWork || a.routeWork))}</p>` : ''}</div>` : ''}
+    </div></article>`).join('')}</div>`;
 }
 
 export const areaNames = d => [...new Set(d.listings.map(l => l.area))];

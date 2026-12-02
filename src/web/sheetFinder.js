@@ -43,7 +43,15 @@ export async function readFinder() {
     area: s(r[0]), pick: s(r[1]), district: s(r[2]), title: s(r[3]), hood: s(r[4]), type: s(r[5]), rent: s(r[6]), sqft: n(r[7]), beds: n(r[8]), posted: s(r[9]), psf: n(r[10]), cheaper: n(r[11]), score: n(r[12]), url: s(r[13]),
     none: !s(r[3]) && /no more|no matching/i.test(s(r[2])),
   }));
-  return { inputs: inp, labels, removedCount: s(at(42, 2)), status: s(at(17, 2)), areas, listings, commute, removed: slice(42, 48, 6).map(r => r.map(s)).filter(r => r.some(Boolean)), readAt: new Date().toISOString() };
+  // The sheet's own tables, cell for cell, for the website's "Tables" view.
+  const block = (title, hdrRow, r1, r2, cols) => ({ title: s(title), header: slice(hdrRow, hdrRow, cols)[0].map(s), rows: slice(r1, r2, cols).map(r => r.map(s)).filter(r => r.some(x => x !== '')) });
+  const tables = {
+    top: block(at(22, 0), 23, 24, 26, 13),
+    listings: block(at(29, 0), 30, 31, 39, 14),
+    removed: { ...block(`${s(at(42, 0))}${s(at(42, 2)) ? ' – ' + s(at(42, 2)) : ''}`, 43, 44, 48, 6) },
+    commute: { title: s(at(50, 0)), header: [], rows: slice(51, 59, 6).map(r => r.map(s)).filter(r => r.some(x => x !== '')) },
+  };
+  return { tables, inputs: inp, labels, removedCount: s(at(42, 2)), status: s(at(17, 2)), areas, listings, commute, removed: slice(42, 48, 6).map(r => r.map(s)).filter(r => r.some(Boolean)), readAt: new Date().toISOString() };
 }
 
 export async function runFinder(body) {
